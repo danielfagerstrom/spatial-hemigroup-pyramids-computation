@@ -1,0 +1,41 @@
+[
+  {
+    "name": "leaves",
+    "file": "leaves.png",
+    "title": "File:5733Kintsay textures Sampalok leaves 06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:5733Kintsay_textures_Sampalok_leaves_06.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Judgefloro\" title=\"User:Judgefloro\">Judgefloro</a>",
+    "original_pixels": [
+      4608,
+      3456
+    ]
+  },
+  {
+    "name": "brick",
+    "file": "brick.png",
+    "title": "File:Brick Facade Odense Denmark.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brick_Facade_Odense_Denmark.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Jebulon\" title=\"User:Jebulon\">Jebulon</a>",
+    "original_pixels": [
+      6000,
+      4000
+    ]
+  },
+  {
+    "name": "facade",
+    "file": "facade.png",
+    "title": "File:Detail facade, Aachen, Germany-2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Detail_facade,_Aachen,_Germany-2.jpg",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Jebulon\" title=\"User:Jebulon\">Jebulon</a>",
+    "original_pixels": [
+      4524,
+      3260
+    ]
+  }
+]

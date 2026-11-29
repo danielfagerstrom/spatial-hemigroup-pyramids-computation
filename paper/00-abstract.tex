@@ -1,0 +1,22 @@
+% Abstract (PUBLICATION-TEMPLATE section B.1, 150-250 words), written with section 1 and compared
+% with the statements it summarizes.
+\begin{abstract}
+A pyramid smooths an image and subsamples it by $q$. A companion paper selects, among
+scale-space pyramids covariant under one dilation ratio $q$, an isotropic family whose octave step
+from every scale is one implicit heat step, unique up to relabelling scales. In
+the plane no pyramid whose lattice mask gives exactly the octave steps of a family continuous in
+scale and covariant under $q$ is isotropic. No finite continuum cascade of constant-coefficient
+first-order passes along fixed directions computes the isotropic step. This paper uses grid
+Laplacians. The five-point
+stencil is positive at every range and keeps a maximum principle on the axis neighbours. Collatz's
+stencil is the only consistent nine-point stencil with fixed weights and the square's symmetries
+whose $h^2$ error is rotation invariant, and keeps the principle exactly on the finite symmetric
+neighbourhoods containing the eight neighbours. The full Mehrstellen scheme is positive only at and above a
+threshold range, and keeps no such principle. With one five- or nine-point resolvent per step,
+integer $q \ge 2$ and a fine grid, every level's renormalized impulse response has
+transfer within order $(h/\mathrm{range})^2$ of that of the continuum octave steps it replaces,
+on the level's Nyquist cell, uniformly in the level. For one step of index $1$ on an $L^2$ input, the output's Hessian comes
+from second-order Riesz transforms of input minus output. The new statements are machine-checked in
+Lean~4, with listed exceptions. Two checked ones rest on the \Levy{}--Khintchine representation,
+one also on Khintchine's theorem on null arrays.
+\end{abstract}

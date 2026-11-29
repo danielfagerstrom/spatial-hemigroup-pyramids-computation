@@ -1,0 +1,1646 @@
+% Section 3: blueprint chapter 6 (06-helmholtz.tex). Statements and proofs transcribed verbatim
+% under their markers; the leads and the connecting prose are this paper's own.
+
+\section{The discrete Helmholtz family}
+\label{ch:helmholtz}
+
+Section~\ref{sec:theory-kernels} replaced the implicit heat step of the \Matern{} pyramid, on a
+grid, by the resolvent of a grid Laplacian. With the five-point Laplacian this gives the discrete
+Helmholtz family of Proposition~\ref{prop:discrete-helmholtz}, and with the nine-point Laplacian the
+family of Proposition~\ref{prop:nine-point-family}. Both kernels are probabilities, and on one grid
+each family is an exact cascade, as the continuum family is. How well does each stand in for the
+continuum step? That step is rotation invariant, and it has the implicit-Euler principle of
+Section~\ref{sec:theory-principle}. The grid stencils have the symmetries of the square only, so
+neither property comes for free. Both stencils also leave an error of order $h^2$ at fixed
+frequency. A third stencil removes it: the full Mehrstellen scheme, from Collatz's
+\emph{Mehrstellenverfahren} \cite[Ch.~V, \S 2.5, pp.~384--386]{collatz1960numerical}, a compact
+scheme of fourth order that also acts on the right-hand side.
+Its kernel need not be a probability.
+
+A pyramid also moves to a coarser grid at every level, and an exact cascade on one grid says
+nothing about that move. In the plane, moreover, no exact grid pyramid is isotropic
+(Proposition~\ref{prop:grid-pyramid-not-isotropic}(2)). So every exact grid pyramid in the plane
+pays in anisotropy, and the section ends by measuring that price, with the aliasing beside it, for
+two of them.
+\begin{itemize}
+\item Section~\ref{sec:helmholtz-stencils} compares the three stencils for rotation covariance, the
+principle and positivity, with the frame mask, the separable mask of an exact pyramid, beside them.
+\item Section~\ref{sec:helmholtz-subsampling} asks whether the subsample of a member of the
+discrete Helmholtz family is a multiple of a member on the coarser grid.
+\item Section~\ref{sec:price-measured} measures two exact grid pyramids in the plane, the frame
+\Matern{} pyramid and the five-point Helmholtz pyramid, for anisotropy and for aliasing, against
+the ratio $\rho$ of the grid spacing to the range.
+\end{itemize}
+
+\subsection{Three stencils and the frame mask}
+\label{sec:helmholtz-stencils}
+
+Which stencil should replace the Laplacian in the implicit step? The five-point Laplacian is the
+first candidate, and its resolvent has the principle on the axis neighbours
+(Proposition~\ref{prop:stage-lemma}(2)). In the plane its symbol misses $|\omega|^2$ by a term of
+order $h^2$ that depends on the direction of $\omega$ (Proposition~\ref{prop:discrete-helmholtz}(3)).
+The nine-point Laplacian of Collatz \cite{collatz1960numerical} spreads the stencil over
+the diagonal neighbours as well. This subsection says what that buys and what it costs, and then
+does the same for the full Mehrstellen scheme. Figure~\ref{fig:stencils} shows the three stencils.
+It goes in three steps.
+\begin{itemize}
+\item \emph{Rotation covariance}: how much of the direction dependence the nine-point Laplacian
+removes, whether any other stencil on the $3 \times 3$ block removes as much, and how much is left
+in the kernel a pyramid applies.
+\item \emph{The principle}, which on a grid depends on the neighbourhood that defines a local
+maximum. The frame mask is tested beside the two stencils. It is the mask of the exact frame
+pyramid measured in Section~\ref{sec:price-measured}, and each of its axis passes has the principle
+on the line.
+\item \emph{The full Mehrstellen scheme}, which removes the error of order $h^2$ at fixed frequency,
+and what that does to positivity, to the exact cascade on one grid and to the principle.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+\foreach \col/\ttl/\w in {0/{$h^2\Delta_h$}/{0,1,0,1,-4,1,0,1,0},
+                          5/{$6h^2\Delta_9$}/{1,4,1,4,-20,4,1,4,1},
+                          10/{$12B$}/{0,1,0,1,8,1,0,1,0}} {
+  \node at (\col+1,3.0) {\ttl};
+  \draw[black!25] (\col,0) grid (\col+2,2);
+  \foreach \v [count=\k from 0] in \w {
+    \pgfmathtruncatemacro{\i}{mod(\k,3)}
+    \pgfmathtruncatemacro{\j}{2-div(\k,3)}
+    \fill[white] (\col+\i,\j) circle (11pt);
+    \draw[black!60] (\col+\i,\j) circle (11pt);
+    \node at (\col+\i,\j) {$\v$};
+  }
+}
+\end{tikzpicture}
+\caption{The weights of the three stencils on the $3 \times 3$ block of $h\ZZ^2$ around a site. Left,
+the five-point Laplacian; middle, the nine-point Laplacian $\Delta_9$ of
+Definition~\ref{def:nine-point-laplacian}; right, the five-point average $B = 1 + \frac{h^2}{12}\Delta_h$
+that the full Mehrstellen scheme $(B - t^2\Delta_9)u = Bf$ applies to the right-hand side. The four
+axis neighbours form $\mathcal{N}_4$, and with the diagonal ones the eight form $\mathcal{N}_8$
+(Definition~\ref{def:neighbourhood-principle}).}
+\label{fig:stencils}
+\end{figure}
+
+The comparison starts from a reading of the nine-point kernel that Section~\ref{sec:theory-exact}
+gave for the resolvent masks. It is the law of a random walk with the step $\sigma_9$, stopped at
+an independent geometric time, as the five-point kernel is with the simple random walk step. So it
+is infinitely divisible, a compound Poisson law whose \Levy{} measure lies on the
+grid. That is the form in which the criterion for an exact grid pyramid reads a mask
+(Proposition~\thnum{prop:exact-masks}(1) of \theorypaper{}).
+
+% shared with blueprint prop:nine-point-family-levy
+\begin{proposition}[the nine-point kernel is a walk at a geometric time]
+\label{prop:nine-point-family-levy}
+Let $\sigma_9$, $p$ and $\kappa^9_t$ be as in Proposition~\ref{prop:nine-point-family}. Then $\kappa^9_t$ is the law
+of $S_G$, where $(S_k)_{k \ge 0}$ is the walk with step $\sigma_9$ started at $0$ and $G$ is
+independent of it with $P(G = k) = (1-p)p^k$, $k \ge 0$. And $\kappa^9_t$ is infinitely divisible:
+it is the compound Poisson law with \Levy{} measure $\sum_{k \ge 1}\tfrac{p^k}{k}\sigma_9^{*k}$
+restricted to $\ZZ^2 \setminus \{0\}$.
+\end{proposition}
+
+% proof of prop:nine-point-family-levy
+\begin{proof}
+\emph{Sums of two independent variables.} Let $S$ and $X$ be independent random variables with
+values in $\ZZ^2$. For $n \in \ZZ^2$ the event $\{S + X = n\}$ is the disjoint union over
+$m \in \ZZ^2$ of the events $\{S = m\} \cap \{X = n - m\}$, and $\ZZ^2$ is countable, so by
+countable additivity and independence
+\[
+  P(S + X = n) = \sum_{m \in \ZZ^2}P(S = m)\,P(X = n - m) ,
+\]
+the discrete convolution of the two laws evaluated at $n$.
+
+\emph{The walk.} Write $S_k := X_0 + \dots + X_{k-1}$ for independent steps $X_i$ of law
+$\sigma_9$, so $S_0 = 0$ has the law $\delta_0 = \sigma_9^{*0}$. The variable $S_k$ is a function
+of $X_0, \dots, X_{k-1}$, so it is independent of $X_k$, and $S_{k+1} = S_k + X_k$. By the
+previous paragraph and induction on $k$, $P(S_k = n) = \sigma_9^{*k}(n)$ for every $k \ge 0$ and
+every $n$.
+
+\emph{The geometric time.} The variable $G$ is independent of the walk $(S_k)_{k \ge 0}$, hence of
+each $S_k$, so $P(G = k, S_k = n) = P(G = k)\,P(S_k = n)$. The event
+$\{S_G = n\}$ is the disjoint union over $k \ge 0$ of the events $\{G = k\} \cap \{S_k = n\}$, so
+\[
+  P(S_G = n) = \sum_{k \ge 0}P(G = k)\,P(S_k = n) = (1-p)\sum_{k \ge 0}p^k\sigma_9^{*k}(n)
+  = \kappa^9_t(n) .
+\]
+This uses only the law of $G$ and of the steps; the values of $h$ and $t$ enter only through $p$.
+
+\emph{The \Levy{} measure.} Read $\kappa^9_t$ and $\sigma_9$ as laws on $h\ZZ^2 \subset \RR^2$,
+with the mass of $n$ placed at $hn$. With $\nu_h = t^2/h^2$,
+$p = \tfrac{10}{3}\nu_h/(1 + \tfrac{10}{3}\nu_h) = 10t^2/(3h^2 + 10t^2)$, so by
+Proposition~\ref{prop:resolvent-masks-exact}(4) the law of $\kappa^9_t$ is the mask
+$w = (1-p)\sum_kp^k\sigma_9^{*k}$ of (\ref{eq:resolvent-mask}) for the law of $\sigma_9$, with
+$0 < p < 1$. That law is a symmetric probability law on the full-rank lattice $\Gamma = h\ZZ^2$,
+and it is not $\delta_0$, as $\sigma_9(0) = 0$. So
+Proposition~\ref{prop:resolvent-masks-exact}(1) applies with $\Gamma = h\ZZ^2$ and $\sigma$ the law
+of $\sigma_9$: the law $w$ is infinitely divisible, and it is the compound Poisson law whose
+\Levy{} measure $\nu_w$ is the restriction of $\sum_{k \ge 1}\tfrac{p^k}{k}\sigma_9^{*k}$ to
+$h\ZZ^2 \setminus \{0\}$. In the coordinates of the statement, with the mass of $hn$ read at $n$,
+this is $\ZZ^2 \setminus \{0\}$.
+\end{proof}
+
+\paragraph{Rotation covariance.} How close the nine-point kernel comes to rotation covariance is
+read off the symbol $D_9$ of the nine-point Laplacian. The next statement
+expands $D_9$ in powers of $h$ and finds the first term that depends on the direction of $\omega$.
+
+% shared with blueprint prop:nine-point-family-rotation
+\begin{proposition}[the nine-point symbol is rotation covariant at order $h^4$]
+\label{prop:nine-point-family-rotation}
+Let $h > 0$. For every $\omega \in \RR^2$, with $r = |\omega|$, $\omega = r(\cos\varphi, \sin\varphi)$
+and $P_6(\omega) := \omega_1^6 + 5\omega_1^4\omega_2^2 + 5\omega_1^2\omega_2^4 + \omega_2^6 =
+r^6(1 + \tfrac12\sin^22\varphi)$,
+\[
+  0 \le D_9(\omega) - r^2 + \frac{h^2}{12}r^4 \le \frac{h^4}{360}P_6(\omega), \qquad
+  \Bigl|D_9(\omega) - r^2 + \frac{h^2}{12}r^4 - \frac{h^4}{360}P_6(\omega)\Bigr|
+  \le \frac{h^6r^8}{6048} .
+\]
+The $h^2$ term is a function of $r$ and the $h^4$ term is not. So for $|\omega| = |\omega'| = r$,
+$|D_9(\omega) - D_9(\omega')| \le h^4r^6/240$, and the axis and the diagonal differ by at least
+$h^4r^6/720 - h^6r^8/3024$: $D_9(r(e_1 + e_2)/\sqrt2) - D_9(re_1) \ge h^4r^6/720 - h^6r^8/3024$.
+\end{proposition}
+
+% proof of prop:nine-point-family-rotation
+\begin{proof}
+\emph{Two bounds for $g$.} By Lemma~\ref{lem:cosine-bounds}, for every real $x$,
+\[
+  0 \le g(x) - x^2 + \frac{x^4}{12} \le \frac{x^6}{360}, \qquad
+  -\frac{x^8}{20160} \le g(x) - x^2 + \frac{x^4}{12} - \frac{x^6}{360} \le 0 .
+\]
+
+\emph{The weighted sums.} Write $x = h\omega_1$, $y = h\omega_2$. By the second form of
+Lemma~\ref{lem:nine-point-symbol}, $h^2D_9$ is the sum of $g$ at the four arguments $x$, $y$, $x + y$,
+$x - y$, with the positive weights $\tfrac23, \tfrac23, \tfrac16, \tfrac16$. The same weighted
+sums of the powers are
+\[
+  \tfrac23(x^2 + y^2) + \tfrac16\bigl((x+y)^2 + (x-y)^2\bigr) = h^2r^2, \qquad
+  \tfrac23(x^4 + y^4) + \tfrac16\bigl((x+y)^4 + (x-y)^4\bigr) = h^4r^4,
+\]
+\[
+  \tfrac23(x^6 + y^6) + \tfrac16\bigl((x+y)^6 + (x-y)^6\bigr) = h^6P_6(\omega),
+\]
+by $(x+y)^4 + (x-y)^4 = 2x^4 + 12x^2y^2 + 2y^4$ and
+$(x+y)^6 + (x-y)^6 = 2x^6 + 30x^4y^2 + 30x^2y^4 + 2y^6$. Summing the first bound for $g$ with these
+weights gives $0 \le h^2D_9 - h^2r^2 + h^4r^4/12 \le h^6P_6/360$, which is the first display after
+division by $h^2$. For the second, the eighth powers have $x^8 + y^8 \le (x^2 + y^2)^4 = h^8r^8$ and
+$(x+y)^8 + (x-y)^8 \le ((x+y)^2 + (x-y)^2)^4 = 16h^8r^8$, so their weighted sum is at most
+$(\tfrac23 + \tfrac{16}{6})h^8r^8 = \tfrac{10}{3}h^8r^8$. Since $\tfrac{10}{3}/20160 = 1/6048$, the
+second bound for $g$ gives the second display after division by $h^2$.
+
+\emph{The angle.} $P_6 - r^6 = 2\omega_1^4\omega_2^2 + 2\omega_1^2\omega_2^4 = 2\omega_1^2\omega_2^2r^2$,
+and $\omega_1^2\omega_2^2 = r^4\cos^2\varphi\sin^2\varphi = \tfrac14r^4\sin^22\varphi$. So
+$P_6 = r^6(1 + \tfrac12\sin^22\varphi)$ and $P_6/360 \in [r^6/360, r^6/240]$. The $h^2$ term
+$-r^4/12$ depends on $r$ alone. By the first display, for $|\omega| = |\omega'| = r$ both
+$D_9(\omega)$ and $D_9(\omega')$ lie in the interval from $r^2 - h^2r^4/12$ to
+$r^2 - h^2r^4/12 + h^4r^6/240$, which gives the bound $h^4r^6/240$. The axis $re_1$ and the
+diagonal $r(e_1 + e_2)/\sqrt2$ have $P_6 = r^6$ and $P_6 = \tfrac32r^6$, a difference of
+$h^4r^6/720$ in the $h^4$ term. By the second display each of $D_9(re_1)$, $D_9(r(e_1+e_2)/\sqrt2)$
+differs from its expansion through $h^4$ by at most $h^6r^8/6048$, so the difference is at least
+$h^4r^6/720 - 2h^6r^8/6048 = h^4r^6/720 - h^6r^8/3024$. In particular the $h^4$ term is not a
+function of $r$.
+\end{proof}
+
+So the error of order $h^2$ is isotropic, and the direction enters at order $h^4$. Is the
+nine-point Laplacian the only stencil on the $3 \times 3$ block with this property? The question is
+asked among the nine-point stencils that have the symmetries of the square and are consistent with
+the Laplacian, the class that the next definition names.
+
+% shared with blueprint def:nine-point-stencil
+\begin{definition}[nine-point stencils]
+\label{def:nine-point-stencil}
+A \emph{nine-point stencil} on $h\ZZ^2$ is an operator
+$Lu(n) = h^{-2}\sum_{m \in \{-1,0,1\}^2}c_mu(n + m)$ with real weights $c_m$ that do not depend on
+$h$. Its symbol is $-D_L$, so that $L$ maps $n \mapsto e^{ih\langle n, \omega\rangle}$ to
+$-D_L(\omega)$ times itself. The stencil is \emph{consistent with $\Delta$} if
+$D_L(\omega) = |\omega|^2 + O(h^2)$ as $h \to 0$, at every fixed $\omega$. It is \emph{invariant
+under the signed permutations} if $c_{\mathfrak{s}m} = c_m$ for every $m$ and every signed
+permutation $\mathfrak{s}$ of the axes, that is every additive bijection of $\ZZ^2$ that permutes
+$\{\pm e_1, \pm e_2\}$.
+\end{definition}
+
+% shared with blueprint prop:nine-point-family-unique
+\begin{proposition}[Collatz's stencil $\Delta_9$ is the one nine-point stencil isotropic at order $h^2$]
+\label{prop:nine-point-family-unique}
+The nine-point stencils on $h\ZZ^2$ that are invariant under the signed permutations and consistent
+with $\Delta$ (Definition~\ref{def:nine-point-stencil}) are exactly those with
+$D_L = D_\beta := (1-\beta)D_5 + \beta D_\times$, $\beta \in \RR$. Here
+$h^2D_\times(\omega) := 2 - 2\cos x\cos y$, with $x = h\omega_1$, $y = h\omega_2$. For each $\beta$,
+at fixed $\omega$,
+\[
+  D_\beta(\omega) = |\omega|^2 - \frac{h^2}{12}\bigl(\omega_1^4 + \omega_2^4 + 6\beta\omega_1^2\omega_2^2\bigr)
+  + O(h^4) .
+\]
+The $h^2$ term is a function of $|\omega|$ exactly at $\beta = 1/3$, where $D_\beta = D_9$. For
+every $\beta$ the axis and the diagonal differ. Let $\omega = e_1$ and
+$\omega' = (e_1 + e_2)/\sqrt2$. There is $c > 0$ such that
+$|D_\beta(\omega) - D_\beta(\omega')| \ge ch^4$ for all small $h > 0$, and such that, when
+$\beta \ne 1/3$, also $|D_\beta(\omega) - D_\beta(\omega')| \ge ch^2$. So no such stencil reaches
+rotation covariance of order $h^6$: $h^{-6}|D_\beta(\omega) - D_\beta(\omega')| \to \infty$ as
+$h \to 0$.
+\end{proposition}
+
+% proof of prop:nine-point-family-unique
+\begin{proof}
+\emph{The family.} With $x = h\omega_1$, $y = h\omega_2$, the symbol of a nine-point stencil is
+$h^2D_L(\omega) = -\sum_{a, b \in \{-1, 0, 1\}}c_{(a,b)}e^{i(ax + by)}$. Let the stencil be invariant
+under the signed permutations. Two of them, $(m_1, m_2) \mapsto (-m_1, m_2)$ and
+$(m_1, m_2) \mapsto (m_2, m_1)$, already give one weight $c_0$ at the centre, one weight $c_a$ at the
+four axis points and one weight $c_d$ at the four diagonal points. As $e^{-ix} + e^{ix} = 2\cos x$,
+the symbol is $h^2D_L(\omega) = -c_0 - 2c_a(\cos x + \cos y) - 4c_d\cos x\cos y$. Consistency gives
+$D_L(\omega) - |\omega|^2 \to 0$ as $h \to 0$, at every fixed $\omega$. At $\omega = 0$,
+$h^2(D_L(0) - 0) = -(c_0 + 4c_a + 4c_d)$ for every $h > 0$, while the left side tends to $0$, so
+$c_0 = -4c_a - 4c_d$. With this, and $1 - \cos x = g(x)/2$, $1 - \cos x\cos y = (g(x+y) + g(x-y))/4$,
+\[
+  h^2D_L = c_a\bigl(g(x) + g(y)\bigr) + c_d\bigl(g(x+y) + g(x-y)\bigr) .
+\]
+At $\omega = e_1$ this is $D_L(e_1) = (c_a + 2c_d)g(h)/h^2$. By the first bound of
+Lemma~\ref{lem:cosine-bounds}, $0 \le h^2 - g(h) \le h^4/12$, so $g(h)/h^2 \to 1$, and
+$D_L(e_1) \to 1$ requires $c_a + 2c_d = 1$. Put $\beta := 2c_d$. Then $c_a = 1 - \beta$, and as
+$h^2D_5 = g(x) + g(y)$ and $h^2D_\times = (g(x+y) + g(x-y))/2$, the symbol is
+$(1-\beta)D_5 + \beta D_\times$.
+
+Conversely, let a nine-point stencil have $D_L = D_\beta$ at every $h > 0$. The stencil with the
+weights $c_0 = 2\beta - 4$, $c_a = 1 - \beta$, $c_d = \beta/2$ has the symbol $D_\beta$, by the
+computation above. The weights of a nine-point stencil are determined by its symbol at $h = 1$. Let
+$\sum_{a,b}d_{(a,b)}e^{i(ax + by)} = 0$ for all real $x$, $y$. At fixed $y$, the numbers
+$A_a := \sum_bd_{(a,b)}e^{iby}$ satisfy $A_{-1}e^{-ix} + A_0 + A_1e^{ix} = 0$ for every $x$. At
+$x = 0$, $\pi$, $\pi/2$ this reads $A_{-1} + A_0 + A_1 = 0$, $-A_{-1} + A_0 - A_1 = 0$ and
+$-iA_{-1} + A_0 + iA_1 = 0$, so $A_0 = 0$, $A_{-1} + A_1 = 0$ and $A_1 - A_{-1} = 0$, and all three
+vanish. The same argument in $y$ gives $d = 0$. So $L$ has the weights $2\beta - 4$ at the centre,
+$1 - \beta$ on the axes and $\beta/2$ on the diagonals: $c_m$ depends on $m$ only through
+$|m_1| + |m_2|$. A signed permutation $\mathfrak{s}$ maps $e_1$ and $e_2$ to $\pm e_j$ and $\pm e_k$
+with $j \ne k$, since $\mathfrak{s}e_2 = \pm\mathfrak{s}e_1$ would give $e_2 = \pm e_1$. So
+$\mathfrak{s}m = m_1\mathfrak{s}e_1 + m_2\mathfrak{s}e_2$ has the absolute values of the coordinates
+of $m$, possibly exchanged. Hence $\mathfrak{s}m \in \{-1, 0, 1\}^2$ for $m \in \{-1, 0, 1\}^2$, and
+$c_{\mathfrak{s}m} = c_m$. Consistency follows from the expansion below: for $0 < h \le 1$,
+$|D_\beta(\omega) - |\omega|^2| \le h^2\bigl(|\omega_1^4 + \omega_2^4 + 6\beta\omega_1^2\omega_2^2|/12
++ C_\beta|\omega|^6\bigr)$.
+
+\emph{The $h^2$ term.} By the bound $0 \le g(z) - z^2 + z^4/12 \le z^6/360$ of
+Lemma~\ref{lem:cosine-bounds}, applied at $x$, $y$, $x \pm y$,
+\[
+  h^2D_\beta = x^2 + y^2 - \frac1{12}\Bigl((1-\beta)(x^4 + y^4)
+  + \frac\beta2\bigl((x+y)^4 + (x-y)^4\bigr)\Bigr) + E ,
+\]
+where
+\[
+  |E| \le \frac1{360}\Bigl(|1-\beta|(x^6 + y^6) + \frac{|\beta|}2\bigl((x+y)^6 + (x-y)^6\bigr)\Bigr) .
+\]
+Since $\tfrac12((x+y)^4 + (x-y)^4) = x^4 + 6x^2y^2 + y^4$, the bracket is
+$x^4 + y^4 + 6\beta x^2y^2$, and $|E| \le C_\beta h^6|\omega|^6$ with $C_\beta := (|1-\beta| +
+4|\beta|)/360$, using $(x+y)^6 + (x-y)^6 \le ((x+y)^2 + (x-y)^2)^3 = 8h^6|\omega|^6$. Dividing by $h^2$ gives the display. At $\beta = 1/3$ the quartic
+$\omega_1^4 + \omega_2^4 + 6\beta\omega_1^2\omega_2^2$ is $|\omega|^4$, a function of $|\omega|$.
+Conversely, if it is $f(|\omega|^2)$ for some $f$, then the points $(1, 1)$ and $(\sqrt2, 0)$, both
+with $|\omega|^2 = 2$, give $f(2) = 2 + 6\beta$ and $f(2) = 4$, so $\beta = 1/3$. At
+$\beta = 1/3$, $\tfrac23(g(x) + g(y)) + \tfrac16(g(x+y) + g(x-y))$ is $h^2D_9$ by
+Lemma~\ref{lem:nine-point-symbol}.
+
+\emph{The lower bounds.} Take $\omega = e_1$ and $\omega' = (e_1 + e_2)/\sqrt2$. For
+$\beta \ne 1/3$ the quartic is $1$ at $\omega$ and $(1 + 3\beta)/2$ at $\omega'$, so
+$|D_\beta(\omega) - D_\beta(\omega')| \ge \tfrac{h^2}{24}|1 - 3\beta| - 2C_\beta h^4$, which is at least
+$\tfrac{h^2}{48}|1 - 3\beta|$ for small $h$, and so at least $ch^4$ with $c = |1 - 3\beta|/48$ when
+also $h \le 1$. For $\beta = 1/3$, Proposition~\ref{prop:nine-point-family-rotation} gives
+$D_9(\omega') - D_9(\omega) \ge h^4/720 - h^6/3024 \ge h^4/1440$ for $h \le 1$. In both cases the
+difference is at least a positive constant times $h^4$ for small $h$, so $h^{-6}$ times it tends to
+infinity.
+\end{proof}
+
+What a pyramid applies is the kernel. At index $\gamma$ the transfer of the nine-point member is
+$(1 + t^2D_9)^{-\gamma}$, and it is read against the product $\eta = tr$ of frequency and range and
+the ratio $\rho = h/t$ of the grid spacing to the range. The next statement carries the bound on
+$D_9$ over to this transfer.
+
+% shared with blueprint prop:nine-point-family-kernel
+\begin{proposition}[the nine-point kernel is rotation covariant at order $\rho^4$]
+\label{prop:nine-point-family-kernel}
+Let $h, t > 0$ and $\gamma \ge 1$ an integer. For $|\omega| = |\omega'| = r \le \pi/h$ put $\eta = tr$,
+$\rho = h/t$ and $\beta_0 := 8/(3\pi^2)$. Then
+\[
+  \bigl|(1 + t^2D_9(\omega))^{-\gamma} - (1 + t^2D_9(\omega'))^{-\gamma}\bigr|
+  \le \frac{\gamma\rho^4\eta^6}{240(1 + \beta_0\eta^2)^{\gamma+1}} .
+\]
+This is $O(\rho^4)$ at fixed $\eta$, and uniformly on the Nyquist disc $r \le \pi/h$ when
+$\gamma \ge 2$, with bound $\gamma\rho^4/(240\beta_0^3)$. At $\gamma = 1$ it gives $O(\rho^2)$
+uniformly, with bound $\pi^2\rho^2/(240\beta_0^2)$.
+\end{proposition}
+
+% proof of prop:nine-point-family-kernel
+\begin{proof}
+\emph{A lower bound for $D_9$.} By the second form of Lemma~\ref{lem:nine-point-symbol} and $g \ge 0$,
+$h^2D_9 \ge \tfrac23(g(x) + g(y))$. For $|z| \le \pi$, $g(z) = 4\sin^2(z/2) \ge 4z^2/\pi^2$ by
+Jordan's inequality. On the Nyquist disc $|x|, |y| \le h|\omega| \le \pi$, so
+$D_9(\omega) \ge \tfrac23\cdot\tfrac{4}{\pi^2}|\omega|^2 = \beta_0r^2$, and
+$t^2D_9 \ge \beta_0\eta^2$ at $\omega$ and at $\omega'$.
+
+\emph{The mean value bound.} Let $A, B \ge c \ge 0$. We show
+\[
+  \bigl|(1 + A)^{-\gamma} - (1 + B)^{-\gamma}\bigr| \le \gamma|A - B|\,(1 + c)^{-\gamma-1} ,
+\]
+the bound the mean value theorem gives, since $v \mapsto (1 + v)^{-\gamma}$ has a derivative of
+modulus $\gamma(1 + v)^{-\gamma-1}$, decreasing in $v \ge 0$. By symmetry let $A \le B$, and put
+$x := 1 + A$, $y := 1 + B$, so that $1 + c \le x \le y$. For $0 \le x \le y$,
+$y^\gamma - x^\gamma \le \gamma y^{\gamma-1}(y - x)$, by induction on $\gamma$ from
+$y^{\gamma+1} - x^{\gamma+1} = y(y^\gamma - x^\gamma) + x^\gamma(y - x)$ and $x^\gamma \le y^\gamma$.
+Hence
+\[
+  0 \le x^{-\gamma} - y^{-\gamma} = \frac{y^\gamma - x^\gamma}{x^\gamma y^\gamma}
+  \le \frac{\gamma(y - x)}{x^\gamma y} \le \frac{\gamma(y - x)}{(1 + c)^{\gamma+1}} .
+\]
+
+\emph{The bound.} Apply the mean value bound to $A = t^2D_9(\omega)$ and $B = t^2D_9(\omega')$, both at
+least $c = \beta_0\eta^2$. By Proposition~\ref{prop:nine-point-family-rotation},
+$|A - B| = t^2|D_9(\omega) - D_9(\omega')| \le t^2h^4r^6/240 = \rho^4\eta^6/240$, using
+$t^2h^4r^6 = (h/t)^4(tr)^6$. This is the display.
+
+\emph{The uniform forms.} For $\gamma \ge 2$, $\gamma + 1 \ge 3$ and $1 + \beta_0\eta^2 \ge 1$, so
+$(1 + \beta_0\eta^2)^{\gamma+1} \ge (1 + \beta_0\eta^2)^3 \ge (\beta_0\eta^2)^3$, and
+$\eta^6/(1 + \beta_0\eta^2)^{\gamma+1} \le \beta_0^{-3}$. For $\gamma = 1$,
+$\beta_0^2\eta^6 = \eta^2(\beta_0\eta^2)^2 \le \eta^2(1 + \beta_0\eta^2)^2$, and on the Nyquist disc
+$\rho^2\eta^2 = h^2r^2 \le \pi^2$. So
+$\rho^4\eta^6/(1 + \beta_0\eta^2)^2 \le \rho^2(\rho^2\eta^2)/\beta_0^2 \le \pi^2\rho^2/\beta_0^2$, and the bound
+is at most $\pi^2\rho^2/(240\beta_0^2)$.
+\end{proof}
+
+At index $1$ the bound is uniform on the Nyquist disc only at order $\rho^2$. Is that a weakness of
+the bound or of the kernel? The next statement shows that it is the kernel's.
+
+% shared with blueprint prop:nine-point-family-sharp
+\begin{proposition}[at index $1$ the order $\rho^2$ is sharp]
+\label{prop:nine-point-family-sharp}
+At $\gamma = 1$ the uniform order $\rho^2$ of Proposition~\ref{prop:nine-point-family-kernel} is sharp. At fixed
+phase $\theta = h\omega$ with $\Phi_9(\theta) > 0$ the transfer is
+$(1 + t^2D_9(\omega))^{-1} = \rho^2/\Phi_9(\theta) + O(\rho^4)$ as $\rho \to 0$, and $\Phi_9$ is not
+constant on the circle $|\theta| = \pi$. So there is $c > 0$ such that for every $0 < \rho \le 1$
+some $\omega$, $\omega'$ with $|\omega| = |\omega'| = \pi/h$ have
+$\bigl|(1 + t^2D_9(\omega))^{-1} - (1 + t^2D_9(\omega'))^{-1}\bigr| \ge c\rho^2$.
+\end{proposition}
+
+% proof of prop:nine-point-family-sharp
+\begin{proof}
+\emph{The expansion.} As $t^2/h^2 = \rho^{-2}$, $t^2D_9(\omega) = \rho^{-2}\Phi_9(\theta)$, so the
+transfer is exactly
+\[
+  (1 + \rho^{-2}\Phi_9(\theta))^{-1} = \frac{\rho^2}{\rho^2 + \Phi_9(\theta)}
+  = \frac{\rho^2}{\Phi_9(\theta)} - \frac{\rho^4}{\Phi_9(\theta)(\rho^2 + \Phi_9(\theta))} ,
+\]
+and the last term is at most $\rho^4/\Phi_9(\theta)^2$ in absolute value when $\Phi_9(\theta) > 0$.
+
+\emph{Two points of the circle.} Take $\theta = (\pi, 0)$ and $\theta' = (\pi/\sqrt2)(1, 1)$, both
+of length $\pi$ and in the square $[-\pi, \pi]^2$. From Definition~\ref{def:nine-point-laplacian},
+$\Phi_9(\theta) = \tfrac{10}{3} - \tfrac43\cdot0 + \tfrac23 = 4$. At $\theta'$, put
+$\chi_0 := \cos(\pi/\sqrt2)$. Since $\tfrac43 < \sqrt2 < \tfrac32$, $\pi/\sqrt2$ lies between
+$2\pi/3$ and $3\pi/4$, so $-1 < \chi_0 < \cos(2\pi/3) = -\tfrac12$. The function
+$F(z) := \tfrac{10}{3} - \tfrac83z - \tfrac23z^2$ has $F'(z) = -\tfrac83 - \tfrac43z < 0$ for
+$z > -2$, so $\Phi_9(\theta') = F(\chi_0) > F(-\tfrac12) = \tfrac92$, and, as $\chi_0 \ge -1$,
+$\Phi_9(\theta') \le F(-1) = \tfrac{16}{3}$. So $\Phi_9$ is not constant on the circle
+$|\theta| = \pi$.
+
+\emph{The bound.} With $\omega = \theta/h$ and $\omega' = \theta'/h$, the exact form of the transfer
+gives
+\[
+  \frac{\rho^2}{\rho^2 + 4} - \frac{\rho^2}{\rho^2 + \Phi_9(\theta')}
+  = \frac{\rho^2\bigl(\Phi_9(\theta') - 4\bigr)}{(\rho^2 + 4)(\rho^2 + \Phi_9(\theta'))}
+  \ge \frac{\rho^2\cdot\tfrac12}{5\cdot\tfrac{19}{3}} = \frac{3}{190}\rho^2
+\]
+for $0 < \rho \le 1$, using $\Phi_9(\theta') - 4 > \tfrac12$ and $\Phi_9(\theta') \le \tfrac{16}{3}$.
+
+The proof uses no cited fact.
+\end{proof}
+
+So at index $1$ the anisotropy of the nine-point kernel sits at high frequency. At a fixed product
+of frequency and range it is $O(\rho^4)$. Near the Nyquist circle the transfer is
+$\rho^2/\Phi_9(\theta)$ to leading order, and $\Phi_9$ varies around that circle, so the uniform
+order is $\rho^2$. At index $\gamma \ge 2$ the bound is $O(\rho^4)$ uniformly on the Nyquist disc.
+
+Isotropy at order $h^2$ does not make the nine-point Laplacian more accurate. By
+Proposition~\ref{prop:nine-point-family-rotation}, $D_9 = |\omega|^2 - \tfrac{h^2}{12}|\omega|^4 +
+O(h^4)$ at fixed $\omega$, so the error of order $h^2$ is still there, and only its dependence on the
+direction has moved to order $h^4$.
+
+\paragraph{The principle.} The next property of the continuum step is the implicit-Euler principle
+of Definition~\ref{def:implicit-euler-principle}. Which of the kernels keep it, and on which
+neighbourhoods? The next definition names the two neighbourhoods of a site in the plane. It also
+allows a kernel with signed weights, since the kernel of the full Mehrstellen scheme has negative
+weights at small ranges.
+
+% shared with blueprint def:neighbourhood-principle
+\begin{definition}[the signed principle on a neighbourhood]
+\label{def:neighbourhood-principle}
+Let $d \ge 1$, let $\mathcal{N} \subset \ZZ^d \setminus \{0\}$ be finite and symmetric, and read
+$\mathcal{N}$-maxima and $\mathcal{N}$-minima as in Definition~\ref{def:implicit-euler-principle},
+kernels on $h\ZZ^d$ being indexed by $\ZZ^d$. A real symmetric summable kernel $\kappa$ on $\ZZ^d$ of
+mass one, not necessarily positive, has the \emph{signed principle on $\mathcal{N}$} if, for every
+bounded real $f$, the output $u = \kappa * f$ has $u(x) \le f(x)$ at every $\mathcal{N}$-maximum $x$
+of $u$, and $u(x) \ge f(x)$ at every $\mathcal{N}$-minimum. For a symmetric probability $\kappa$ it
+is the principle on $\mathcal{N}$ of Definition~\ref{def:implicit-euler-principle}. On $\ZZ^2$,
+$\mathcal{N}_4 := \{\pm e_1, \pm e_2\}$ is the set of the axis neighbours and
+$\mathcal{N}_8 := \mathcal{N}_4 \cup \{\pm e_1 \pm e_2\}$ that of the eight neighbours.
+\end{definition}
+
+The principle quantifies over every bounded input, which makes it hard to check directly. When the
+kernel has a summable convolution inverse, the next statement reduces it to the weights of that
+inverse. Off the origin they must vanish outside $\mathcal{N}$ and be nonpositive on it.
+
+% shared with blueprint prop:grid-implicit-euler-principle
+\begin{proposition}[the implicit-Euler principle on a grid neighbourhood]
+\label{prop:grid-implicit-euler-principle}
+Let $d \ge 1$, let $\mathcal{N} \subset \ZZ^d \setminus \{0\}$ be finite and symmetric, and let
+$\kappa$ be a real symmetric summable kernel of mass one on $\ZZ^d$ with a summable convolution inverse
+$\kappa^{*(-1)}$, $\kappa * \kappa^{*(-1)} = \delta_0$. Then $\kappa$ has the signed principle on
+$\mathcal{N}$ if and only if $\kappa^{*(-1)} * u = u - Lu$ for every bounded $u$, where
+$Lu(x) = \sum_{n \in \mathcal{N}}r_n\bigl(u(x+n) - u(x)\bigr)$ with all $r_n \ge 0$. When $\kappa$ is
+a probability, the signed principle on $\mathcal{N}$ is the principle on $\mathcal{N}$.
+\end{proposition}
+
+% proof of prop:grid-implicit-euler-principle
+\begin{proof}
+All kernels and functions below live on $\ZZ^d$, and $d \ge 1$ is arbitrary. Write
+$k := \kappa^{*(-1)}$. Convolution of summable kernels is commutative, and convolution of summable
+kernels with bounded functions is associative. So for bounded $f$ and $u$, $u = \kappa * f$ gives
+$k * u = (k * \kappa) * f = f$, and $f = k * u$ gives $\kappa * f = (\kappa * k) * u = u$. In
+particular every bounded $u$ is the output of the bounded input $f := k * u$.
+
+\emph{If.} Let $k * u = u - Lu$ for every bounded $u$, with all $r_n \ge 0$. Let $f$ be bounded and
+$u := \kappa * f$, so that $f = k * u = u - Lu$. At an $\mathcal{N}$-maximum $x$ of $u$ every term
+$r_n(u(x+n) - u(x))$ is nonpositive, so $f(x) = u(x) - Lu(x) \ge u(x)$. At an $\mathcal{N}$-minimum
+every term is nonnegative and $f(x) \le u(x)$.
+
+\emph{Only if.} Let $\kappa$ have the signed principle on $\mathcal{N}$. For a bounded $u$, the input
+$f = k * u$ has the output $u$, so the principle at the origin reads $(k * u)(0) \ge u(0)$ whenever
+$0$ is an $\mathcal{N}$-maximum of $u$. And $(k * u)(0) = \sum_mk(m)u(-m)$. Two choices of $u$
+determine $k$ off the origin.
+\begin{itemize}
+\item Let $n \notin \mathcal{N} \cup \{0\}$ and $u = \pm\mathbf{1}_{\{-n\}}$. As $\mathcal{N}$ is
+symmetric, $-n \notin \mathcal{N}$, so $u$ vanishes at $0$ and on $\mathcal{N}$, and the origin is an
+$\mathcal{N}$-maximum with $u(0) = 0$. The principle gives $\pm k(n) \ge 0$, so $k(n) = 0$.
+\item Let $-n \in \mathcal{N}$ and $u = -\mathbf{1}_{\{-n\}}$. Then $u(0) = 0 \ge u$ on
+$\mathcal{N}$, so the origin is an $\mathcal{N}$-maximum, and the principle gives $-k(n) \ge 0$.
+\end{itemize}
+For $n \in \mathcal{N}$ put $r_n := -k(-n) \ge 0$. So $k$ vanishes off $\mathcal{N} \cup \{0\}$ and
+$k(-n) = -r_n$ for $n \in \mathcal{N}$. The sum over $\ZZ^d$ of a convolution of two summable
+kernels is the product of their sums, so summing $\kappa * k = \delta_0$ gives
+$\bigl(\sum_m\kappa(m)\bigr)\bigl(\sum_mk(m)\bigr) = 1$, and $\sum_mk(m) = 1$ by mass one. As $k$
+vanishes off $\mathcal{N} \cup \{0\}$ and $\mathcal{N}$ is symmetric,
+$k(0) = 1 - \sum_{n \in \mathcal{N}}k(-n) = 1 + \sum_{n \in \mathcal{N}}r_n$. Hence, for bounded $u$,
+\[
+  (k * u)(x) = \sum_mk(m)u(x - m) = k(0)u(x) - \sum_{n \in \mathcal{N}}r_nu(x + n)
+  = u(x) - Lu(x) .
+\]
+The last sentence of the statement is Definition~\ref{def:neighbourhood-principle}.
+\end{proof}
+
+For the resolvent of a stencil the inverse is known. It is the finitely supported kernel of the
+operator $1 - t^2\Delta$ itself, so the test reads the principle off the weights of the stencil.
+The first instance is the five-point kernel. Its principle on $\mathcal{N}_4$ is the grid half of
+the stage lemma of the theory paper (Proposition~\ref{prop:stage-lemma}(2)). The criterion gives
+it from the signs of the five-point weights, and the principle on $\mathcal{N}_8$ follows from it.
+
+% shared with blueprint prop:grid-implicit-euler-principle-five
+\begin{proposition}[the five-point kernel has the principle]
+\label{prop:grid-implicit-euler-principle-five}
+For every $h, t > 0$ the five-point kernel $\kappa_t$ of Proposition~\ref{prop:discrete-helmholtz} at $d = 2$
+has the principle on $\mathcal{N}_4$, and hence the principle on $\mathcal{N}_8$. More generally, for
+a finite symmetric $\mathcal{N} \subset \ZZ^2 \setminus \{0\}$, $\kappa_t$ has the principle on
+$\mathcal{N}$ if and only if $\mathcal{N} \supseteq \mathcal{N}_4$.
+\end{proposition}
+
+% proof of prop:grid-implicit-euler-principle-five
+\begin{proof}
+
+By Proposition~\ref{prop:discrete-helmholtz}(1)--(2), $\kappa_t$ is a probability kernel invariant under the
+signed permutations, so it is real, symmetric, summable and of mass one. The operator
+$1 - t^2\Delta_h$ is the convolution with the finitely supported kernel
+$k_5 := (1 + 4\nu_h)\delta_0 - \nu_h\sum_{n \in \mathcal{N}_4}\delta_n$, $\nu_h = t^2/h^2$, and
+$k_5 * \kappa_t = (1 - t^2\Delta_h)\kappa_t = \delta_0$ by Proposition~\ref{prop:discrete-helmholtz}(1). So
+$\kappa^{*(-1)}_t = k_5$, and $k_5 * u = u - Lu$ with
+$Lu(x) = \nu_h\sum_{n \in \mathcal{N}_4}(u(x+n) - u(x))$, all $r_n = \nu_h \ge 0$.
+Proposition~\ref{prop:grid-implicit-euler-principle} at $d = 2$ gives the principle on
+$\mathcal{N}_4$.
+
+Let $\mathcal{N} \subset \ZZ^2 \setminus \{0\}$ be finite and symmetric. If
+$\mathcal{N} \supseteq \mathcal{N}_4$, every $\mathcal{N}$-maximum is an $\mathcal{N}_4$-maximum and
+every $\mathcal{N}$-minimum an $\mathcal{N}_4$-minimum, so the principle on $\mathcal{N}_4$ implies the
+principle on $\mathcal{N}$. With $\mathcal{N} = \mathcal{N}_8$ this is the principle on
+$\mathcal{N}_8$. Conversely, let $\kappa_t$ have the principle on $\mathcal{N}$. By
+Proposition~\ref{prop:grid-implicit-euler-principle}, applied with the summable inverse $k_5$, there
+are weights $r_n \ge 0$, $n \in \mathcal{N}$, with
+$(k_5 * u)(x) = u(x) - \sum_{n \in \mathcal{N}}r_n\bigl(u(x+n) - u(x)\bigr)$ for every bounded $u$.
+Let $m \ne 0$ with $m \notin \mathcal{N}$, and let $u$ be the indicator of $\{-m\}$. As $\mathcal{N}$
+is symmetric, $-m \notin \mathcal{N}$, so $u$ vanishes at the origin and on $\mathcal{N}$, and the
+right side vanishes at $x = 0$. The left side is $(k_5 * u)(0) = \sum_jk_5(j)u(-j) = k_5(m)$. So $k_5$
+vanishes off $\mathcal{N} \cup \{0\}$. As $k_5(n) = -\nu_h \ne 0$ for $n \in \mathcal{N}_4$, this gives
+$\mathcal{N}_4 \subseteq \mathcal{N}$.
+\end{proof}
+
+% shared with blueprint prop:grid-implicit-euler-principle-nine
+\begin{proposition}[the nine-point kernel has the principle on eight neighbours]
+\label{prop:grid-implicit-euler-principle-nine}
+For every $h, t > 0$ the nine-point kernel $\kappa^9_t$ of Proposition~\ref{prop:nine-point-family} has the principle on $\mathcal{N}_8$.
+More generally, for a finite symmetric $\mathcal{N} \subset \ZZ^2 \setminus \{0\}$, $\kappa^9_t$ has
+the principle on $\mathcal{N}$ if and only if $\mathcal{N} \supseteq \mathcal{N}_8$.
+\end{proposition}
+
+% proof of prop:grid-implicit-euler-principle-nine
+\begin{proof}
+
+By Proposition~\ref{prop:nine-point-family}, $\kappa^9_t$ is a probability kernel invariant under the signed
+permutations. The operator $1 - t^2\Delta_9$ is the convolution with a finitely supported kernel
+$k_9$, and $k_9 * \kappa^9_t = \delta_0$ by Proposition~\ref{prop:nine-point-family}(1), so
+$(\kappa^9_t)^{*(-1)} = k_9$. As $4\cdot4 + 4\cdot1 = 20$, the definition of $\Delta_9$ gives
+\[
+  k_9 * u = u - t^2\Delta_9u = u - Lu, \qquad
+  Lu(x) = \frac{2\nu_h}{3}\sum_{n \in \mathcal{N}_4}\bigl(u(x+n) - u(x)\bigr)
+  + \frac{\nu_h}{6}\sum_{n \in \mathcal{N}_8 \setminus \mathcal{N}_4}\bigl(u(x+n) - u(x)\bigr) ,
+\]
+with nonnegative weights on $\mathcal{N}_8$. Proposition~\ref{prop:grid-implicit-euler-principle}
+at $d = 2$ gives the principle on $\mathcal{N}_8$.
+
+Let $\mathcal{N} \subset \ZZ^2 \setminus \{0\}$ be finite and symmetric. If
+$\mathcal{N} \supseteq \mathcal{N}_8$, the principle on $\mathcal{N}_8$ implies the principle on
+$\mathcal{N}$, as in the proof of Proposition~\ref{prop:grid-implicit-euler-principle-five}.
+Conversely, if $\kappa^9_t$ has the principle on $\mathcal{N}$, the argument of that proof, with $k_9$
+in place of $k_5$, shows that $k_9$ vanishes off $\mathcal{N} \cup \{0\}$. In the display the
+coefficient of $u(x+n)$ is $k_9(-n)$, and the weights are even in $n$, so
+$k_9(n) = -\tfrac{2\nu_h}{3}$ for $n \in \mathcal{N}_4$ and $k_9(n) = -\tfrac{\nu_h}{6}$ for
+$n \in \mathcal{N}_8 \setminus \mathcal{N}_4$, both nonzero. So $\mathcal{N}_8 \subseteq \mathcal{N}$.
+\end{proof}
+
+On $\mathcal{N}_4$ the test fails for the nine-point Laplacian, since the inverse of its resolvent has
+nonzero weights at the diagonal neighbours. The next statement gives an input on which the
+principle fails.
+
+% shared with blueprint prop:grid-implicit-euler-principle-nine-axis
+\begin{proposition}[the nine-point kernel has no principle on the axis neighbours]
+\label{prop:grid-implicit-euler-principle-nine-axis}
+For every $h, t > 0$ the nine-point kernel $\kappa^9_t$ of Proposition~\ref{prop:nine-point-family} does not have
+the principle on $\mathcal{N}_4$. Explicitly, take $u(0) = 0$, $u(\pm e_i) = -\varepsilon$,
+$u(\pm e_1 \pm e_2) = 1$, otherwise $0$, with $0 < \varepsilon < 1/4$, and
+$f := u - t^2\Delta_9u$. Then $u = \kappa^9_t * f$, the origin is a strict $\mathcal{N}_4$-maximum
+of $u$, and $f(0) = -\tfrac{\nu_h}{6}(4 - 16\varepsilon) < 0 = u(0)$.
+\end{proposition}
+
+% proof of prop:grid-implicit-euler-principle-nine-axis
+\begin{proof}
+The function $u$ is finitely supported, so $f$ is bounded. With $k_9$ the kernel of
+$1 - t^2\Delta_9$ as in the proof of Proposition~\ref{prop:grid-implicit-euler-principle-nine}, $f = k_9 * u$ and
+$\kappa^9_t * f = (\kappa^9_t * k_9) * u = u$ by Proposition~\ref{prop:nine-point-family}(1) and associativity. The
+origin is a strict $\mathcal{N}_4$-maximum, since $u(0) = 0 > -\varepsilon = u(\pm e_i)$. At the
+origin,
+\[
+  t^2\Delta_9u(0) = \frac{\nu_h}{6}\bigl(4\cdot4\cdot(-\varepsilon) + 4\cdot1 - 20\cdot0\bigr)
+  = \frac{\nu_h}{6}(4 - 16\varepsilon) ,
+\]
+so $f(0) = -\tfrac{\nu_h}{6}(4 - 16\varepsilon)$, negative because $\varepsilon < 1/4$. The principle
+on $\mathcal{N}_4$ would require $u(0) \le f(0)$, which fails.
+\end{proof}
+
+The mask of the exact frame \Matern{} pyramid of
+Proposition~\ref{prop:grid-pyramid-not-isotropic}(3) is the product of two sampled Laplace masks,
+one along each axis. Each of them has the principle on its line. Does the product keep it in the
+plane? The theory paper answers this for every neighbourhood. In $d \ge 2$ the frame mask has the
+principle on no finite symmetric neighbourhood, while each axis pass has it on every such
+neighbourhood that contains its two axis neighbours
+(Proposition~\thnum{prop:grid-frame-step-not-selected} of \theorypaper{}). The next statement reaches the case of
+$\mathcal{N}_8$ in the plane by the route of the criterion, through the inverse of the mask, and so
+places the frame mask beside the two stencils.
+
+% shared with blueprint prop:grid-implicit-euler-principle-frame
+\begin{proposition}[the frame mask has no principle on eight neighbours]
+\label{prop:grid-implicit-euler-principle-frame}
+Let $0 < a < 1$, let $\lambda^{\mathrm{L}}_a(n) := \tfrac{1-a}{1+a}a^{|n|}$, $n \in \ZZ$, be the
+sampled Laplace mask of ratio $a$, and let
+$\kappa(n_1, n_2) := \lambda^{\mathrm{L}}_a(n_1)\lambda^{\mathrm{L}}_a(n_2)$ be the frame mask
+$\lambda^{\mathrm{L}}_a \otimes \lambda^{\mathrm{L}}_a$ of Proposition~\ref{prop:grid-pyramid-not-isotropic}(3) on
+$\ZZ^2$. Then $\kappa$ does not have the principle on $\mathcal{N}_8$, although each of its axis passes
+has the principle on the line: on $\ZZ$, $\lambda^{\mathrm{L}}_a$ has the principle on $\{\pm1\}$.
+\end{proposition}
+
+% proof of prop:grid-implicit-euler-principle-frame
+\begin{proof}
+\emph{The inverse on the line.} Put $\varsigma := a/(1-a)^2 > 0$, so that $\varsigma(1-a)^2 = a$,
+and write $\lambda := \lambda^{\mathrm{L}}_a$. Then
+\[
+(1 + 2\varsigma)\lambda(m) - \varsigma\bigl(\lambda(m+1) + \lambda(m-1)\bigr) = \delta_0(m),
+\qquad m \in \ZZ .
+\]
+Let $c := \tfrac{1-a}{1+a}$. For $m \ne 0$, $\lambda(m) = c\,a^{|m|}$ and the two values
+$\lambda(m \pm 1)$ are $c\,a^{|m|-1}$ and $c\,a^{|m|+1}$, so the left side is $c\,a^{|m|-1}\bigl((1 + 2\varsigma)a - \varsigma(1 +
+a^2)\bigr) = c\,a^{|m|-1}\bigl(a - \varsigma(1-a)^2\bigr) = 0$. For $m = 0$ it is
+$c\bigl(1 + 2\varsigma - 2\varsigma a\bigr) = c\bigl(1 + 2a/(1-a)\bigr) = c\,(1+a)/(1-a) = 1$. So
+the finitely supported kernel $k_1 := (1 + 2\varsigma)\delta_0 - \varsigma(\delta_1 + \delta_{-1})$
+has $k_1 * \lambda = \delta_0$, and so $\lambda * k_1 = \delta_0$, convolution of summable kernels
+being commutative.
+
+\emph{The line.} The kernel $\lambda$ is a real symmetric probability kernel on $\ZZ$, summable as a
+two-sided geometric series, with the summable convolution inverse $k_1$. And
+$k_1 * u = u - Lu$ with $Lu(x) = \varsigma\bigl(u(x+1) - u(x)\bigr) + \varsigma\bigl(u(x-1) -
+u(x)\bigr)$, both weights $\varsigma > 0$. So Proposition~\ref{prop:grid-implicit-euler-principle}
+at $d = 1$, with $\mathcal{N} = \{\pm1\}$, gives $\lambda$ the signed principle on $\{\pm1\}$, which
+for a probability is the principle on $\{\pm1\}$.
+
+\emph{The inverse in the plane.} Let $K := k_1 \otimes k_1$, the kernel with the weight
+$(1 + 2\varsigma)^2$ at the origin, $-\varsigma(1 + 2\varsigma)$ at each of $\pm e_1$, $\pm e_2$, and
+$\varsigma^2$ at each of the four diagonal neighbours $\pm e_1 \pm e_2$. At $n = (n_1, n_2)$ the
+convolution $K * \kappa$ is a sum of nine terms, each a product of a term of the recursion at $n_1$
+and one at $n_2$, so
+\begin{align*}
+(K * \kappa)(n) &= \Bigl[(1 + 2\varsigma)\lambda(n_1) - \varsigma\bigl(\lambda(n_1+1) +
+\lambda(n_1-1)\bigr)\Bigr] \\
+&\qquad \times \Bigl[(1 + 2\varsigma)\lambda(n_2) - \varsigma\bigl(\lambda(n_2+1) +
+\lambda(n_2-1)\bigr)\Bigr] = \delta_0(n_1)\,\delta_0(n_2) ,
+\end{align*}
+which is $\delta_0(n)$, and $\kappa * K = K * \kappa = \delta_0$ by commutativity. The kernel
+$\kappa$ is summable, as a product of two summable kernels.
+
+\emph{The plane.} Let $u := -\sum_{\pm,\pm}\mathbf{1}_{\{(\pm1,\pm1)\}}$ and $f := K * u$, a finitely
+supported, hence bounded, input. Convolution of summable kernels is associative against a bounded
+function, so $\kappa * f = (\kappa * K) * u = u$. Since $u \le 0 = u(0)$, the origin is an
+$\mathcal{N}_8$-maximum of the output $u$. But
+\[
+f(0) = \sum_mK(m)\,u(-m) = 4 \cdot \varsigma^2 \cdot (-1) = -4\varsigma^2 < 0 = u(0) ,
+\]
+the only points where both $K$ and $u(-\,\cdot)$ are nonzero being the four diagonal neighbours. The
+principle on $\mathcal{N}_8$ would require $u(0) \le f(0)$, so $\kappa$ does not have it. In the language
+of Proposition~\ref{prop:grid-implicit-euler-principle}, the inverse $K$ has the positive weight
+$\varsigma^2$ at the diagonal neighbours, where the principle on $\mathcal{N}_8$ requires a nonpositive
+one.
+
+The proof uses no cited fact.
+\end{proof}
+
+The input of Proposition~\ref{prop:grid-implicit-euler-principle-nine-axis} shows how the
+nine-point kernel fails. Its origin is a maximum along the axes whose diagonal neighbours are
+higher, a saddle seen from the eight neighbours. So of the two stencils only the five-point one has
+the principle on $\mathcal{N}_4$, the neighbourhood of the grid half of the stage lemma on which the
+selection of the \Matern{} pyramid rests (Section~\ref{sec:theory-principle},
+Proposition~\ref{prop:stage-lemma}(2)). A nine-point version of the stage lemma would have to read
+local maxima on $\mathcal{N}_8$. The frame mask fails the principle on the eight neighbours,
+although each of its axis passes has it on the line
+(Proposition~\ref{prop:grid-implicit-euler-principle-frame}).
+
+\paragraph{The full Mehrstellen scheme.} The nine-point Laplacian makes the error of order $h^2$
+isotropic and leaves it in place. The full Mehrstellen scheme of Collatz
+\cite{collatz1960numerical} removes it by smoothing the right-hand side as well. It solves $(B - t^2\Delta_9)u = Bf$, where $B$ is the five-point average of
+Figure~\ref{fig:stencils}. Its symbol is $D_9/(1 - h^2D_5/12)$, and the division cancels the
+isotropic term $-\tfrac{h^2}{12}|\omega|^4$ of $D_9$. What does a pyramid gain from this, and what
+does it lose? The next statements take the properties of the continuum step in turn: accuracy and
+rotation covariance, positivity, the exact cascade on one grid, and the principle. The first of them
+splits the operator $B - t^2\Delta_9$, and the splitting gives it a summable inverse, nonnegative
+when $\nu_h = t^2/h^2 \ge 1/8$.
+
+% shared with blueprint lem:mehrstellen-splitting
+\begin{lemma}[the splitting of the Mehrstellen matrix]
+\label{lem:mehrstellen-splitting}
+Let $h, t > 0$ and $\nu_h := t^2/h^2$. Let $\Delta_h$ be the five-point Laplacian of
+Proposition~\ref{prop:discrete-helmholtz} at $d = 2$, $\Delta_9$ the nine-point Laplacian of
+Definition~\ref{def:nine-point-laplacian}, and $B := 1 + \tfrac{h^2}{12}\Delta_h$, each read as the
+convolution with a finitely supported kernel on $\ZZ^2$. Put $\alpha_0 := \tfrac23 + \tfrac{10}{3}\nu_h$,
+and let $P$ be the kernel on $\ZZ^2$ with the weight $(\tfrac23\nu_h - \tfrac1{12})/\alpha_0$ at each
+$\pm e_i$, the weight $\tfrac16\nu_h/\alpha_0$ at each $\pm e_1 \pm e_2$, and $0$ elsewhere. Then
+\[
+  B - t^2\Delta_9 = \alpha_0(\delta_0 - P), \qquad \|P\|_1 < 1 ,
+\]
+and $B - t^2\Delta_9$ has the summable convolution inverse $\alpha_0^{-1}\sum_{k \ge 0}P^{*k}$. The
+kernel $P$ is nonnegative if and only if $\nu_h \ge 1/8$, and then this inverse is nonnegative.
+\end{lemma}
+
+% proof of lem:mehrstellen-splitting
+\begin{proof}
+Since $\tfrac{h^2}{12}\Delta_hu(n) = \tfrac1{12}\bigl(\sum_{\pm e_i}u(n \pm e_i) - 4u(n)\bigr)$, $B$
+has the weight $1 - \tfrac4{12} = \tfrac23$ at $0$ and $\tfrac1{12}$ at each $\pm e_i$. By
+Definition~\ref{def:nine-point-laplacian}, $-t^2\Delta_9$ has the weights $\tfrac{20}{6}\nu_h$ at $0$,
+$-\tfrac46\nu_h$ at each $\pm e_i$ and $-\tfrac16\nu_h$ at each $\pm e_1 \pm e_2$. Adding, the kernel of
+$B - t^2\Delta_9$ has the weight $\alpha_0$ at $0$, $\tfrac1{12} - \tfrac23\nu_h$ at each $\pm e_i$ and
+$-\tfrac16\nu_h$ at each $\pm e_1 \pm e_2$. This is $\alpha_0(\delta_0 - P)$.
+
+The diagonal weights of $P$ are positive, and its axis weights are nonnegative exactly when
+$\nu_h \ge 1/8$. So $P \ge 0$ if and only if $\nu_h \ge 1/8$. Its $\ell^1$ norm is
+$(4|\tfrac23\nu_h - \tfrac1{12}| + \tfrac23\nu_h)/\alpha_0$. That is
+$(\tfrac{10}{3}\nu_h - \tfrac13)/\alpha_0$ when $\nu_h \ge 1/8$, and
+$(\tfrac13 - 2\nu_h)/\alpha_0$ when $\nu_h < 1/8$. Both are below $1$, since
+$\alpha_0 = \tfrac23 + \tfrac{10}{3}\nu_h$.
+
+As $\|\lambda * \mu\|_1 \le \|\lambda\|_1\|\mu\|_1$, $\|P^{*k}\|_1 \le \|P\|_1^k$, so the double
+series $\sum_{k \ge 0}\sum_n|P^{*k}(n)|$ converges. Hence $S := \sum_{k \ge 0}P^{*k}$ converges
+pointwise to a summable kernel, and the two sums in
+$(P * S)(n) = \sum_m P(m)\sum_k P^{*k}(n - m)$ may be exchanged, which gives
+$P * S = \sum_{k \ge 0}P^{*(k+1)}$. So $(\delta_0 - P) * S = S - \sum_{k \ge 1}P^{*k} = \delta_0$:
+$\alpha_0^{-1}S$ is a convolution inverse of $\alpha_0(\delta_0 - P)$, on both sides, since
+convolution of summable kernels is commutative. When $P \ge 0$, every $P^{*k}$ is nonnegative, and
+so is the inverse.
+\end{proof}
+
+The inverse defines the kernel of the scheme, $\kappa^{\mathrm{M}}_t = (B - t^2\Delta_9)^{-1}B$. The
+next statement gives its transfer, its accuracy and its rotation covariance, and two Fourier
+coefficients of its symbol that the principle will need.
+
+% shared with blueprint prop:full-mehrstellen
+\begin{proposition}[the full Mehrstellen scheme]
+\label{prop:full-mehrstellen}
+Let $h, t > 0$, $\nu_h := t^2/h^2$, let $\Delta_h$ be the five-point Laplacian of
+Proposition~\ref{prop:discrete-helmholtz} at $d = 2$, and $D_5$, $\Delta_9$, $D_9$, $\Phi_9$ as in
+Definition~\ref{def:nine-point-laplacian}, and write $\Phi_5(\theta) := h^2D_5(\theta/h)$ for the
+same function of the phase for $D_5$. Put $B := 1 + \tfrac{h^2}{12}\Delta_h$, the convolution with the
+kernel $\tfrac23\delta_0 + \tfrac1{12}\sum_{\pm e_i}\delta_{\pm e_i}$, and
+$D^* := D_9/(1 - \tfrac{h^2}{12}D_5)$. The \emph{full Mehrstellen scheme} solves
+$(B - t^2\Delta_9)u = Bf$.
+\begin{enumerate}
+\item $B$ is a probability kernel. The kernel of $B - t^2\Delta_9$ has the weight
+$\tfrac23 + \tfrac{10}{3}\nu_h$ at $0$, $\tfrac1{12} - \tfrac23\nu_h$ at each $\pm e_i$ and
+$-\tfrac16\nu_h$ at each $\pm e_1 \pm e_2$, so its weights off the origin are nonpositive if and only
+if $\nu_h \ge 1/8$, that is $\rho = h/t \le 2\sqrt2$. For every $t > 0$, $B - t^2\Delta_9$ has a
+summable convolution inverse. The kernel $\kappa^{\mathrm{M}}_t := (B - t^2\Delta_9)^{-1}B$ on
+$\ZZ^2$ is real and summable, of mass one and invariant under the signed permutations. It has a
+summable convolution inverse, and its transfer is
+$\widehat{\kappa^{\mathrm{M}}_t}(h\omega) = (1 + t^2D^*(\omega))^{-1}$.
+\item There is a constant $C$ such that for every $h > 0$ and every $\omega \in \RR^2$ with
+$h|\omega| \le 1$, writing $r = |\omega|$ and $\omega = r(\cos\varphi, \sin\varphi)$,
+\[
+  \Bigl|D^*(\omega) - r^2 - h^4r^6\Bigl(-\frac{1}{240} + \frac{7}{1440}\sin^22\varphi\Bigr)\Bigr|
+  \le Ch^6r^8 .
+\]
+\item Let $\chi_n$, $n \in \ZZ^2$, be the Fourier coefficients of
+$\Phi^*(\theta) := h^2D^*(\theta/h)$, a function of the phase alone, so that
+$\Phi^*(\theta) = \sum_n\chi_ne^{i\langle n, \theta\rangle}$. Then
+\[
+  \chi_{(1,1)} \in [0.2220256,\ 0.2220260], \qquad \chi_{(2,0)} \in [0.2481838,\ 0.2481841] ;
+\]
+in particular both are positive.
+\end{enumerate}
+\end{proposition}
+
+% proof of prop:full-mehrstellen
+\begin{proof}
+Write $x = h\omega_1$, $y = h\omega_2$, $\theta = (x, y)$, and $s(\theta) := \tfrac14(\cos x + \cos y)$,
+the transform of the kernel $S$ with mass $\tfrac18$ at each $\pm e_i$. Then $\|S\|_1 = \tfrac12$,
+and $|s| \le \tfrac12$.
+
+\emph{Clause (1).} Since $\tfrac{h^2}{12}\Delta_hu(n) = \tfrac1{12}\bigl(\sum_{\pm e_i}u(n \pm e_i)
+- 4u(n)\bigr)$, $B$ has the weights $\tfrac23$ at $0$ and $\tfrac1{12}$ at each $\pm e_i$, all
+positive with sum $1$. By Lemma~\ref{lem:mehrstellen-splitting},
+$B - t^2\Delta_9 = \alpha_0(\delta_0 - P)$. Its weight at $0$ is $\alpha_0$, and elsewhere it is
+$-\alpha_0$ times that of $P$: $\tfrac1{12} - \tfrac23\nu_h$ at each $\pm e_i$ and $-\tfrac16\nu_h$
+at each $\pm e_1 \pm e_2$, the weights stated. The diagonal ones are negative, and the axis ones
+are nonpositive exactly when $\nu_h \ge 1/8$. The same lemma gives the summable convolution
+inverse $\alpha_0^{-1}\sum_{k \ge 0}P^{*k}$ of $B - t^2\Delta_9$, for every $t > 0$, on both sides.
+It is the only summable one: if $k$ is summable and $(B - t^2\Delta_9) * k = \delta_0$, then
+associativity of convolution of summable kernels gives
+$k = ((B - t^2\Delta_9)^{-1} * (B - t^2\Delta_9)) * k = (B - t^2\Delta_9)^{-1}$. Likewise
+$B = \tfrac23(\delta_0 + S)$ with $\|S\|_1 = \tfrac12$ has the summable inverse
+$\tfrac32\sum_{k \ge 0}(-S)^{*k}$. Hence $\kappa^{\mathrm{M}}_t$ is summable, with the summable
+inverse $B^{-1} * (B - t^2\Delta_9)$. All the kernels involved are real and invariant under the
+signed permutations, and so are their convolutions. The transforms are
+$\widehat B(h\omega) = 1 - \tfrac{h^2}{12}D_5(\omega) = \tfrac23(1 + s(\theta)) \ge \tfrac13$, and
+$\widehat{B - t^2\Delta_9} = \widehat B + t^2D_9$. So
+$\widehat{\kappa^{\mathrm{M}}_t} = \widehat B/(\widehat B + t^2D_9) = (1 + t^2D_9/\widehat B)^{-1} =
+(1 + t^2D^*)^{-1}$. For the mass, the sum over $\ZZ^2$ of a convolution of summable kernels is the
+product of their sums. The kernel of $B - t^2\Delta_9$ has the sum
+$\tfrac23 + \tfrac{10}{3}\nu_h + 4(\tfrac1{12} - \tfrac23\nu_h) - \tfrac46\nu_h = 1$, so summing
+$(B - t^2\Delta_9) * (B - t^2\Delta_9)^{-1} = \delta_0$ shows that the inverse has mass one, and
+$\kappa^{\mathrm{M}}_t$ has mass one since $B$ has.
+
+\emph{Clause (2).} Write $A := h^2$, $R := |\omega|^2 = r^2$, $\Omega_4 := \omega_1^4 + \omega_2^4$ and
+$P_6 := P_6(\omega)$, and let $AR = h^2r^2 \le 1$. By
+Proposition~\ref{prop:nine-point-family-rotation},
+$D_9 = R - AR^2/12 + A^2P_6/360 + e_9$ with $|e_9| \le A^3R^4/6048$. By the bound
+$0 \le g(z) - z^2 + z^4/12 \le z^6/360$ of Lemma~\ref{lem:cosine-bounds} at $x$ and $y$,
+$h^2D_5 = AR - A^2\Omega_4/12 + E$ with $0 \le E \le A^3(\omega_1^6 + \omega_2^6)/360 \le A^3R^3/360$. The
+denominator $\widehat B = 1 - \tfrac{h^2}{12}D_5$ is at least $\tfrac13$, as in clause (1). Put
+$Q := P_6/360 - R\Omega_4/144$ and $T := R + A^2Q$. Expanding $D_9 - T\widehat B$, the terms of order
+$A^2$ cancel by the choice of $Q$, and
+\[
+  D_9 - T\widehat B = e_9 + \frac{RE}{12} + \frac{A^3R}{12}Q - \frac{A^4\Omega_4}{144}Q + \frac{A^2E}{12}Q .
+\]
+Since $0 \le P_6 \le \tfrac32R^3$ (Proposition~\ref{prop:nine-point-family-rotation}) and
+$0 \le \Omega_4 \le R^2$, $|Q| \le R^3/90$. With $AR \le 1$ the five terms are at most $A^3R^4$ times
+$\tfrac1{6048}$, $\tfrac1{4320}$, $\tfrac1{1080}$, $\tfrac1{12960}$ and $\tfrac1{388800}$, in total at
+most $A^3R^4/3$. So $|D^* - T| = |D_9 - T\widehat B|/\widehat B \le A^3R^4 = h^6r^8$, and clause (2)
+holds with $C = 1$. In polar form, with $\tau := \sin^22\varphi$,
+$P_6 = r^6(1 + \tau/2)$ (Proposition~\ref{prop:nine-point-family-rotation}) and
+$\Omega_4 = r^4(1 - \tau/2)$, so
+$T = r^2 + h^4r^6\bigl((1 + \tau/2)/360 - (1 - \tau/2)/144\bigr) =
+r^2 + h^4r^6(-\tfrac1{240} + \tfrac{7}{1440}\tau)$. The angular part of the $h^4$ term of $D_9$ is
+$h^4r^6\sin^22\varphi/720$ by Proposition~\ref{prop:nine-point-family-rotation}, against
+$\tfrac{7}{1440}h^4r^6\sin^22\varphi$ here.
+
+\emph{Clause (3).} Let $L$ be the kernel with the weights $\tfrac{10}{3}$ at $0$, $-\tfrac23$ at each
+$\pm e_i$ and $-\tfrac16$ at each $\pm e_1 \pm e_2$, whose transform is $\Phi_9$. Since
+$1 - \tfrac1{12}\Phi_5 = \tfrac23(1 + s) = \widehat B$, the summable kernel $a := B^{-1} * L$ has the
+transform $\Phi_9/\widehat B = \Phi^*$. This is a function of the phase alone, and
+$\Phi^*(\theta) = h^2D^*(\theta/h)$ for every $h > 0$ by the formulas. As $a$ is summable,
+$\Phi^*(\theta) = \sum_na(n)e^{i\langle n, \theta\rangle}$, the series converging absolutely and
+uniformly. Integrating it term by term against $e^{-i\langle n, \theta\rangle}$ over
+$[-\pi, \pi]^2$, with $\int_{[-\pi,\pi]^2}e^{i\langle k, \theta\rangle}\,d\theta = 4\pi^2$ for $k = 0$
+and $0$ otherwise, gives $\chi_n = a(n)$. So the Fourier series of $\Phi^*$ converges to it, and its
+coefficients are real.
+
+By clause (1), $B^{-1} = \tfrac32\sum_{k \ge 0}(-S)^{*k}$, so
+$\chi_n = \tfrac32\sum_{k \ge 0}((-S)^{*k} * L)(n)$. The kernel $(-S)^{*k}$ counts walks. A step of $S$
+moves $(n_1 + n_2, n_1 - n_2)$ by $(\pm1, \pm1)$, with the two signs independent, so
+$(-S)^{*k}(n) = (-\tfrac18)^kW_k(n_1 + n_2)W_k(n_1 - n_2)$, where $W_k(u)$, the number of walks of
+$k$ steps $\pm1$ from $0$ to $u$, is $\binom{k}{(k+u)/2}$ when $k + u$ is even and $0$ otherwise. As
+$\|(-S)^{*k}\|_1 \le 2^{-k}$, every value of $(-S)^{*k}$ is at most $2^{-k}$ in absolute value, and
+$|((-S)^{*k} * L)(n)| \le (\tfrac{10}{3} + 4\cdot\tfrac23 + 4\cdot\tfrac16)2^{-k} = \tfrac{20}{3}2^{-k}$.
+So $\chi_n$ is within $\tfrac32\cdot\tfrac{20}{3}\sum_{k > K}2^{-k} = 10\cdot2^{-K}$ of the partial sum
+$\tfrac32\sum_{k \le K}((-S)^{*k} * L)(n)$, a rational number. At $K = 30$ the partial sum is
+\[
+  \frac{549709288161490027375976167}{2^{91}} = 0.2220258133\ldots
+\]
+at $(1,1)$, and
+\[
+  \frac{153618416173723317769808663}{2^{89}} = 0.2481839366\ldots
+\]
+at $(2,0)$. The tail bound is $10\cdot2^{-30} < 10^{-8}$, and the intervals of clause (3) contain
+these rationals widened by $10\cdot2^{-30}$; the comparison, in exact rational arithmetic, is
+carried out by the kernel of the proof checker. For the sign alone $K = 6$ suffices: the partial
+sum has the coefficients $114515/2^{19} > 0.218$ at $(1,1)$ and $32149/2^{17} > 0.245$ at $(2,0)$,
+against the tail bound $10\cdot2^{-6} < 0.157$.
+\end{proof}
+
+By clause (2) the scheme is fourth-order accurate at fixed frequency and gives up some rotation
+covariance, which is $O(h^4)$. Its angular coefficient is $\tfrac{7}{1440}$, $3.5$ times the
+$\tfrac1{720}$ of the nine-point Laplacian (Proposition~\ref{prop:nine-point-family-rotation}).
+Positivity comes next. By
+clause (1) the weights of $B - t^2\Delta_9$ off the origin are nonpositive exactly when
+$\nu_h \ge 1/8$, that is $\rho \le 2\sqrt2$. The next statement shows that the kernel
+$\kappa^{\mathrm{M}}_t$ is a probability exactly under the same condition.
+
+% shared with blueprint prop:positivity-threshold
+\begin{proposition}[the threshold of positivity]
+\label{prop:positivity-threshold}
+Let $h, t > 0$, $\nu_h := t^2/h^2$, and let $\kappa^{\mathrm{M}}_t = (B - t^2\Delta_9)^{-1}B$ be the
+kernel of the full Mehrstellen scheme (Proposition~\ref{prop:full-mehrstellen}). It is a probability if and only
+if $\nu_h \ge 1/8$, that is $\rho \le 2\sqrt2$. For $0 < \nu_h < 1/8$,
+$\kappa^{\mathrm{M}}_t(n, 0) < 0$ at every large even $n$.
+\end{proposition}
+
+% proof of prop:positivity-threshold
+\begin{proof}
+\emph{Sufficiency.} Let $\nu_h \ge 1/8$. By Lemma~\ref{lem:mehrstellen-splitting},
+$B - t^2\Delta_9 = \alpha_0(\delta_0 - P)$ with $\alpha_0 = \tfrac23 + \tfrac{10}{3}\nu_h$, and since
+$\nu_h \ge 1/8$ its inverse $(B - t^2\Delta_9)^{-1} = \alpha_0^{-1}\sum_{k \ge 0}P^{*k}$ is a
+nonnegative summable kernel. $B$ has the weights $\tfrac23$ at $0$ and $\tfrac1{12}$ at each $\pm e_i$, so $\kappa^{\mathrm{M}}_t \ge 0$,
+and its mass is $1$ by Proposition~\ref{prop:full-mehrstellen}(1).
+
+\emph{Necessity: the reduction to one variable.} Let $0 < \nu_h < 1/8$ and put
+$\alpha_0 := \tfrac23 + \tfrac{10}{3}\nu_h$ and $\alpha_1 := \tfrac16 - \tfrac43\nu_h > 0$. By
+Proposition~\ref{prop:full-mehrstellen}(1) the transform of $\kappa^{\mathrm{M}}_t$ at the phase $(x, y)$ is
+$\widehat B/(\widehat B + \nu_h\Phi_9)$, with $\widehat B = \tfrac23 + \tfrac16(\cos x + \cos y)$.
+With $\xi := \cos y$ it is
+\[
+  \frac{b_0 + \tfrac16\cos x}{A + Q\cos x}, \qquad A := \alpha_0 + \alpha_1\xi, \quad
+  Q := \alpha_1 - \tfrac23\nu_h\xi, \quad b_0 := \tfrac23 + \tfrac16\xi ,
+\]
+and $A > |Q|$ for $\xi \in [-1, 1]$, since $A + Q$ and $A - Q$ are affine in $\xi$ and positive at
+$\xi = \pm1$. Put $\Sigma := \sqrt{A^2 - Q^2} > 0$ and $z := -Q/(A + \Sigma)$. Then $|z| < 1$ and
+$Qz^2 + 2Az + Q = 0$, and, since $z(A + \Sigma) = -Q$ and $\Sigma^2 = A^2 - Q^2$,
+\[
+  A + Q\cos x = \tfrac12(A + \Sigma)(1 - 2z\cos x + z^2) ,
+\]
+also where $Q = 0$. Summing the geometric series in $ze^{ix}$ and $ze^{-ix}$ gives the Poisson
+kernel $\sum_{m \in \ZZ}z^{|m|}e^{imx} = (1 - z^2)/(1 - 2z\cos x + z^2)$. With
+$K := 2/((A + \Sigma)(1 - z^2))$ it follows that
+\[
+  \frac{b_0 + \tfrac16\cos x}{A + Q\cos x} = \sum_{n \in \ZZ}c_ne^{inx} , \qquad
+  c_n := K\bigl(b_0z^{|n|} + \tfrac1{12}(z^{|n-1|} + z^{|n+1|})\bigr) ,
+\]
+an absolutely convergent series. For $n \ge 1$, $c_n = Hz^{n-1}$ with
+$H := K\bigl(b_0z + \tfrac1{12}(1 + z^2)\bigr)$. As functions of $\xi \in [-1, 1]$, $z$ and $H$ are
+continuous, since $A + \Sigma > 0$ and $|z| < 1$. No division by $Q$ occurs.
+
+\emph{The axis coefficient as a line integral.} An absolutely convergent series
+$F(x) = \sum_na_ne^{inx}$ has $\int_{-\pi}^{\pi}F(x)e^{-ikx}\,dx = 2\pi a_k$, by integration term by
+term. The kernel $\kappa^{\mathrm{M}}_t$ is summable (Proposition~\ref{prop:full-mehrstellen}(1)), so
+its transform at $(x, y)$ is the absolutely convergent double series
+$\sum_{n,m}\kappa^{\mathrm{M}}_t(n, m)e^{i(nx + my)}$. Summed over $m$ first, it is a series in $x$
+with the coefficients $d_n(y) := \sum_m\kappa^{\mathrm{M}}_t(n, m)e^{imy}$, and
+$\sum_n|d_n(y)| < \infty$. The coefficient formula, applied to the two series in $x$ of the same
+transform, gives $d_n(y) = c_n(y)$ for every $y$. Applied in $y$ to $d_n$, it gives
+$\int_{-\pi}^{\pi}d_n(y)\,dy = 2\pi\kappa^{\mathrm{M}}_t(n, 0)$. So for $n \ge 1$
+\[
+  \kappa^{\mathrm{M}}_t(n, 0) = \frac1{2\pi}\int_{-\pi}^{\pi}H(\cos y)\,z(\cos y)^{n-1}\,dy .
+\]
+
+\emph{The largest $|z|$.} The value $|z| = |Q|/(A + \Sigma)$ increases with $|Q|/A$. Indeed, if
+$|Q|A' < |Q'|A$ for two such pairs, then $Q^2A'^2 < Q'^2A^2$, so
+$|Q|\Sigma' \le |Q'|\Sigma$, as the squares of the two sides differ by
+$Q'^2A^2 - Q^2A'^2$, and hence $|Q|(A' + \Sigma') < |Q'|(A + \Sigma)$. At $\xi = -1$,
+$Q = \alpha_1 + \tfrac23\nu_h > 0$ and $A = \alpha_0 - \alpha_1 > 0$. For $\xi \in (-1, 1]$,
+\[
+  (\alpha_1 + \tfrac23\nu_h)(\alpha_0 + \alpha_1\xi) - (\alpha_1 - \tfrac23\nu_h\xi)(\alpha_0 - \alpha_1)
+  = (1 + \xi)(\alpha_1^2 + \tfrac23\nu_h\alpha_0) > 0 ,
+\]
+\[
+  (\alpha_1 + \tfrac23\nu_h)(\alpha_0 + \alpha_1\xi) - (\tfrac23\nu_h\xi - \alpha_1)(\alpha_0 - \alpha_1)
+  = (1 + \xi)\alpha_1(\alpha_0 + \tfrac23\nu_h) + (1 - \xi)(\alpha_1 + \tfrac23\nu_h)(\alpha_0 - \alpha_1) > 0 ,
+\]
+the second because $\alpha_1 > 0$, which is $\nu_h < 1/8$. So $|Q(\xi)|A(-1) < Q(-1)A(\xi)$, and
+$|z(\xi)| < |z(-1)|$: the largest $|z|$ on $[-1, 1]$ is at $\xi = -1$ alone.
+
+\emph{The signs at $\xi = -1$.} There $z < 0$, $b_0 = \tfrac12$ and $K > 0$. From
+$Qz^2 + 2Az + Q = 0$, $12Q\bigl(\tfrac12z + \tfrac1{12}(1 + z^2)\bigr) = 2z(3Q - A)$, and
+$A - 3Q = \alpha_0 - 4\alpha_1 - 2\nu_h = \tfrac{20}{3}\nu_h > 0$. So $H(-1) > 0$.
+
+\emph{The sign of the integral.} By continuity there is $\delta > 0$ with $z < 0$ and
+$H > \tfrac12H(-1)$ on $[-1, -1 + \delta]$. Let $b$ be the largest $|z|$ on $[-1 + \delta, 1]$, so that
+$b < |z(-1)|$, and $a := \tfrac12(b + |z(-1)|)$. By continuity again $|z| > a$ near $\xi = -1$, and
+since $\cos y \le -1 + \tfrac12(\pi - y)^2$ there is $\varepsilon > 0$ such that $\xi = \cos y$ lies
+in both neighbourhoods for $y \in [\pi - \varepsilon, \pi]$. Let $M$ bound $|H|$ on $[-1, 1]$. For even
+$n$ the exponent $n - 1$ is odd, so the integrand $H z^{n-1}$ is negative where $\xi \le -1 + \delta$,
+and at most $Mb^{n-1}$ elsewhere. On $[\pi - \varepsilon, \pi]$ it is at most
+$-\tfrac12H(-1)a^{n-1}$. Hence
+\[
+  2\pi\kappa^{\mathrm{M}}_t(n, 0) \le 2\pi Mb^{n-1} - \tfrac12\varepsilon H(-1)a^{n-1} ,
+\]
+which is negative for every large even $n$, as $b < a$. So $\kappa^{\mathrm{M}}_t$ is not a
+probability.
+
+The proof uses no cited fact.
+\end{proof}
+
+Sufficiency is the M-matrix property of $B - t^2\Delta_9$, which holds exactly when its
+off-diagonal weights are nonpositive, $\nu_h \ge 1/8$, together with $B \ge 0$. The proposition adds
+necessity. Smoothing the right-hand side by $B$ does not restore positivity below the threshold, and
+Proposition~\ref{prop:positivity-threshold-onset} says where the negative weights begin.
+
+Below the threshold, then, the kernel is negative at every large even distance along the axis.
+Where does that run of negative weights begin, and how does it move as the range approaches the
+threshold?
+
+% shared with blueprint prop:positivity-threshold-onset
+\begin{proposition}[the onset of negativity recedes at the threshold]
+\label{prop:positivity-threshold-onset}
+The kernel $\kappa^{\mathrm{M}}_t$ depends on $h$ and $t$ only through $\nu_h$. For
+$0 < \nu_h < 1/8$ let $n_0(\nu_h)$ be the least even integer $n_0 \ge 2$ such that
+$\kappa^{\mathrm{M}}_t(n, 0) < 0$ for every even $n \ge n_0$, which exists by
+Proposition~\ref{prop:positivity-threshold}. Then $n_0(\nu_h) \to \infty$ as $\nu_h$ increases to $1/8$.
+\end{proposition}
+
+% proof of prop:positivity-threshold-onset
+\begin{proof}
+By Proposition~\ref{prop:full-mehrstellen}(1) the transform of $\kappa^{\mathrm{M}}_t$ at the phase $\theta$ is
+$\widehat B(\theta)/(\widehat B(\theta) + \nu_h\Phi_9(\theta))$, and $\widehat B$, $\Phi_9$ do not
+depend on $h$ or $t$. This is the first sentence. Write $\kappa^{\mathrm{M}}_{(\nu)}$ for the
+Mehrstellen kernel at $\nu_h = \nu$.
+
+\emph{Positivity at the threshold.} At $\nu = 1/8$ the kernel $P$ of
+Lemma~\ref{lem:mehrstellen-splitting} has the weight $0$ on the axes and a positive weight at each
+of the four diagonal neighbours. For even $n \ge 2$ the point $(n, 0)$ is reached from $0$ by $n/2$
+steps $(1, 1)$ and $n/2$ steps $(1, -1)$, taken alternately, so
+$P^{*n}(n, 0) \ge (P(1, 1)P(1, -1))^{n/2} > 0$. By the lemma,
+$\kappa^{\mathrm{M}}_{(1/8)} = \alpha_0^{-1}\sum_kP^{*k} * B$, and all its terms are nonnegative, so
+$\kappa^{\mathrm{M}}_{(1/8)}(n, 0) \ge \alpha_0^{-1}P^{*n}(n, 0)\cdot\tfrac23 > 0$.
+
+\emph{Continuity.} A summable kernel $a$ on $\ZZ^2$ has, by integration term by term, the
+coefficients
+\[
+  a(m) = (2\pi)^{-2}\int_{[-\pi,\pi]^2}\widehat a(\theta)e^{-i\langle m, \theta\rangle}\,d\theta .
+\]
+The kernel $\kappa^{\mathrm{M}}_{(\nu)}$, $\nu > 0$, is summable by
+Proposition~\ref{prop:full-mehrstellen}(1), so for each $n$
+\[
+  \kappa^{\mathrm{M}}_{(\nu)}(n, 0) = \frac1{(2\pi)^2}\int_{[-\pi,\pi]^2}e^{-inx}\,
+  \frac{\widehat B(\theta)}{\widehat B(\theta) + \nu\Phi_9(\theta)}\,d\theta .
+\]
+The integrand is jointly continuous in $\nu \ge 0$ and $\theta$, and bounded by $1$, since
+$\widehat B > 0$ and $\Phi_9 \ge 0$. So the integral over the compact square is continuous in $\nu$,
+by dominated convergence, and so is $\kappa^{\mathrm{M}}_{(\nu)}(n, 0)$ on $\nu > 0$.
+
+Fix $M$. By the two steps, there is $\nu_M < 1/8$ such that
+$\kappa^{\mathrm{M}}_{(\nu)}(n, 0) > 0$ for
+every even $n$ with $2 \le n \le M$ and every $\nu \in (\nu_M, 1/8)$. For those $\nu$,
+$n_0(\nu) > M$: otherwise $n_0(\nu)$ would be such an $n$, while $\kappa^{\mathrm{M}}_{(\nu)}(n_0(\nu), 0) < 0$
+by the definition of $n_0(\nu)$.
+
+The proof uses no cited fact.
+\end{proof}
+
+So the run of negative weights at even distances on the axis begins at $n_0$, and $n_0$ grows
+without bound as the range rises to $h/\sqrt8$ at a fixed spacing $h$. Just below the threshold the
+negative tail that Proposition~\ref{prop:positivity-threshold} guarantees begins far out on the
+axis. At and above the threshold the kernel is a probability. The next statement shows that the
+Mehrstellen members of those ranges form an exact cascade on one grid, indexed by the ranges at and
+above the threshold, as the five-point and nine-point families do at every range.
+
+% shared with blueprint prop:full-mehrstellen-cascade
+\begin{proposition}[the Mehrstellen cascade at and above the threshold]
+\label{prop:full-mehrstellen-cascade}
+Let $h > 0$ and $\gamma \ge 0$ an integer, and for $t > 0$ put
+$\Lambda^{\mathrm{M}}_t := (\kappa^{\mathrm{M}}_t)^{*\gamma}$, with transfer $(1 + t^2D^*)^{-\gamma}$.
+For $0 \le s < t$ put
+$\Lambda^{\mathrm{M}}_{s,t} := \bigl(\tfrac{s^2}{t^2}\delta_0 + (1 - \tfrac{s^2}{t^2})\kappa^{\mathrm{M}}_t\bigr)^{*\gamma}$,
+with transfer $((1 + s^2D^*)/(1 + t^2D^*))^\gamma$, and put $\Lambda^{\mathrm{M}}_0 :=
+\Lambda^{\mathrm{M}}_{t,t} := \delta_0$ for $t \ge 0$. Then $\Lambda^{\mathrm{M}}_{0,t} =
+\Lambda^{\mathrm{M}}_t$, and $\Lambda^{\mathrm{M}}_{r,t} = \Lambda^{\mathrm{M}}_{s,t} *
+\Lambda^{\mathrm{M}}_{r,s}$ for $0 \le r < s < t$. When $t \ge h/\sqrt8$, $\Lambda^{\mathrm{M}}_t$ and
+every $\Lambda^{\mathrm{M}}_{s,t}$, $0 \le s < t$, are probabilities. So the members and increments
+indexed by $I := \{0\} \cup [h/\sqrt8, \infty)$ form a cascade on $I$: the members
+$\Lambda^{\mathrm{M}}_t$, $t \in I$, and the increments $\Lambda^{\mathrm{M}}_{s,t}$, $s \le t$ in
+$I$, are probability laws on $\ZZ^2$, and
+\[
+  \Lambda^{\mathrm{M}}_{t,t} = \delta_0, \qquad \Lambda^{\mathrm{M}}_{0,t} = \Lambda^{\mathrm{M}}_t,
+  \qquad \Lambda^{\mathrm{M}}_{r,t} = \Lambda^{\mathrm{M}}_{s,t} * \Lambda^{\mathrm{M}}_{r,s}
+  \quad \text{for } r \le s \le t \text{ in } I ,
+\]
+the conditions of Definition~\ref{def:exact-cascade} read on $I$ in place of $[0, \infty)$.
+Convolution with the members and increments commutes with the translations of $\ZZ^2$, and the
+kernels are invariant under the signed permutations. For $0 < t < h/\sqrt8$ and $\gamma = 1$ the
+kernel is not a probability.
+\end{proposition}
+
+% proof of prop:full-mehrstellen-cascade
+\begin{proof}
+
+All the kernels are summable by Proposition~\ref{prop:full-mehrstellen}(1), and a summable kernel
+$a$ on $\ZZ^2$ is determined by its Fourier series: integration term by term gives
+$\int_{[-\pi,\pi]^2}\widehat a(\theta)e^{-i\langle m, \theta\rangle}\,d\theta = (2\pi)^2a(m)$. The mixture
+$\mu_{s,t} := \tfrac{s^2}{t^2}\delta_0 + (1 - \tfrac{s^2}{t^2})\kappa^{\mathrm{M}}_t$ has the transform
+$\tfrac{s^2}{t^2} + (1 - \tfrac{s^2}{t^2})(1 + t^2D^*)^{-1} = (1 + s^2D^*)/(1 + t^2D^*)$, which is
+$(1 + t^2D^*)^{-1}$ at $s = 0$. The product of the transforms of $\mu_{s,t}$ and $\mu_{r,s}$ is
+$(1 + r^2D^*)/(1 + t^2D^*)$, the transform of $\mu_{r,t}$, so $\mu_{s,t} * \mu_{r,s} = \mu_{r,t}$,
+and raising to the power $\gamma$ gives the composition, convolution being commutative. When
+$t \ge h/\sqrt8$, that is $t^2/h^2 \ge 1/8$, $\kappa^{\mathrm{M}}_t$ is a probability by
+Proposition~\ref{prop:positivity-threshold}, and so are the mixtures $\mu_{s,t}$, $0 \le s < t$, and the powers.
+
+For the cascade on $I$, every member $\Lambda^{\mathrm{M}}_t$, $t \in I$, is a probability: $\delta_0$
+at $t = 0$, and by the above for $t \ge h/\sqrt8$. Let $s \le t$ in $I$. If $s = t$ the increment is
+$\delta_0$. If $s < t$, then $t > s \ge 0$, so $t \ne 0$ and $t \ge h/\sqrt8$, and the increment is a
+probability by the above. The end point is $\Lambda^{\mathrm{M}}_{0,0} = \delta_0 =
+\Lambda^{\mathrm{M}}_0$ at $t = 0$, and the first identity of the statement for $t > 0$. For the
+composition, let $r \le s \le t$ in $I$. If $r = s$ it reads
+$\Lambda^{\mathrm{M}}_{r,t} = \Lambda^{\mathrm{M}}_{r,t} * \delta_0$, and if $s = t$ it reads
+$\Lambda^{\mathrm{M}}_{r,t} = \delta_0 * \Lambda^{\mathrm{M}}_{r,t}$; otherwise $0 \le r < s < t$
+and it is the composition proved above.
+
+The invariance is that of $B$ and $\Delta_9$. The last sentence is Proposition~\ref{prop:positivity-threshold}.
+
+The proof uses no cited fact.
+\end{proof}
+
+The cascade holds for the members of range $t \ge h/\sqrt8$ and the increments that end at such
+ranges. The last property is the principle. The five-point kernel has it on $\mathcal{N}_4$ and the
+nine-point kernel on $\mathcal{N}_8$. Does the Mehrstellen kernel have it on any neighbourhood?
+
+% shared with blueprint prop:full-mehrstellen-no-principle
+\begin{proposition}[the Mehrstellen kernel has no principle at any neighbourhood]
+\label{prop:full-mehrstellen-no-principle}
+For every $h, t > 0$ and every finite symmetric $\mathcal{N} \subset \ZZ^2 \setminus \{0\}$, the
+kernel $\kappa^{\mathrm{M}}_t$ of the full Mehrstellen scheme does not have the signed principle on
+$\mathcal{N}$. In particular, for $t \ge h/\sqrt8$, where it is a probability, it does not have the
+principle on $\mathcal{N}$.
+\end{proposition}
+
+% proof of prop:full-mehrstellen-no-principle
+\begin{proof}
+By Proposition~\ref{prop:full-mehrstellen}(1), $\kappa^{\mathrm{M}}_t$ is a real summable kernel of mass one,
+symmetric (the map $n \mapsto -n$ is a signed permutation), with a summable convolution inverse
+$k^{\mathrm{M}}$ whose transform is $1 + t^2D^*(\omega) = 1 + \nu_h\Phi^*(h\omega)$. So
+$k^{\mathrm{M}} = \delta_0 + \nu_h\chi$, with $\chi$ the coefficients of
+Proposition~\ref{prop:full-mehrstellen}(3). The identity $\kappa^{\mathrm{M}}_t * k^{\mathrm{M}} = \delta_0$
+is read on the transforms: they multiply to $(1 + t^2D^*)^{-1}(1 + \nu_h\Phi^*(h\omega)) = 1$, and a
+summable kernel on $\ZZ^2$ is determined by its Fourier series. In particular
+$k^{\mathrm{M}}(1, 1) = \nu_h\chi_{(1,1)} > 0$. By
+Proposition~\ref{prop:grid-implicit-euler-principle} at $d = 2$, the signed principle on
+$\mathcal{N}$ requires
+$k^{\mathrm{M}} * u = u - Lu$ for every bounded $u$, with $L$ as there and all $r_m \ge 0$. Let
+$n \ne 0$ and apply this identity to $u = \delta_{-n}$ at the origin. The left side is
+$\sum_mk^{\mathrm{M}}(m)\delta_{-n}(-m) = k^{\mathrm{M}}(n)$. On the right, $u(0) = 0$, and $Lu(0)$
+is $r_{-n}$ when $-n \in \mathcal{N}$ and $0$ otherwise. So $k^{\mathrm{M}}(n) = -r_{-n} \le 0$ for
+$-n \in \mathcal{N}$, and $k^{\mathrm{M}}(n) = 0$ for $n \notin \mathcal{N} \cup \{0\}$. Hence
+$k^{\mathrm{M}}(n) \le 0$ at every $n \ne 0$. This fails at $n = (1, 1)$, whatever $\mathcal{N}$ is. For $t \ge h/\sqrt8$ the kernel is a probability
+(Proposition~\ref{prop:positivity-threshold}), and the signed principle is the principle on
+$\mathcal{N}$.
+
+The proof uses no cited fact.
+\end{proof}
+
+So the question of the subsection has no single answer, since each stencil keeps a different part
+of the continuum step.
+\begin{itemize}
+\item The five-point kernel is a probability at every range, and its family is an exact cascade on
+one grid. It has the principle on $\mathcal{N}_4$ and on $\mathcal{N}_8$, and its symbol depends on
+the direction at order $h^2$.
+\item The nine-point kernel is also a probability at every range, with an exact cascade. Its symbol
+depends on the direction only at order $h^4$, and it has the principle on $\mathcal{N}_8$ but not on
+$\mathcal{N}_4$.
+\item The full Mehrstellen scheme is fourth-order accurate at fixed frequency, and its symbol
+depends on the direction at order $h^4$, with $3.5$ times the nine-point coefficient. Its kernel is
+a probability exactly when $t \ge h/\sqrt8$, and its members of such ranges form an exact cascade
+with the increments ending there. It has the principle on no neighbourhood.
+\end{itemize}
+Of the three, only the five-point Laplacian keeps the principle on the axis neighbours, the
+neighbourhood of the grid half of the stage lemma. Table~\ref{tab:stencils} in
+Section~\ref{sec:computation-decimation} sets the three side by side, with what each loses under
+decimation.
+
+\subsection{Subsampling the discrete Helmholtz family}
+\label{sec:helmholtz-subsampling}
+
+Section~\ref{sec:helmholtz-stencils} compared the stencils on one grid. A pyramid does not stay on
+one grid. For an integer $q \ge 2$ it keeps every $q$-th sample
+of a level, so what it passes on is the subsample of a member. If that subsample were a multiple of
+a member on the coarser grid, decimation would keep the computation inside the family. This is
+sense (2) of exactness (Definition~\ref{def:exact-senses}). On the line
+the sampled Laplace family has it at index $1$, by clause (1) below. Does it survive a higher index,
+or a second dimension? The family to ask about is the discrete Helmholtz family, the
+$(2d+1)$-point discretization of the isotropic \Matern{} family. Its member of index $\gamma$ and
+range $t$ on $h\ZZ^d$ is $\kappa_t^{*\gamma}$, the $\Lambda_t$ of
+Proposition~\ref{prop:discrete-helmholtz}(2). The next statement answers the question for every
+index and every dimension, and for the products of line members along the axes.
+
+% shared with blueprint prop:helmholtz-subsampling
+\begin{proposition}[subsampling the discrete Helmholtz family]
+\label{prop:helmholtz-subsampling}
+Let $d \ge 1$, $h > 0$ and let $q \ge 2$ be an integer. For $t > 0$ and an integer $\gamma \ge 1$
+write $\Lambda^{(h,\gamma)}_t := \kappa_t^{*\gamma}$ for the member of index $\gamma$ of the discrete
+Helmholtz family on $h\ZZ^d$ (Proposition~\ref{prop:discrete-helmholtz}), a kernel on $\ZZ^d$. Its
+\emph{subsample} is the kernel $m \mapsto \Lambda^{(h,\gamma)}_t(qm)$ on $\ZZ^d$, read on the coarse
+grid $qh\ZZ^d$. Call the subsample \emph{exact} if it equals $C\Lambda^{(qh,\gamma')}_{t'}$ for some
+$C > 0$, $t' > 0$ and integer $\gamma' \ge 1$.
+\begin{enumerate}
+\item \emph{(The line, index $1$: exact.)} At $d = 1$, $\kappa_t$ is the two-sided geometric kernel
+$\tfrac{1-a}{1+a}a^{|n|}$ with $a \in (0,1)$ and $a + a^{-1} = 2 + h^2/t^2$, and its subsample is
+proportional to $\Lambda^{(qh,1)}_{t'}$, the kernel with ratio $a^q$, where
+$a^q + a^{-q} = 2 + q^2h^2/t'^2$. In the parametrization of Proposition~\ref{prop:recursion-helmholtz}(2) by
+the sampled Laplace kernel, the subsample of the kernel of range $t$ on $h\ZZ$ is proportional to
+the kernel of the same range $t$ on $qh\ZZ$.
+\item \emph{(The line, index $\gamma \ge 2$: not exact.)} At $d = 1$ and $\gamma \ge 2$ the
+subsample is not exact, for any $t > 0$.
+\item \emph{(Dimension $d \ge 2$: not exact.)} At $d \ge 2$ the subsample is not exact, for any
+$t > 0$ and any $\gamma \ge 1$.
+\item \emph{(The axiswise products.)} Let $t_1, \dots, t_d > 0$, let $\gamma_1, \dots, \gamma_d \ge 1$ be
+integers, and let $\Pi$ be the product kernel on $\ZZ^d$ whose $i$-th factor is the member of
+index $\gamma_i$ and range $t_i$ of the family on $h\ZZ$. Its subsample $m \mapsto \Pi(qm)$ is
+proportional to a product of members of the family on $qh\ZZ$ if and only if every $\gamma_i = 1$.
+\item \emph{(The nine-point family in the plane: not exact.)} Let $d = 2$, and write
+$\Lambda^{9,(h,\gamma)}_t := (\kappa^9_t)^{*\gamma}$ for the member of index $\gamma$ and range $t$ of
+the nine-point family on $h\ZZ^2$ (Proposition~\ref{prop:nine-point-family}), a kernel on $\ZZ^2$.
+For every $t > 0$ and every integer $\gamma \ge 1$, the subsample
+$m \mapsto \Lambda^{9,(h,\gamma)}_t(qm)$ is not equal to $C\Lambda^{9,(qh,\gamma')}_{t'}$ for any
+$C > 0$, $t' > 0$ and integer $\gamma' \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+% proof of prop:helmholtz-subsampling
+\begin{proof}
+
+Throughout, $\nu_h := t^2/h^2$ for the family on $h\ZZ^d$. For integers $0 \le i \le j$ and
+$0 < x < 1$ write
+\[
+  W_{j,i}(x) := \sum_{k \ge 0}\binom{k+j}{j-i}\binom{k+j}{j}x^k , \qquad
+  P_{j,x}(m) := \sum_{i=0}^{j}\binom{m}{i}\,W_{j,i}(x) .
+\]
+The series converge, their terms being at most $(k+j+1)^{2j}x^k$, and $P_{j,x}$ is a polynomial in
+$m$ of degree at most $j$ with $P_{j,x}(m) \ge W_{j,0}(x) \ge 1$ at every integer $m \ge 0$.
+
+\emph{Clause (1).} At $d = 1$ let $a \in (0,1)$ be the root of $a + a^{-1} = 2 + h^2/t^2$, so that
+$\nu_h(1-a)^2 = a$, and let $b(n) := \tfrac{1-a}{1+a}a^{|n|}$. For $n \ne 0$,
+$b(n+1) + b(n-1) = (a + a^{-1})b(n) = (2 + 1/\nu_h)b(n)$, and at $n = 0$,
+$b(0) - \nu_h(2b(1) - 2b(0)) = \tfrac{1-a}{1+a}(1 + 2\nu_h - 2\nu_ha) = 1$. So $b$ is a summable
+solution of $(1 - t^2\Delta_h)u = \delta_0$, and $\kappa_t = b$ by the uniqueness in
+Proposition~\ref{prop:discrete-helmholtz}(1). Its subsample is $\tfrac{1-a}{1+a}(a^q)^{|m|}$. With
+$t' := qh\,a^{q/2}/(1 - a^q) > 0$ one has $a^q + a^{-q} = 2 + q^2h^2/t'^2$, so by the same argument
+the kernel of range $t'$ on $qh\ZZ$ is $\tfrac{1-a^q}{1+a^q}(a^q)^{|m|}$, and the subsample is
+$C = \tfrac{(1-a)(1+a^q)}{(1+a)(1-a^q)}$ times it. In the parametrization of
+Proposition~\ref{prop:recursion-helmholtz}(2), the kernel of range $t$ on $h\ZZ$ has ratio $e^{-h/t}$, whose
+$q$-th power $e^{-qh/t}$ is the ratio of the kernel of range $t$ on $qh\ZZ$.
+
+\emph{Step 1: the powers on the line.} At $d = 1$, with $a$ as in clause (1), we show that for every
+integer $j \ge 0$ and every integer $m \ge 0$
+\[
+  \kappa_t^{*(j+1)}(m) = (1-a)^{2(j+1)}\,a^m\,P_{j,a^2}(m) .
+\]
+Let $b_+(n) := a^n$ for $n \ge 0$ and $b_+(n) := 0$ for $n < 0$, and $b_-(n) := b_+(-n)$. Then
+$(b_+ * b_-)(n) = \sum_{k \ge \max(0,n)}a^{2k-n} = a^{|n|}/(1 - a^2)$, so $\kappa_t = (1-a)^2\,b_+ * b_-$
+by clause (1). Convolution of summable kernels is commutative and associative, so
+$\kappa_t^{*(j+1)} = (1-a)^{2(j+1)}\,b_+^{*(j+1)} * b_-^{*(j+1)}$. Reflection passes through
+convolution, so $b_-^{*(j+1)}(n) = b_+^{*(j+1)}(-n)$. By induction on $j$ and the identity
+$\sum_{i=0}^{m}\binom{i+j}{j} = \binom{m+j+1}{j+1}$, $b_+^{*(j+1)}(n) = \binom{n+j}{j}a^n$ for $n \ge 0$
+and $0$ for $n < 0$. Hence, for $m \ge 0$,
+\[
+  \kappa_t^{*(j+1)}(m) = (1-a)^{2(j+1)}\sum_{k \ge 0}b_+^{*(j+1)}(m+k)\,b_+^{*(j+1)}(k) ,
+\]
+which by the formula for $b_+^{*(j+1)}$ is
+\[
+  (1-a)^{2(j+1)}\,a^m\sum_{k \ge 0}\binom{m+k+j}{j}\binom{k+j}{j}a^{2k} ,
+\]
+and Vandermonde's identity $\binom{m+k+j}{j} = \sum_{i=0}^{j}\binom{m}{i}\binom{k+j}{j-i}$ turns the
+sum into $P_{j,a^2}(m)$.
+
+\emph{Step 2: the two leading coefficients.} As a polynomial in $m$, $\binom{m}{i}$ has degree $i$,
+leading coefficient $1/i!$, and coefficient $-i(i-1)/(2\cdot i!)$ at $m^{i-1}$. So $P_{j,x}$ has
+degree exactly $j$, with leading coefficient $W_{j,j}(x)/j! > 0$, where
+$W_{j,j}(x) = \sum_k\binom{k+j}{j}x^k = (1-x)^{-(j+1)}$. Let $j = l + 1$. The coefficient of $m^l$ in
+$P_{l+1,x}$ is $-\tfrac{l(l+1)}{2}\,W_{l+1,l+1}(x)/(l+1)! + W_{l+1,l}(x)/l!$, and
+$W_{l+1,l}(x) = \sum_k(k+l+1)\binom{k+l+1}{l+1}x^k = (l+1)(1-x)^{-(l+2)} + (l+2)x(1-x)^{-(l+3)}$, by
+$k\binom{k+l+1}{l+1} = (l+2)\binom{k+l+1}{l+2}$ and $\sum_k\binom{k+l+1}{l+2}x^k = x(1-x)^{-(l+3)}$.
+Hence the coefficient of $m^l$ in $P_{l+1,x}$ is
+\[
+  \frac{(l+1)(l+2)}{2}\,\frac{1+x}{1-x}
+\]
+times that of $m^{l+1}$. At $x = e^{-2s}$ the factor $(1+x)/(1-x)$ is $\operatorname{coth} s$.
+
+\emph{Step 3: one geometric ratio.} Let $x, y > 0$, let $p$ and $p'$ be polynomials with
+$p(m), p'(m) \ge \delta > 0$ at every integer $m \ge 0$, let $E(m)/x^m \to 0$, and suppose
+$p(m)x^m + E(m) = p'(m)y^m$ for every integer $m \ge 0$. Then $x = y$, $p = p'$ and $E = 0$. Indeed,
+a polynomial times $r^m$ with $0 \le r < 1$ tends to $0$. If $y < x$, then
+$p(m) = p'(m)(y/x)^m - E(m)/x^m \to 0$, against $p \ge \delta$. If $y > x$, then
+$p'(m) = (p(m) + E(m)/x^m)(x/y)^m \to 0$, against $p' \ge \delta$. So $x = y$, and the polynomial
+$p' - p$ equals $E(m)/x^m$ at the integers and tends to $0$ along them. A polynomial that is not
+constant is unbounded there, so $p' - p$ is the constant $0$, and then $E = 0$.
+
+\emph{Clause (2).} Let $d = 1$ and $\gamma = l + 2 \ge 2$, and suppose
+$\kappa_t^{*\gamma}(qm) = C\kappa'^{*\gamma'}_{t'}(m)$ for every $m$, with $\kappa'_{t'}$ the kernel
+of range $t'$ on $qh\ZZ$ and $a'$ its ratio. At $m \ge 0$, Step 1 on both grids gives
+\[
+  (1-a)^{2\gamma}P_{l+1,a^2}(qm)\,(a^q)^m = C(1-a')^{2\gamma'}P_{\gamma'-1,a'^2}(m)\,a'^m ,
+\]
+and Step 3 with $E = 0$ (both polynomials are bounded below by positive constants, since
+$P \ge 1$) gives $a' = a^q$ and the identity of polynomials
+$(1-a)^{2\gamma}P_{l+1,a^2}(q\,\cdot) = C(1-a')^{2\gamma'}P_{\gamma'-1,a'^2}$. Comparing degrees,
+$\gamma' = \gamma$. Comparing the coefficients of $m^{l+1}$ and of $m^l$, which are multiplied by
+$q^{l+1}$ and $q^l$ on the left, Step 2 at $x := a^2$ and at $a'^2 = x^q$ gives
+\[
+  \frac{1+x}{1-x} = q\,\frac{1+x^q}{1-x^q} .
+\]
+But $(1+x)(1-x^q) < q(1-x)(1+x^q)$ for $0 < x < 1$ and every integer $q \ge 2$. At $q = 2$ the
+difference of the two sides is $(1-x)^3$, and passing from $q$ to $q + 1$ adds
+$(1-x)\bigl(1 - x^q(1 + q(1-x))\bigr) \ge 0$ to it, since Bernoulli's inequality gives
+$x^{-q} = (1 + (x^{-1} - 1))^q \ge 1 + q(x^{-1} - 1) \ge 1 + q(1-x)$. This is a contradiction. (In
+the variable $x = e^{-2s}$ the inequality says $qs\operatorname{coth}(qs) > s\operatorname{coth} s$:
+the function $s\operatorname{coth} s$ is strictly increasing.)
+
+\emph{Clause (3).} Let $d' := d - 1 \ge 1$ and write $n = (n_1, n') \in \ZZ \times \ZZ^{d'}$. For
+$\psi \in \RR^{d'}$ and a summable kernel $u$ on $\ZZ^d$ put
+\[
+  \mathcal{M}_\psi u(n_1) := \sum_{n' \in \ZZ^{d'}}u(n_1, n')\,\varphi_\psi(n') , \qquad
+  \varphi_\psi(n') := \prod_{i=1}^{d'}\cos(\psi_in'_i) ,
+\]
+the axis marginal twisted by $\varphi_\psi$, a summable sequence on $\ZZ$. As
+$\cos(\vartheta(m-1)) + \cos(\vartheta(m+1)) = 2\cos\vartheta\cos(\vartheta m)$, one has
+$\varphi_\psi(n' - e_i) + \varphi_\psi(n' + e_i) = 2\cos\psi_i\,\varphi_\psi(n')$. So summing an
+identity $(1 - t^2\Delta_h)v = f$ of summable kernels against $\varphi_\psi$ over $n'$, and shifting
+the summation in the transverse terms, gives
+\[
+  A_\psi\,\mathcal{M}_\psi v(n_1) - \nu_h\bigl(\mathcal{M}_\psi v(n_1+1) + \mathcal{M}_\psi v(n_1-1)\bigr)
+  = \mathcal{M}_\psi f(n_1) ,
+\]
+where
+\[
+  A_\psi := 1 + 2\nu_h + \nu_h\sum_{i=1}^{d'}(2 - 2\cos\psi_i) .
+\]
+Let $h_1, t_1 > 0$ with $A_\psi = \nu_h(2 + h_1^2/t_1^2)$ (they exist since
+$A_\psi \ge 1 + 2\nu_h > 2\nu_h$, for instance with $h_1 = h$), and $\nu_{h_1} := t_1^2/h_1^2$, so that
+on $h_1\ZZ$
+\[
+  (1 - t_1^2\Delta_{h_1})u = (\nu_{h_1}/\nu_h)\bigl(A_\psi u - \nu_h\,(u(\cdot+1) + u(\cdot-1))\bigr) .
+\]
+Then $\mathcal{M}_\psi(\kappa_t^{*\gamma}) = (\nu_{h_1}/\nu_h)^\gamma\Lambda^{(h_1,\gamma)}_{t_1}$ for every
+$\gamma \ge 0$, with $\kappa_t^{*0} := \delta_0$ and $\Lambda^{(h_1,0)}_{t_1} := \delta_0$, by induction.
+At $\gamma = 0$ both sides are $\delta_0$. Since $\Delta_h$ passes through convolution with a
+summable kernel, $(1 - t^2\Delta_h)\kappa_t^{*(\gamma+1)} = \kappa_t^{*\gamma}$ on every grid, so by the
+display and the identity before it both sides at $\gamma + 1$ solve
+$A_\psi v - \nu_h(v(\cdot+1) + v(\cdot-1)) = (\nu_{h_1}/\nu_h)^\gamma\Lambda^{(h_1,\gamma)}_{t_1}$. Their
+difference $e$ is summable ($\mathcal{M}_\psi$ of a summable kernel is summable, as
+$|\varphi_\psi| \le 1$) and is a summable solution of $(1 - t_1^2\Delta_{h_1})e = 0$, so it vanishes
+by Proposition~\ref{prop:discrete-helmholtz}(1) at $d = 1$.
+
+Next, $\sum_{r=0}^{q-1}\cos(2\pi rn/q)$ is $q$ when $q$ divides $n$ and $0$ otherwise, being the real
+part of a geometric sum of a $q$-th root of unity. Taking products over the $d'$ transverse
+coordinates, $\sum_{r \in \{0,\dots,q-1\}^{d'}}\varphi_{2\pi r/q}(n')$ is $q^{d'}$ when $q$ divides
+every $n'_i$ and $0$ otherwise, and so
+\[
+  \sum_{m' \in \ZZ^{d'}}u(n_1, qm') = q^{-d'}\sum_{r \in \{0,\dots,q-1\}^{d'}}\mathcal{M}_{2\pi r/q}u(n_1) .
+\]
+Now suppose $\kappa_t^{*\gamma}(qm) = C\kappa'^{*\gamma'}_{t'}(m)$ for every $m \in \ZZ^d$, with
+$\gamma \ge 1$. Put $m = (M, m')$ with $M \ge 0$ and sum over $m'$. On the right, the coarse kernel
+has $1 + 2\nu_{qh} = \nu_{qh}(2 + q^2h^2/t'^2)$ with $\nu_{qh} := t'^2/(qh)^2$, so by the above with
+$\psi = 0$, $h_1 = qh$ and $t_1 = t'$ its axis marginal, which is $\mathcal{M}_0$ of it, is the member
+of index $\gamma'$ and range $t'$ on $qh\ZZ$. By Step 1 it is
+$(1-a')^{2\gamma'}a'^MP_{\gamma'-1,a'^2}(M)$. On the left, write $A_r := A_{2\pi r/q}$ and let
+$a_r \in (0,1)$ with $a_r + a_r^{-1} = A_r/\nu_h$. By the above and Step 1, the term of $r$ is
+$\varrho_r\,a_r^{qM}P_{\gamma-1,a_r^2}(qM)$ with $\varrho_r > 0$. Now $A_0 = 1 + 2\nu_h$, while for
+$r \ne 0$ some $r_i \in \{1, \dots, q-1\}$ has $\cos(2\pi r_i/q) < 1$, so $A_r > A_0$ and $a_r < a_0$,
+the function $x + x^{-1}$ being strictly decreasing on $(0,1)$. Hence
+\[
+  \varrho_0P_{\gamma-1,a_0^2}(qM)\,(a_0^q)^M + E(M) = q^{d'}C(1-a')^{2\gamma'}P_{\gamma'-1,a'^2}(M)\,a'^M ,
+\]
+with
+\[
+  E(M) := \sum_{r \ne 0}\varrho_r\,a_r^{qM}P_{\gamma-1,a_r^2}(qM) .
+\]
+Here $E(M)/(a_0^q)^M$ is a finite sum of polynomials in $M$ times $\bigl((a_r/a_0)^q\bigr)^M$, which
+tends to $0$. Step 3 gives $E = 0$. But
+$E(0) = \sum_{r \ne 0}\varrho_rP_{\gamma-1,a_r^2}(0) > 0$, a sum of positive terms over a nonempty
+set, since $d' \ge 1$ and $q \ge 2$. So the subsample is not exact.
+
+\emph{Clause (4).} The subsample of a product kernel is the product of the subsamples of its
+factors. If every $\gamma_i = 1$, clause (1) applies to each factor, and the constants multiply.
+Conversely, suppose $\Pi(qm) = C\prod_i\Pi'_i(m_i)$ with members $\Pi'_i$ of the family on $qh\ZZ$,
+and let $\Pi_i$ be the factors of $\Pi$. Setting every coordinate but the $i$-th to $0$ gives
+$\Pi_i(qm_i)\prod_{l \ne i}\Pi_l(0) = C\,\Pi'_i(m_i)\prod_{l \ne i}\Pi'_l(0)$, all the factors at $0$
+being positive by Step 1. So the subsample of $\Pi_i$ is proportional to $\Pi'_i$, and clause (2)
+gives $\gamma_i = 1$.
+
+\emph{Clause (5).} Let $d = 2$, so $d' = 1$, and write $n = (n_1, n_2)$. By
+Definition~\ref{def:nine-point-laplacian},
+$t^2\Delta_9u = \tfrac{\nu_h}{6}\bigl(4\sum_{\pm e_i}u(\cdot \pm e_i) + \sum_{\pm e_1 \pm e_2}u(\cdot
+\pm e_1 \pm e_2) - 20u\bigr)$. For $\psi \in \RR$ write $c := \cos\psi$. Sum an identity
+$(1 - t^2\Delta_9)v = f$ of summable kernels on $\ZZ^2$ against $\cos(\psi n_2)$ over $n_2$, as in
+clause (3). The terms $v(n_1 \pm 1, n_2)$ give $\mathcal{M}_\psi v(n_1 \pm 1)$. The terms
+$v(n_1, n_2 \pm 1)$ give $2c\,\mathcal{M}_\psi v(n_1)$, and the terms
+$v(n_1 \pm 1, n_2 + 1) + v(n_1 \pm 1, n_2 - 1)$ give $2c\,\mathcal{M}_\psi v(n_1 \pm 1)$, by the
+identity $\varphi_\psi(n_2 - 1) + \varphi_\psi(n_2 + 1) = 2c\,\varphi_\psi(n_2)$ and a shift of the
+summation. Collecting,
+\[
+  A^9_\psi\,\mathcal{M}_\psi v(n_1) - \mu_\psi\bigl(\mathcal{M}_\psi v(n_1+1) + \mathcal{M}_\psi v(n_1-1)\bigr)
+  = \mathcal{M}_\psi f(n_1) ,
+\]
+where
+\[
+  A^9_\psi := 1 + \tfrac{10}{3}\nu_h - \tfrac43\nu_hc , \qquad \mu_\psi := \tfrac13\nu_h(2 + c) > 0 .
+\]
+In terms of the symbol, $\Phi_9(x, \psi) = 2(1 - c) + \tfrac13(2 + c)g(x)$, and
+$1 + \nu_h\Phi_9(x, \psi) = B_\psi\bigl(1 + (\mu_\psi/B_\psi)\,g(x)\bigr)$ with
+$B_\psi := A^9_\psi - 2\mu_\psi = 1 + 2\nu_h(1 - c) \ge 1$. Let $h_1, t_1 > 0$ with
+$A^9_\psi = \mu_\psi(2 + h_1^2/t_1^2)$, which exist since $A^9_\psi > 2\mu_\psi$, and
+$\nu_{h_1} := t_1^2/h_1^2$. Then on $h_1\ZZ$,
+$(1 - t_1^2\Delta_{h_1})u = (\nu_{h_1}/\mu_\psi)\bigl(A^9_\psi u - \mu_\psi(u(\cdot+1) + u(\cdot-1))\bigr)$.
+By Proposition~\ref{prop:nine-point-family}(1), $\kappa^9_t$ is summable with
+$(1 - t^2\Delta_9)\kappa^9_t = \delta_0$, and $\Delta_9$ passes through convolution with a summable
+kernel, so $(1 - t^2\Delta_9)(\kappa^9_t)^{*(\gamma+1)} = (\kappa^9_t)^{*\gamma}$. The induction of clause (3),
+with $\mu_\psi$ in place of $\nu_h$, then gives
+\[
+  \mathcal{M}_\psi\bigl((\kappa^9_t)^{*\gamma}\bigr) = (\nu_{h_1}/\mu_\psi)^\gamma\,\Lambda^{(h_1,\gamma)}_{t_1}
+  \qquad (\gamma \ge 0) .
+\]
+The ratio $a^9_\psi \in (0, 1)$ of this line member has $a^9_\psi + (a^9_\psi)^{-1} = 2 + h_1^2/t_1^2 =
+2 + B_\psi/\mu_\psi$.
+
+Now let $\psi_r := 2\pi r/q$, $r \in \{0, \dots, q-1\}$. At $r = 0$, $c = 1$, $B_0 = 1$ and
+$\mu_0 = \nu_h$. For $r \ne 0$, $c < 1$, and
+\[
+  \nu_hB_{\psi_r} - \mu_{\psi_r} = \nu_h(1 - c)\bigl(\tfrac13 + 2\nu_h\bigr) > 0 ,
+\]
+so $B_{\psi_r}/\mu_{\psi_r} > 1/\nu_h = B_0/\mu_0$, and $a^9_{\psi_r} < a^9_0$, the function
+$x + x^{-1}$ being strictly decreasing on $(0, 1)$. Suppose
+$\Lambda^{9,(h,\gamma)}_t(qm) = C\Lambda^{9,(qh,\gamma')}_{t'}(m)$ for every $m \in \ZZ^2$, with
+$\gamma \ge 1$. Put $m = (M, m_2)$ with $M \ge 0$ and sum over $m_2$. On the right, the coarse kernel
+at $\psi = 0$ has $A^9_0 = 1 + 2\nu_{qh}$ and $\mu_0 = \nu_{qh}$, $\nu_{qh} := t'^2/(qh)^2$, so with
+$h_1 = qh$ and $t_1 = t'$ its axis marginal is $\Lambda^{(qh,\gamma')}_{t'}$, which by Step 1 is
+$(1-a')^{2\gamma'}a'^MP_{\gamma'-1,a'^2}(M)$. On the left, by the sublattice sum of clause (3) and
+Step 1, the term of $r$ is $\varrho_r(a^9_{\psi_r})^{qM}P_{\gamma-1,(a^9_{\psi_r})^2}(qM)$ with
+$\varrho_r > 0$. With $a^9_{\psi_r} < a^9_0$ for $r \ne 0$, Step 3 applies word for word as in
+clause (3) and gives $E = 0$, while $E(0) > 0$, a sum of $q - 1 \ge 1$ positive terms. So the
+subsample is not exact.
+
+The proof uses no cited fact.
+\end{proof}
+
+Why does the subsample fail? On the line at $\gamma \ge 2$ the stencil has no direction to favour,
+so its error of order $h^2$ in rotation covariance cannot be the cause. There the ratio of the
+geometric decay is right and the polynomial factor is wrong. In $d \ge 2$ the failure occurs at
+every index, for a different reason. The axis marginal of the subsample is a sum of
+polynomial-times-geometric sequences with several ratios, while the axis marginal of a member on the
+coarse grid has one ratio.
+
+So in sense (2) the discrete Helmholtz family is exact only at index $1$ on the line (clause (1)),
+and in $d \ge 2$ at no index (clause (3)). In the plane the nine-point family is exact at no index
+either (clause (5)). For the other grid families the question is not settled here. Clause (4) is about a wider class, the products of line
+members whose ranges may change from grid to grid. At index $1$ the subsample of such a product is
+proportional to a product of line members, with a new range. That is not sense (2) of
+Definition~\ref{def:exact-senses} for a fixed mask $w$, which requires the coarse member to be a
+power of $D_qw$. For the frame mask the subsample has the axis ratio $a^q$, while every power of
+$D_qw$ keeps the ratio $a$. How far the subsample lies from a coarse member is bounded in
+Section~\ref{sec:computation-decimation} (Proposition~\ref{prop:subsampling-discrepancy}).
+
+The failure in sense (2) leaves sense (3) untouched. The grid pyramid of the discrete Helmholtz
+mask $\kappa_t^{*\gamma}$ is exact for every $q > 1$ and every index $\gamma \ge 1$
+(Proposition~\ref{prop:resolvent-masks-exact}(2) and~(4)). In $d \ge 2$ it is not
+isotropic (Proposition~\ref{prop:resolvent-masks-exact}(3)), and the next subsection measures how
+far from isotropic it is in the plane.
+
+\subsection{The price, measured}
+\label{sec:price-measured}
+
+By Proposition~\ref{prop:grid-pyramid-not-isotropic}(2) no exact grid pyramid in the plane is
+isotropic, and the statement gives no size. This subsection measures it for two exact grid pyramids, with their aliasing beside it. One
+is the frame \Matern{} pyramid, whose mask is separable and is computed by the line's recursions
+along each axis (Section~\ref{sec:computation-separable}). The other is the five-point Helmholtz
+pyramid, built on the simplest stencil. The nine-point resolvent mask also has an exact pyramid
+(Proposition~\ref{prop:resolvent-masks-exact}(2) and~(4)), and Section~\ref{sec:computation-decimation}
+compares it with the five-point one.
+
+The frame pyramid is compared at every index $\gamma$, and its exactness at $\gamma \ge 2$ comes from
+Definition~\ref{def:exact-grid-pyramid} itself. The $\gamma$-th powers of a family that carries a
+ladder carry the ladder of the $\gamma$-th power of the mask.
+
+% shared with blueprint lem:exact-ladder-powers
+\begin{lemma}[convolution powers of an exact ladder]
+\label{lem:exact-ladder-powers}
+Let $q > 1$, let $w \ne \delta_0$ be a symmetric probability law on $\RR^d$, and let $\gamma \ge 1$
+be an integer.
+\begin{enumerate}
+\item $w^{*\gamma}$ is a symmetric probability law with $w^{*\gamma} \ne \delta_0$. If $w$ is
+carried by a full-rank lattice $\Gamma$, so is $w^{*\gamma}$.
+\item If a family $(\mu_{s,t})_{0 \le s \le t}$ carries the ladder of $(w, q)$, in the sense of
+(a)--(d) of Definition~\ref{def:exact-grid-pyramid}, then the family
+$(\mu_{s,t}^{*\gamma})_{0 \le s \le t}$ carries the ladder of $(w^{*\gamma}, q)$.
+\end{enumerate}
+So if the ladder of $(w, q)$ is exact, so is the ladder of $(w^{*\gamma}, q)$, and if the grid
+pyramid of a mask $w$ on $\Gamma$ is exact, so is that of $w^{*\gamma}$.
+\end{lemma}
+
+% proof of lem:exact-ladder-powers
+\begin{proof}
+\emph{(1)} A convolution power of a probability law is one. The map $x \mapsto -x$ is linear, so
+it passes through convolution, and $w^{*\gamma}$ is symmetric. A lattice contains $0$ and is
+closed under addition, so $w^{*\gamma}$ is carried by $\Gamma$ when $w$ is. Suppose that
+$w^{*\gamma} = \delta_0$, so that $\widehat w(\omega)^\gamma = 1$ for every $\omega$. As $w$ is
+symmetric, $\widehat w$ is real, so $|\widehat w| = 1$ everywhere. Fix $\omega$. The function
+$\tau \mapsto \widehat w(\tau\omega)$ on $[0, 1]$ is real and continuous, equal to $1$ at
+$\tau = 0$, and takes only the values $1$ and $-1$. By the intermediate value theorem it does not
+take the value $-1$, for it would take the value $0$ in between. So $\widehat w(\omega) = 1$ for
+every $\omega$, and $w = \delta_0$ by the uniqueness of the transform, against the hypothesis.
+
+\emph{(2)} For finite measures $\mu$, $\nu$ on $\RR^d$,
+$(\mu * \nu)^{*\gamma} = \mu^{*\gamma} * \nu^{*\gamma}$, $\delta_0^{*\gamma} = \delta_0$ and
+$D_q(\mu^{*\gamma}) = (D_q\mu)^{*\gamma}$: in each identity both sides have one transform,
+$(\widehat\mu\widehat\nu)^\gamma$, $1$ and $\widehat\mu(q\,\cdot)^\gamma$. The first two
+applied to (a) for $(\mu_{s,t})$ give (a) for the powers, the third applied to (c) gives (c), and
+raising (d) to the power $\gamma$ gives $\mu_{1,q}^{*\gamma} = w^{*\gamma}$. For (b), the transform
+of $\mu_{s,t}^{*\gamma}$ at $\omega$ is $\widehat{\mu_{s,t}}(\omega)^\gamma$, continuous in $(s, t)$
+on $\{0 \le s \le t\}$ since $\widehat{\mu_{s,t}}(\omega)$ is. For probability laws this is the weak
+continuity (b), by \Levy{}'s continuity theorem.
+
+The last sentence follows: a family carrying the ladder of $(w, q)$ gives one carrying the ladder of
+$(w^{*\gamma}, q)$ by (2), and by (1) $w^{*\gamma}$ is again a symmetric law other than $\delta_0$,
+and a mask on $\Gamma$ when $w$ is.
+
+The proof uses no cited fact.
+\end{proof}
+
+% shared with blueprint prop:frame-pyramid-index
+\begin{proposition}[the frame \Matern{} pyramid of index $\gamma$]
+\label{prop:frame-pyramid-index}
+Let $d \ge 1$, $h > 0$, $0 < a < 1$ and $q > 1$, let $\gamma \ge 1$ be an integer, and let
+$\lambda^{\mathrm L}_a$ be the sampled Laplace mask on $h\ZZ$ of
+Proposition~\ref{prop:grid-pyramid-not-isotropic}(3). Then
+$((\lambda^{\mathrm L}_a)^{*\gamma})^{\otimes d} = ((\lambda^{\mathrm L}_a)^{\otimes d})^{*\gamma}$,
+this law is a mask on $h\ZZ^d$, and its grid pyramid is exact.
+\end{proposition}
+
+% proof of prop:frame-pyramid-index
+\begin{proof}
+The two laws have one transform, $\prod_{i=1}^d\widehat{\lambda^{\mathrm L}_a}(\omega_i)^\gamma$,
+since the transform of a tensor product is the product of the transforms of its factors, and so they
+are equal. By Proposition~\ref{prop:grid-pyramid-not-isotropic}(3) the law
+$(\lambda^{\mathrm L}_a)^{\otimes d}$ is a mask on $h\ZZ^d$ whose grid pyramid is exact, and
+Lemma~\ref{lem:exact-ladder-powers} gives the rest.
+
+The proof uses no cited fact beyond those of
+Proposition~\ref{prop:grid-pyramid-not-isotropic}(3).
+\end{proof}
+
+In this subsection $t$ is the scale of a level, and the range of its octave step is $ct$, where
+$c > 0$ is the constant of the \Matern{} pyramid (Theorem~\ref{thm:matern-pyramid}). Both
+pyramids have $q = 2$ and index $\gamma$. At $\gamma = 1$ the continuum pyramid they stand for is
+the \Matern{} pyramid. At $\gamma \ge 2$ it is the family whose kernels and steps are the
+$\gamma$-fold convolution powers of those of the \Matern{} pyramid. Its octave step is the
+\Matern{} kernel of index $\gamma$ and range $ct$ (Section~\ref{sec:theory-matern}), and its knot
+kernels have the transfer $\prod_{i \ge 1}(1 + c^2q^{-2i}t^2|\omega|^2)^{-\gamma}$. The ratio
+$\rho := h/(ct)$ is again the grid spacing over the step's range.
+\begin{itemize}
+\item The frame \Matern{} pyramid has the mask $((\lambda^{\mathrm{L}}_a)^{*\gamma})^{\otimes 2}$,
+where $\lambda^{\mathrm{L}}_a$ with $a = e^{-\rho}$ is the sampled Laplace mask of range $ct$
+(Proposition~\thnum{prop:sampled-laplace-exact} of \theorypaper{}). It is exact at every $\gamma$
+(Proposition~\ref{prop:frame-pyramid-index}).
+\item The five-point Helmholtz pyramid is the ladder of the five-point resolvent
+$\kappa_{ct}^{*\gamma}$ of Proposition~\ref{prop:discrete-helmholtz}. It is exact by
+Proposition~\ref{prop:resolvent-masks-exact}(2) and~(4).
+\end{itemize}
+The two are matched at the range $ct$, the sampled Laplace range of the one and the resolvent range
+of the other. On the line the resolvent equal to the sampled Laplace kernel of range $ct$ has the
+range $t_h = h/(2\sinh(h/2ct))$ of Proposition~\ref{prop:discrete-helmholtz}(4), so
+$t_h/(ct) = (\rho/2)/\sinh(\rho/2) = 1 - \rho^2/24 + O(\rho^4)$. At fixed $q$ and $\gamma$ both
+pyramids depend on the one ratio $\rho$, and so do the measures. The two ranges differ by about
+$1\%$ at $\rho = 0.5$, $4\%$ at $\rho = 1$ and $11\%$ at $\rho = 1.7$. At the first level, for
+$\rho \le 0.5$, the aliasing of the two pyramids differs by a factor of at least $2.4$, against a
+shift of the range of at most $1\%$. Where the two are close, near $\rho = 1.7$ at the first level
+and over five levels for $\rho \le 1$ (Figure~\ref{fig:price}), the choice of the matched ranges can
+matter as much as the difference between the pyramids.
+
+The anisotropy is read on the knot kernel, the kernel that a level stands for. The aliasing is read
+on the cascade of masks that the pyramid applies. For a mask $w$ with transfer $\widehat w(\theta)$ at the phase
+$\theta = h\omega$, and $q = 2$, the transfer of the knot kernel is
+$F(\theta) = \prod_{j \ge 1}\widehat w(q^{-j}\theta)$. This is the product of
+(\ref{eq:knot-product}), the counterpart of Burt and Adelson's equivalent weighting function
+\cite[pp.~533--534]{burt1983laplacian}, here in the units of the level and continued to all finer
+scales, as their limit $h_\infty$. The \emph{anisotropy at the cut $b$} of the knot kernel is
+$(\max F - \min F)/\max F$ on the circle $|\omega|ct = b$, and its absolute form is
+$\max F - \min F$ there. The product is truncated after $40$ factors, and the circle is sampled at
+$91$ angles in $[0, \pi/4]$, which covers it by symmetry. The \emph{aliasing} $\alpha_n$,
+accumulated through $n$ levels, is the share of the power of white noise through
+$\prod_{k<n}\widehat w(q^k\theta)$ that lies outside the coarse Nyquist cell
+$|\theta_i| \le \pi/q^n$, by midpoint quadrature on $1024^2$ points. The code that evaluates both
+measures is deposited with the paper (Section~\ref{sec:computation-run}).
+
+Tables~\ref{tab:anisotropy} and~\ref{tab:aliasing} and Figure~\ref{fig:price} give the numbers.
+Figure~\ref{fig:knot-level-sets} shows the anisotropy itself, as the level sets of the two transfers
+$F$ at $\gamma = 1$ and $\rho = 0.5$.
+
+% Figure fig:knot-level-sets is drawn by `uv run scripts/make_figures_computation.py`, from the
+% knot_kernel of scripts/planepyr/measures.py.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{knot-level-sets.png}
+\caption{The level sets $F = 0.1, 0.3, 0.5, 0.7, 0.9$ of the transfer of the knot kernel against
+$\omega ct$, $q = 2$, $\gamma = 1$, $\rho = 0.5$. Left, the frame \Matern{} pyramid; right, the
+five-point Helmholtz pyramid. The dotted circles pass through the axis points of each level set. The
+frame's level sets reach further along the axes than along the diagonals, so it passes an axis
+grating more strongly than a diagonal one of the same wave number. The Helmholtz level sets lie on
+their circles to the resolution of the drawing: the transfer is drawn on $[-5, 5]^2$ in $\omega ct$
+on a $401 \times 401$ grid, the product cut after $40$ factors, and each circle has the radius of
+the grid point nearest the level set on the $\omega_1$ axis.}
+\label{fig:knot-level-sets}
+\end{figure}
+
+% The numbers of Tables tab:anisotropy and tab:aliasing are records/pyramids/MEASURED.md section 2,
+% tables table:spread-cut and table:aliasing-levels, printed by `uv run scripts/reproduce.py`.
+\begin{table}[ht]
+\centering
+\begin{tabular}{llllll}
+\toprule
+$b$ & frame, relative & frame, absolute & Helmholtz, $\rho = 0.25$ & $\rho = 0.5$ & $\rho = 1$ \\
+\midrule
+1 & 0.0133 & 0.0098 & 0.0001 & 0.0006 & 0.0022 \\
+1.5 & 0.0526 & 0.0282 & 0.0006 & 0.0023 & 0.0090 \\
+2 & 0.1229 & 0.0454 & 0.0014 & 0.0057 & 0.0224 \\
+3 & 0.3181 & 0.0525 & 0.0046 & 0.0183 & 0.0703 \\
+5 & 0.6658 & 0.0228 & 0.0167 & 0.0653 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Anisotropy of the knot kernel at the cut $b = |\omega|ct$, index $\gamma = 1$, $q = 2$.
+The frame columns are at the one ratio $\rho = 0.05$, since for $\rho \le 1$ the frame's relative
+anisotropy moves at most in its third digit. Its absolute form grows with $\rho$, and its values at
+$\rho = 1$ are in the text. The Helmholtz columns are the five-point pyramid's relative anisotropy. A dash marks $b\rho > \pi$, a circle that leaves the frequency square.}
+\label{tab:anisotropy}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lllll}
+\toprule
+$\rho$ & frame, $\alpha_1$ & Helmholtz, $\alpha_1$ & frame, $\alpha_5$ & Helmholtz, $\alpha_5$ \\
+\midrule
+0.1 & 0.0004 & 0.0053 & $1.25\cdot10^{-5}$ & $1.41\cdot10^{-5}$ \\
+0.25 & 0.0063 & 0.0316 & 0.0005 & 0.0005 \\
+0.5 & 0.0444 & 0.1092 & 0.0079 & 0.0090 \\
+1 & 0.2229 & 0.2954 & 0.1700 & 0.1793 \\
+2 & 0.5548 & 0.5344 & 0.9343 & 0.8892 \\
+\bottomrule
+\end{tabular}
+\caption{Aliasing of one level, $\alpha_1$, and accumulated through five levels, $\alpha_5$, index
+$\gamma = 1$, $q = 2$. ``Helmholtz'' is the five-point pyramid.}
+\label{tab:aliasing}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{price-of-the-plane.png}
+\caption{The price of the plane, $q = 2$. Left: the relative anisotropy of the knot kernel at
+$\gamma = 1$ (solid) and $\gamma = 2$ (dashed) against $\rho$, the largest over the circles of the
+passband $|\omega|ct \le 1$, cut at $|\theta| \le \pi$. The passband is sampled on $40$ equally
+spaced circles and $46$ angles in $[0, \pi/4]$, against the $91$ angles on one circle of
+Table~\ref{tab:anisotropy}. Right: the aliasing $\alpha_1$ (solid) and $\alpha_5$ (dotted) at
+$\gamma = 1$, accumulated through five levels as in Table~\ref{tab:aliasing}. The ratio runs over $31$ geometrically spaced values of $\rho$ from
+$0.05$ to $3$. Blue is the frame \Matern{} pyramid, orange the five-point Helmholtz pyramid.}
+\label{fig:price}
+\end{figure}
+
+These are measurements. In anisotropy the Helmholtz pyramid does better on every comparison made
+at $\rho \le 2$. In Figure~\ref{fig:price} the two curves at $\gamma = 1$ meet near
+$\rho \approx 2.5$, and beyond that the frame's is the lower. In the relative form, at every
+$\rho \le 1$ and every cut tabulated, the Helmholtz pyramid's anisotropy stays below the frame's.
+In the absolute form it does too at $\gamma = 1$, $q = 2$ and $\rho = 1$. At $b = 1, 1.5, 2, 3$
+the Helmholtz pyramid's values there are $0.0016$, $0.0049$, $0.0086$ and $0.0134$, against the
+frame's $0.0101$, $0.0300$, $0.0505$ and $0.0669$, a factor of $5.0$ to $6.3$.
+
+The two also respond differently when the grid is refined. The Helmholtz pyramid's relative
+anisotropy is of order $\rho^2$, $2.2\cdot10^{-3}\rho^2$ at $b = 1$ and $\gamma = 1$. That order is
+consistent with the $h^2$ defect of the five-point symbol in
+Proposition~\ref{prop:discrete-helmholtz}(3). For $\rho \le 1$ the frame pyramid's relative
+anisotropy moves at most in its third digit, so in the measurements refining the grid does not
+lower it. This is consistent with (\ref{eq:frame-levy}): at every $h$ the \Levy{} measure of its knot
+kernel is carried by the axes. The frame's relative anisotropy grows with the cut
+(Table~\ref{tab:anisotropy}), while its absolute form, among the cuts tabulated, peaks at $b = 3$.
+At $b = 1$ the relative form is $0.0133$ at $\gamma = 1$ (Table~\ref{tab:anisotropy}). Its largest
+value over the passband at $\gamma = 2$ is $0.0265$ at each of $\rho = 0.05$, $0.25$, $0.5$ and
+$1$ (the dashed curve of Figure~\ref{fig:price}).
+
+The aliasing goes the other way at the first level. All of what follows is measured at
+$\gamma = 1$ and $q = 2$. For $\rho \le 1$ the frame pyramid aliases less at level $1$, by a factor of $13$ at $\rho = 0.1$ and $5$ at
+$\rho = 0.25$, and the two cross near $\rho \approx 1.7$. Accumulated over five levels the two are
+within about $15\%$ of each other for $\rho \le 1$, and at $\rho = 2$ the frame aliases more. So at
+the first level, for $\rho \le 1$, each family wins one of the two measures, and neither measure
+says which price matters for a given task. Pyramids built on the nine-point Laplacian and on the
+full Mehrstellen scheme are compared with the five-point one in
+Section~\ref{sec:computation-decimation} (Table~\ref{tab:stencils}).

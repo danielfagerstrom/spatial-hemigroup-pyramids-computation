@@ -1,0 +1,74 @@
+% The computation paper's macros (adr/0007). The notation block is the blueprint's
+% (blueprint/src/macros.tex), so that a statement transcribed from the blueprint compiles here
+% unchanged; the citation and cross-paper macros below are this paper's own.
+
+% -- The blueprint's notation ---------------------------------------------------------------
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Cin}{\operatorname{Cin}}
+\newcommand{\Levy}{L\'evy}
+\newcommand{\Matern}{Mat\'ern}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Orth}{\mathrm{O}}
+\newcommand{\tp}{\mathsf{T}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Geom}{\mathrm{Geom}}
+
+% -- The blueprint's bookkeeping, inert here --------------------------------------------------
+\providecommand{\lean}[1]{}
+\providecommand{\leanok}{}
+\providecommand{\uses}[1]{}
+\providecommand{\notready}{}
+
+% -- Citations ---------------------------------------------------------------------------------
+% \sscite is the blueprint's citation macro. The blueprint writes a citation with its locator as
+% [\sscite{key}, locator], so here it is natbib's \citenum, the bare number, as in the theory paper
+% (review round 3 of the computation paper, A22).
+\newcommand{\sscite}[1]{\citenum{#1}}
+% \prog{<module>}{<locator>} is the blueprint's citation of a released module of the programme by
+% its printed number (hub RELEASES.md). Here it prints a real citation with the locator, so a
+% statement that carries one inside its transcribed text stays verbatim (WRITING.md section 4).
+\makeatletter
+\newcommand{\prog}[2]{\@ifundefined{prog@key@#1}%
+  {[\textbf{??~#1}, #2]}%
+  {\cite[#2]{\csname prog@key@#1\endcsname}}}
+\newcommand{\progpaper}[1]{\@ifundefined{prog@key@#1}%
+  {[\textbf{??~#1}]}{\cite{\csname prog@key@#1\endcsname}}}
+\@namedef{prog@key@V-line v0.1}{fagerstrom2026spatial}
+\@namedef{prog@key@V-cone v0.1}{fagerstrom2026cone}
+\@namedef{prog@key@V-selection v0.1}{fagerstrom2026selection}
+\@namedef{prog@key@iso v0.1}{fagerstrom2026isotropic}
+\@namedef{prog@key@affine v0.1}{fagerstrom2026affine}
+\makeatother
+
+% -- The theory paper ----------------------------------------------------------------------------
+% The theory paper (module pyramids) is released as pyramids-v0.1. \thnum{<label>} prints its
+% statement number for a blueprint label, from paper-b/theory-numbers.tex, which
+% scripts/paper_b_theory_numbers.py writes from a build at the tag and checks against the
+% deposited PDFs; a label without a number stops the build. A statement of the theory paper
+% restated in section 2 carries its own label here and is \ref'd, so it prints this paper's number.
+% One cited without restatement is written "<Kind>~\thnum{<label>}(<clause>) of \theorypaper".
+\newcommand{\theorypaper}{\cite{fagerstrom2026pyramids}}
+% A cited fact of the theory paper, by its ledger id: "Theorem <number> of [n]". The id stays in the
+% source, so that linkage's trust-base check reads the entries section 1.1 names (a label argument
+% such as thm:cited-A39 does not count as naming A39).
+\newcommand{\ledger}[1]{Theorem~\thnum{thm:cited-#1} of \theorypaper}
+\makeatletter
+\newcommand{\thnumdef}[2]{\@namedef{thnum@#1}{#2}}
+\DeclareRobustCommand{\thnum}[1]{\@ifundefined{thnum@#1}%
+  {\PackageError{macros}{\string\thnum: no theory number for #1}{Run scripts/paper_b_theory_numbers.py.}}%
+  {\@nameuse{thnum@#1}}}
+% One exception: a statement restated verbatim in section 2 may itself \ref a theory statement
+% that is not restated (prop:grid-pyramid-not-isotropic(3) refers to prop:sampled-laplace-exact).
+% Shared text cannot be reworded paper-side, so that label is set, once, in the list closing
+% section 2, by \thnumtarget{<label>} followed by \label{<label>}, and the \ref prints
+% "<number> of [n]". No such \ref carries a clause.
+\newcommand{\thnumtarget}[1]{\phantomsection\protected@edef\@currentlabel{\protect\thnum{#1} of \protect\theorypaper}}
+\makeatother
+\input{theory-numbers}

@@ -1,0 +1,282 @@
+[
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 10,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "",
+  "context": "A program that analyses images over a range of scales usually computes a pyramid. It smooths the image with a small mask, keeps every $q$-th sample along each axis, usually with $q = 2$, and repeats the two steps on the result \\cite{burt1981fast, burt1983laplacian}. Each level has a fraction of the samples of the one before, so the whole pyramid costs little more than its first level. Feature detectors then read the levels and their derivatives, and compare what they find at one level with what they find at the next. That comparison takes for granted that the levels are one image seen at a sequence of scales, each smoothed alike in every direction. The mask is usually chosen for one step, to be short and to suppress the aliasing of one subsampling. Chosen this way, it does not make the levels one scale space. In fact no mask of finite support, other than a point mass, is a step of any scale space that is continuous in scale (Proposition~\\thnum{prop:no-bounded-step} of \\theorypaper{}).",
+  "id": "K001"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 10,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1983laplacian",
+  "locator": "",
+  "context": "A program that analyses images over a range of scales usually computes a pyramid. It smooths the image with a small mask, keeps every $q$-th sample along each axis, usually with $q = 2$, and repeats the two steps on the result \\cite{burt1981fast, burt1983laplacian}. Each level has a fraction of the samples of the one before, so the whole pyramid costs little more than its first level. Feature detectors then read the levels and their derivatives, and compare what they find at one level with what they find at the next. That comparison takes for granted that the levels are one image seen at a sequence of scales, each smoothed alike in every direction. The mask is usually chosen for one step, to be short and to suppress the aliasing of one subsampling. Chosen this way, it does not make the levels one scale space. In fact no mask of finite support, other than a point mass, is a step of any scale space that is continuous in scale (Proposition~\\thnum{prop:no-bounded-step} of \\theorypaper{}).",
+  "id": "K002"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 169,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindeberg1990scalespace",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K015"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 174,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "\\S 4, p.~29",
+  "context": "Proposition~\\ref{prop:nine-point-family-unique} proves that this weight is the only one whose error at order $h^2$ is rotation invariant. For every weight the axis and the diagonal still differ at order $h^4$. The paper uses the stencil for the implicit step, which Lindeberg's semigroup does not treat. Decimation between explicit steps is Burt's \\cite[\\S 4, p.~29]{burt1981fast}. Decimation between implicit steps, and its distance from the continuum family it approximates, were not found in that literature. Section~\\ref{sec:computation-solvers} gives the detail, with the solvers' sources.",
+  "id": "K016"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 248,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "sato1999levy",
+  "locator": "Theorem~8.1, pp.~37--38",
+  "context": "f{prop:nine-point-family-rotation}, \\ref{prop:nine-point-family-unique}, \\ref{prop:nine-point-family-kernel}, \\ref{prop:nine-point-family-sharp}, \\ref{prop:grid-implicit-euler-principle}, \\ref{prop:grid-implicit-euler-principle-five}, \\ref{prop:grid-implicit-euler-principle-nine}, \\ref{prop:grid-implicit-euler-principle-nine-axis}, \\ref{prop:grid-implicit-euler-principle-frame}, \\ref{prop:full-mehrstellen}, \\ref{prop:positivity-threshold}, \\ref{prop:positivity-threshold-onset}, \\ref{prop:full-mehrstellen-cascade}, \\ref{prop:full-mehrstellen-no-principle}, \\ref{prop:helmholtz-subsampling} and Lemma~\\ref{lem:mehrstellen-splitting} are machine-checked. Proposition~\\ref{prop:nine-point-family-levy} reads the \\Levy{}--Khintchine representation, Theorem~\\thnum{thm:cited-A39} of the theory paper \\cite[Theorem~8.1, pp.~37--38]{sato1999levy}, through clause (1) of the theory paper's resolvent-mask statement restated in Section~\\ref{sec:theory-exact}. Every other statement of the section reads Lean's three axioms only. The proposition's declaration prints the two axioms of that theorem that state uniqueness and the converse. The theory paper proves three of its cited facts from those same two axioms: the classifications of the families on the line and in $\\RR^d$ (Theorems~\\thnum{thm:cited-A4} and~\\thnum{thm:cited-A31}) and the uniqueness of the \\Levy{}--Khintchine pair on the line (Theorem~\\thnum{thm:cited-A9}). The proposition reads those three in that sense and in no other. \\item Section~\\ref{ch:computation}: Theorems~\\ref{cor:no-first-order-cascade} and~\\ref{cor:ring-cascade-error",
+  "id": "K023"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 303,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "niven1956irrational",
+  "locator": "",
+  "context": "So the paper takes no fact of the literature as given beyond what the theory paper admits, and it reaches one of those, the \\Levy{}--Khintchine representation, through one citation. In the development that fact is a set of axioms of the AffineHemigroup package, which the theory paper admits by name. Standard analysis, such as Plancherel's theorem, the uniqueness of a finite measure with a given transform and the Stone--Weierstrass theorem, is read from Mathlib, where it is proved. Three steps rest on less common results that Mathlib proves: Jordan's inequality (Proposition~\\ref{prop:nine-point-family-kernel}, Lemma~\\ref{lem:subsampling-symbol-bounds}), Niven's theorem on the rational values of the cosine \\cite{niven1956irrational} (Lemma~\\ref{lem:no-regular-ring}), and the Hilbert basis of the square-integrable functions on the torus, from which the development proves the Fourier series that Proposition~\\ref{prop:grid-jet} reads. Clause (3) of Proposition~\\ref{prop:full-mehrstellen} is computer-assisted: two Fourier coefficients are computed in exact rational arithmetic by the proof checker's kernel. Two formal declarations state clause (3) and the upper bound of clause (4) of Proposition~\\ref{prop:subsampling-discrepancy} without a proof, and no checked statement depends on them.",
+  "id": "K024"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 297,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "karlin1968total",
+  "locator": "",
+  "context": "This paper uses clause (1) of the next theorem, and the definition above is all that clause needs. The other clauses are restated so that the theorem can be read whole. They use four terms of the theory paper. \\begin{itemize} \\item A law $\\mu$ on $\\RR^d$ is \\emph{self-decomposable} if for every $0 < b < 1$ there is a law $\\varrho_b$ with $\\widehat\\mu(\\omega) = \\widehat\\mu(b\\omega)\\,\\widehat\\varrho_b(\\omega)$. It is then the law of $bX + Y_b$, with $X \\sim \\mu$ and $Y_b$ independent of $X$. \\item The \\emph{admissible exponents} are the functions $F(r) = ar^2 + \\int_0^\\infty(1 - \\cos rx)\\,k(x)\\,x^{-1}\\,dx$ with $a \\ge 0$ and $k \\ge 0$ nonincreasing on $(0,\\infty)$, $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}\\,dx < \\infty$. The class $\\mathcal{A}_d$ holds those $F$ for which $\\omega \\mapsto F(|\\omega|)$ is the exponent of a self-decomposable law on $\\RR^d$. Such an exponent has a Gaussian coefficient $a_0 \\ge 0$, entering as $\\tfrac12a_0|\\omega|^2$, and a nonincreasing \\emph{polar profile} $k_d$. The profile gives the \\Levy{} measure the radial density $k_d(|x|)\\bigl(|S^{d-1}|\\,|x|^d\\bigr)^{-1}$. \\item A \\emph{\\Polya{} frequency density} is a probability density $\\phi$ on $\\RR$ whose kernel $(x, y) \\mapsto \\phi(x - y)$ is totally positive: every determinant $\\det[\\phi(x_i - y_j)]_{i,j \\le n}$ with $x_1 < \\dots < x_n$ and $y_1 < \\dots < y_n$ is nonnegative \\cite{karlin1968total}. \\item The \\emph{dilogarithm} is $\\operatorname{Li}_2(z) := -\\int_0^z\\log(1 - u)\\,u^{-1}\\,du$. \\end{itemize}",
+  "id": "K034"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 653,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "sato1999levy",
+  "locator": "Theorem~8.1, pp.~37--38",
+  "context": "A law $\\mu$ is \\emph{infinitely divisible} if for every $n \\ge 1$ it is the $n$-fold convolution power of some law. The simplest such laws are the \\emph{compound Poisson} laws. Given a finite measure $\\nu \\ne 0$ on $\\RR^d \\setminus \\{0\\}$, let $N$ be Poisson with mean $\\nu(\\RR^d)$, and let the jumps $X_1, X_2, \\dots$ be independent of $N$ and of each other, each with law $\\nu/\\nu(\\RR^d)$. The law of $X_1 + \\dots + X_N$ is compound Poisson. Its transform is $\\exp\\bigl(-\\int(1 - e^{i\\langle\\omega,x\\rangle})\\,\\nu(dx)\\bigr)$, and $\\nu$ is its \\emph{\\Levy{} measure}, the rate at which jumps of each size occur. By the \\Levy{}--Khintchine representation \\cite[Theorem~8.1, pp.~37--38]{sato1999levy} every infinitely divisible law on $\\RR^d$ is given, uniquely, by a Gaussian part, a drift and a \\Levy{} measure, which may be infinite near the origin.",
+  "id": "K050"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 1352,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1983laplacian",
+  "locator": "",
+  "context": "The anisotropy is read on the knot kernel, the kernel that a level stands for. The aliasing is read on the cascade of masks that the pyramid applies. For a mask $w$ with transfer $\\widehat w(\\theta)$ at the phase $\\theta = h\\omega$, and $q = 2$, the transfer of the knot kernel is $F(\\theta) = \\prod_{j \\ge 1}\\widehat w(q^{-j}\\theta)$. This is the product of (\\ref{eq:knot-product}), the counterpart of Burt and Adelson's equivalent weighting function \\cite{burt1983laplacian} with the factors taken at the finer scales below the level instead of the coarser ones above it. The \\emph{anisotropy at the cut $b$} of the knot kernel is $(\\max F - \\min F)/\\max F$ on the circle $|\\omega|ct = b$, and its absolute form is $\\max F - \\min F$ there. The product is truncated after $40$ factors, and the circle is sampled at $91$ angles in $[0, \\pi/4]$, which covers it by symmetry. The \\emph{aliasing} $\\alpha_n$, accumulated through $n$ levels, is the share of the power of white noise through $\\prod_{k<n}\\widehat w(q^k\\theta)$ that lies outside the coarse Nyquist cell $|\\theta_i| \\le \\pi/q^n$, by midpoint quadrature on $1024^2$ points. The code that evaluates both measures is deposited with the paper (Section~\\ref{sec:computation-run}).",
+  "id": "K064"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 201,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "alvarez1994signal",
+  "locator": "Lemma~1, p.~594",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K082"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 217,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "pp.~21, 29",
+  "context": "Decimation between implicit steps, the covariant family through them and its uniqueness were not found in that literature. Decimation between explicit steps is Burt's \\cite[pp.~21, 29]{burt1981fast}. The uniqueness meant is that of the selection, on the line Theorem~\\thnum{thm:matern-pyramid-line}(2) of \\theorypaper{} and in the plane Theorem~\\ref{thm:selection-stratum-two}(2). It holds up to a relabelling $\\chi \\in \\mathcal{G}_q$, and with the principle required of every octave step. No comparison of the solvers for the discrete Helmholtz family with decimation at every level was found either. Section~\\ref{sec:computation-decimation} measures the stencils under decimation, and Section~\\ref{sec:computation-cost} the solvers on one level.",
+  "id": "K087"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1318,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "dlmf2026",
+  "locator": "\\S 10.30",
+  "context": "The plateau is reached late. For the five-point stencil the error is within $15\\%$ of its level-8 value from level 5 on at $\\rho = 0.5$ and $0.25$, and from level 4 on at $\\rho = 0.1$. Level 1 is a different case. The continuum level $1$ in the plane is one octave step of range $t$, with the kernel $(2\\pi t^2)^{-1}K_0(|x|/t)$, where $K_0$ is the modified Bessel function of the second kind of order $0$. It grows like $\\log(1/|x|)$ at the origin \\cite[\\S 10.30]{dlmf2026}, so the kernel is unbounded there and has no sample there. Against the average of $K_0$ over the coarse cell, level 1 is the largest level for both stencils, and for the five-point stencil it is $35$ times its plateau at $\\rho = 0.1$. With both laws restricted off the origin and renormalized, it is $4.6$ times that plateau. The ranking of the two stencils at level 1 reverses with that choice: the nine-point stencil is worse with the cell average at every $\\rho$, and better by a factor of $2.9$ to $5.0$ with the laws restricted off the origin.",
+  "id": "K100"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1566,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "landau2000bessel",
+  "locator": "(43), p.~208",
+  "context": "So on a bounded band of frequencies the ring is rotation covariant to every order in $1/N$, and faster. Uniformly over all frequencies, Landau's bound $|J_\\nu(x)| < 0.674885\\ldots\\,\\nu^{-1/3}$ for all $\\nu > 0$ and real $x$ \\cite[(43), p.~208]{landau2000bessel} bounds the leading term $2|J_N|$ of the error by a multiple of $N^{-1/3}$. Measured, the leading term decays only like $N^{-1/3}$: $\\sup_z2|J_N(z)|$ is $0.80$, $0.42$, $0.27$ at $N = 4$, $32$, $128$, within $6\\%$ of $2\\cdot0.6749\\,N^{-1/3}$. On a band the threshold matters more. Measured, the least even $N$ with $\\sup_{|z| \\le R}|E_N| \\le 10^{-8}$ is $16$, $34$ and $92$ at $R = 4$, $16$ and $64$. The condition $N \\ge eR$, under which clause (2) takes its uniform form, is sufficient and not sharp. At $R = 64$ it requires $1.9$ times the measured threshold, and the ratio tends to $e$ if the needed $N/R$ tends to $1$, as these numbers suggest.",
+  "id": "K111"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1657,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "niven1956irrational",
+  "locator": "",
+  "context": "Niven's theorem is proved in \\cite{niven1956irrational}. The ring of $N = 4$ is the frame version, exact on the lattice and not isotropic. Any other ring must be moved onto the lattice by interpolation, and the question is what that costs. With bilinear interpolation, whose weights are nonnegative, the interpolated ring is a symmetric Markov kernel on $h\\ZZ^2$, and its cascade is again a product of lattice random walks, exact for itself in sense (1). What it loses is the exponent. Measured for the jumps $v = h, 2h, \\dots, 32h$, each ring with the $N$ of the tolerance $10^{-6}$ above, the largest absolute difference on the Nyquist disc between the interpolated family's exponent and the ring's is $0.10$ to $0.18$. Relative to the exponent it reaches $24\\%$ at $v = h$. Doubling or quadrupling $N$ does not shrink it, since bilinear interpolation of a shift by a fraction $\\alpha$ damps the frequency $\\theta$ by about $\\alpha(1-\\alpha)\\theta^2/2$ whatever the number of points. The interpolated exponent also varies with the direction of $\\omega$. Measured on the same rings, this spread is at most $1.7\\%$ of the mean exponent at $h|\\omega| = 0.8$, against $7\\cdot10^{-16}$ for the exact ring, and no order in $h|\\omega|$ is claimed for it.",
+  "id": "K112"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 12,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "koenderink1987representation",
+  "locator": "p.~370",
+  "context": "A pyramid is computed to be read, and feature detectors read more than its values. They read the derivatives of each level, the gradient for edges and the Hessian for blobs and ridges. Together these form the \\emph{$N$-jet} of Koenderink and van Doorn: the partial derivatives up to order $N$ of the smoothed image at the scale of the level \\cite[p.~370]{koenderink1987representation}. This section uses them without normalization by the scale.",
+  "id": "K115"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 17,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1983laplacian",
+  "locator": "",
+  "context": "In a Gaussian scale space each component of the jet costs one more filter, a derivative of the Gaussian applied to the image. A pyramid stores less. It stores its levels, and in the Laplacian pyramid of Burt and Adelson the differences of consecutive levels \\cite{burt1983laplacian}. The levels are the records $\\mu_t * f$ of Section~\\ref{sec:theory-matern} at the knots, and the identities below hold between the records at any two scales $t$ and $qt$. For the \\Matern{} pyramid one component of the jet is already given by a stored quantity. The difference of two consecutive records, taken before decimation, is a multiple of the Laplacian of the coarser one (Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}).",
+  "id": "K116"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 148,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "stein1970singular",
+  "locator": "Ch.~III \\S 1, (5",
+  "context": "The Riesz transform is defined in Stein's book (\\sscite{stein1970singular}, Ch.~III \\S 1, (5), p.~57, and (8), p.~58) and by Unser and Van De Ville (\\sscite{unser2010wavelet}, \\S II-B, p.~638). As an operator, $R_i$ is the Fourier multiplier $\\sqrt{-1}\\,\\omega_i/|\\omega|$ on $L^2(\\RR^d)$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties belo",
+  "id": "K121"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 149,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "\\S II-B, p.~638",
+  "context": "The Riesz transform is defined in Stein's book (\\sscite{stein1970singular}, Ch.~III \\S 1, (5), p.~57, and (8), p.~58) and by Unser and Van De Ville (\\sscite{unser2010wavelet}, \\S II-B, p.~638). As an operator, $R_i$ is the Fourier multiplier $\\sqrt{-1}\\,\\omega_i/|\\omega|$ on $L^2(\\RR^d)$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{it",
+  "id": "K122"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 156,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "p.~638",
+  "context": "The Riesz transform is defined in Stein's book (\\sscite{stein1970singular}, Ch.~III \\S 1, (5), p.~57, and (8), p.~58) and by Unser and Van De Ville (\\sscite{unser2010wavelet}, \\S II-B, p.~638). As an operator, $R_i$ is the Fourier multiplier $\\sqrt{-1}\\,\\omega_i/|\\omega|$ on $L^2(\\RR^d)$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wav",
+  "id": "K123"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 162,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "Property~1, p.~639",
+  "context": ")$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the R",
+  "id": "K124"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 164,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "stein1970singular",
+  "locator": "Ch.~III, Prop.~2, p.~58",
+  "context": "he principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{",
+  "id": "K125"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 166,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "Property~5, p.~640",
+  "context": "kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\ssci",
+  "id": "K126"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 169,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "(5",
+  "context": "would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen a",
+  "id": "K127"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 175,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "felsberg2001monogenic",
+  "locator": "p.~3136, and \\S IV-B, p.~3139",
+  "context": "erties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen as a design. Here it comes from the step. The relation $\\partial_i\\partial_j = -R_iR_j\\Delta$ holds for every function in $H^2$. What index $1$ supplies is that the Laplacian of the output is a multiple of the level difference, so the Hessian of the output is a second-order Riesz transform of the step's own level difference.",
+  "id": "K128"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 177,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "felsberg2004monogenic",
+  "locator": "pp.~5--6",
+  "context": "elf (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen as a design. Here it comes from the step. The relation $\\partial_i\\partial_j = -R_iR_j\\Delta$ holds for every function in $H^2$. What index $1$ supplies is that the Laplacian of the output is a multiple of the level difference, so the Hessian of the output is a second-order Riesz transform of the step's own level difference.",
+  "id": "K129"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 178,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "pp.~636--637",
+  "context": "p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen as a design. Here it comes from the step. The relation $\\partial_i\\partial_j = -R_iR_j\\Delta$ holds for every function in $H^2$. What index $1$ supplies is that the Laplacian of the output is a multiple of the level difference, so the Hessian of the output is a second-order Riesz transform of the step's own level difference.",
+  "id": "K130"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 129,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "pp.~21, 29",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K143"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 132,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindeberg1990scalespace",
+  "locator": "",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K145"
+ }
+]

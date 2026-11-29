@@ -1,0 +1,328 @@
+% Section 1: the introduction (PUBLICATION-TEMPLATE section B.2) and the trust base (1.1, owned
+% there: WRITING.md section 4). Every summary sentence here was compared with the statement it
+% summarizes (WRITING.md section 5); a change to a statement means re-reading the sentence.
+
+\section{Introduction}
+\label{sec:intro}
+
+A program that analyses images over a range of scales usually computes a pyramid. It smooths the
+image with a small mask, keeps every $q$-th sample along each axis, usually with $q = 2$, and
+repeats the two steps on the result \cite{burt1981fast, burt1983laplacian}. Each level has a fraction
+of the samples of the one before, so the whole pyramid costs little more than its first level.
+Feature detectors then read the levels and their derivatives, and compare what they find at one
+level with what they find at the next. That comparison takes for granted that the levels are one
+image seen at a sequence of scales, each smoothed alike in every direction. The mask is usually
+chosen for one step, to be short and to suppress the aliasing of one subsampling. Chosen this way,
+it does not make the levels one scale space. In fact no mask of finite support, other than a point
+mass, is a step of any scale space that is continuous in scale
+(Proposition~\thnum{prop:no-bounded-step} of \theorypaper{}).
+
+The companion theory paper \theorypaper{} starts from the other end. It asks what a pyramid should
+compute so that its levels are one image at the scales $q^n$ of one scale space. It keeps two axioms
+of scale space: two smoothing steps compose to one, the \emph{cascade}, and the steps depend
+continuously on the scales. Of covariance under dilations it requires only the powers of $q$, since
+a pyramid is looked at only at those scales. Many families of smoothing kernels meet these axioms.
+To choose among them for images, the theory paper requires the \emph{implicit-Euler maximum
+principle} of every \emph{octave step}, the step from a scale $t$ to the scale $qt$. At a local
+maximum of the output, the output does not exceed the input, and at a local minimum it is not below
+it. So a peak of the output is never higher than the input there, and a valley never deeper. Among the isotropic families
+this principle leaves one, up to a relabelling of the scale axis
+(Theorem~\ref{thm:selection-stratum-two}). It is the \emph{\Matern{} pyramid}, named after the
+\Matern{} covariances of spatial statistics \cite{lindgren2011explicit}. Each of its octave steps is
+one implicit step of the heat equation. The step solves the modified Helmholtz equation
+$(1 - c^2t^2\Delta)u = f$ for a constant $c > 0$ (Theorem~\ref{thm:matern-pyramid} and
+Lemma~\thnum{lem:bessel-profile}(1) of \theorypaper). The length
+$ct$ is the \emph{range} of the step, the distance over which it smooths.
+
+The theory paper also shows that this family cannot be computed exactly on pixels. A pyramid on a
+grid applies one mask at every level, spread out by the factor $q$ from one level to the next. Call
+it \emph{exact} when its steps from level to level are the octave steps of one scale space,
+continuous in scale and covariant under $q$ (Definition~\ref{def:exact-grid-pyramid}). Exact grid
+pyramids exist for a wide class of masks. In the plane none of them is isotropic
+(Proposition~\ref{prop:grid-pyramid-not-isotropic}). Since the \Matern{} pyramid is isotropic, no
+exact grid pyramid computes it, and a computation on the grid can only approximate it.
+
+This paper is written for the implementer who has to live with that approximation. Its aim is to
+compute the \Matern{} pyramid in the plane and to say what each way of computing it gives up. For
+each way it asks what is kept of the continuum family, how far the levels lie from the continuum
+levels, and what a level costs. It also asks what the pyramid gives a feature detector, which reads
+the derivatives of the levels. The answers are theorems where they could be proved and measurements
+where they could not, and each is marked as one or the other.
+
+On the line the computation is easy. The implicit step costs one forward and one backward
+first-order recursion, a few operations per sample (Proposition~\ref{prop:recursion-helmholtz}). On
+a fixed grid the kernels of these recursions form an \emph{exact cascade}: the step between any two
+scales is again a positive kernel on the same grid, so the steps compose with no error
+(Definition~\ref{def:exact-cascade}, Proposition~\thnum{prop:sampled-laplace-exact}(1) of
+\theorypaper{}). The plane is harder. The line's recursion factors the step into passes along the
+line, and the isotropic step of the plane may have no such factorization. Passes along the two axes
+are cheap, but they compute a different family, the \emph{frame \Matern{} pyramid}, whose step is
+the product of one-dimensional steps along the axes. It smooths differently along the axes and along
+the diagonals. The alternative is a solve, which needs a grid version of the Laplacian. Each grid
+Laplacian keeps a different part of the continuum step: its positivity, its treatment of
+directions, or its maximum principle. Last, a pyramid moves to a coarser grid at every level, and
+the error made at one level might add to the errors of the levels before it.
+
+\paragraph{Contributions.} The first answer is that passes along lines on the continuum do not give
+the isotropic step. On the continuum, no composition of first-order passes along fixed directions in the plane,
+with constant coefficients, has the transfer of the isotropic step
+(Theorem~\ref{cor:no-first-order-cascade}). Among the isotropic laws only the
+Gaussian splits into a product along the axes of some frame (Lemma~\ref{lem:rotation-invariant-image},
+Proposition~\ref{prop:separable-frame}). So passes along axes give the Gaussian or an anisotropic
+family such as the frame pyramid. The theorem leaves open recursions on the grid, sums of passes and
+block methods, and the paper does not construct one. It computes the \Matern{} step by a sparse
+solve with a grid Laplacian instead (Section~\ref{sec:computation-solvers}). On periodic arrays,
+division in the discrete Fourier transform is the cheapest exact method measured for the discrete
+Helmholtz cascade, and by it every stencil costs the same number of operations
+(Section~\ref{sec:computation-cost}).
+
+The choice of grid Laplacian then decides what the computed step keeps
+(Section~\ref{sec:helmholtz-stencils}). The paper compares three: the five-point Laplacian,
+Collatz's nine-point Laplacian, which also uses the diagonal neighbours, and the full Mehrstellen
+scheme, which in addition smooths the right-hand side \cite{collatz1960numerical}. The five-point
+solve gives the discrete Helmholtz kernel of the theory paper, positive at every range. Its error,
+of order $h^2$ in the grid spacing $h$ at a fixed frequency, depends on the direction
+(Proposition~\ref{prop:discrete-helmholtz}). Among the nine-point stencils with fixed weights that
+are consistent with the Laplacian and have the symmetries of the square, Collatz's is the only one whose error at that
+order is the same in every direction (Proposition~\ref{prop:nine-point-family-unique}). Its kernel is
+positive at every range too (Proposition~\ref{prop:nine-point-family}). The full Mehrstellen scheme
+is the most accurate of the three at a fixed frequency. Its kernel, however, is positive only when
+the range is not too short against the grid spacing (Propositions~\ref{prop:full-mehrstellen}
+and~\ref{prop:positivity-threshold}).
+
+The stencils also keep different amounts of the maximum principle. On a grid a local maximum is a
+maximum over a set of neighbours. Whether a kernel has the principle on a given set is decided by
+one test on the weights of its convolution inverse, when that inverse is summable
+(Proposition~\ref{prop:grid-implicit-euler-principle}). For a resolvent these are the weights of
+the operator $1 - t^2\Delta_h$ it inverts. For the full Mehrstellen scheme they are those of
+$B^{-1}(B - t^2\Delta_9)$, where $B$ is its smoothing of the right-hand side. On a finite symmetric
+set of neighbours, the five-point kernel has the principle exactly when the set contains the four
+axis neighbours. The nine-point kernel has it exactly when the set contains the eight neighbours,
+and the full Mehrstellen kernel on no such set
+(Propositions~\ref{prop:grid-implicit-euler-principle-five}--\ref{prop:grid-implicit-euler-principle-nine-axis}
+and~\ref{prop:full-mehrstellen-no-principle}). The frame pyramid's mask fails the principle on the
+eight neighbours, although each of its passes has it on the line
+(Proposition~\ref{prop:grid-implicit-euler-principle-frame}).
+
+A pyramid computed with one five-point solve per level is itself an exact grid pyramid, of a family
+that is not isotropic (Proposition~\ref{prop:resolvent-masks-exact}). So is the frame pyramid. Both
+pay in anisotropy, and Section~\ref{sec:price-measured} measures how much. Write $\rho$ for the
+ratio of the grid spacing to the range. By covariance it is the same at every level, and a fine
+grid is a small $\rho$. At $q = 2$ the measured anisotropy of the five-point pyramid falls as
+$\rho^2$, and that of the frame pyramid does not fall as the grid is refined. The frame pyramid
+aliases less at the first level, unless the grid is coarse against the range.
+
+Moving to a coarser grid at every level does not make the errors add up. Let $q \ge 2$ be an integer,
+so that the coarser grid is part of the finer one. Decimation changes what is computed, since in the
+plane the subsample of a discrete Helmholtz kernel is not, after renormalization, a member of that
+family on the coarser grid (Proposition~\ref{prop:helmholtz-subsampling}). Yet for the five-point and
+nine-point stencils, with one solve per octave and on a fine grid, the level computed from a unit
+impulse stays, after renormalization, within order $\rho^2$ of the same octave steps on the
+continuum, uniformly in the level (Proposition~\ref{prop:transfer-uniformly-close}). The bound is on
+the transfer of that impulse response. The operator applied to a general input is not bounded by
+it, since that input's aliases enter the coarse level with phases of their own. In total
+variation the error is measured, not proved (Section~\ref{sec:computation-decimation}). On three
+openly licensed photographs, at $\rho = 0.5$, decimation changes the frame and five-point pyramids
+by at most $0.18\%$ in relative $L^2$ distance at levels $2$ and $3$. The comparison there is with
+the same family computed on the finest grid without decimation (Section~\ref{sec:computation-run}).
+
+A user may want other kernels than the \Matern{} one. On the line the exponents of the families of
+scale space covariant under every dilation form a cone \cite[p.~3]{fagerstrom2026cone}. Its extreme
+rays are the exponents of the Gaussian family and the Cin family, and those of the \Matern{}, the
+stable and the Student-t families are named members inside it. The Cin family
+is named after the entire cosine integral $\operatorname{Cin}(z) = \int_0^z(1 - \cos v)\,dv/v$.
+Section~\ref{sec:computation-corners} says how each is computed in the plane. The Cin family is the new case. It does not diffuse but moves mass by jumps of every
+length up to a cut-off, and in the plane in every direction. A computation spreads the jumps of each
+length over a ring of $N$ directions. On a band of frequencies the ring's error falls faster than any
+geometric rate in $N$, once $N$ is large against the band (Proposition~\ref{prop:ring-quadrature},
+Theorem~\ref{cor:ring-cascade-error}). On the grid the ring has to be interpolated, since no regular
+ring other than a square of four directions sits on the lattice (Lemma~\ref{lem:no-regular-ring}).
+Measured, the error of the interpolation does not shrink when $N$ is doubled or quadrupled.
+
+Last, the paper asks what the \Matern{} pyramid gives a feature detector (Section~\ref{ch:jet}).
+Detectors of blobs and ridges read the Hessian of a level. For the \Matern{} pyramid the Laplacian of
+a level is a multiple of the difference of two consecutive levels, taken on the finer grid before
+decimation (Proposition~\thnum{prop:laplacian-pyramid} of \theorypaper{}). That difference costs one
+subtraction during the step. It is not the band of Burt and Adelson's Laplacian pyramid, which
+subtracts the coarser level expanded back to the finer grid. The
+whole Hessian is given by that difference too, through the second-order Riesz transforms, operators
+that turn a Laplacian into the second derivatives without smoothing
+(Theorem~\ref{cor:hessian-from-level-difference}). The identity holds on the continuum, for the levels
+before decimation. No finite filter, a convolution of the finer level with a finite measure, gives
+the traceless part of the Hessian (Proposition~\ref{prop:matern-hessian}). On the grid, with the
+five-point stencil, the Laplacian and the diagonal second differences are fixed operators applied
+to the level difference. A Hessian of the continuum's form, whose mixed entries are products of
+operators that square to the second differences, would need a square root of a second difference
+along each axis, and no real such root is summable (Proposition~\ref{prop:grid-jet}). The central
+mixed difference is still a bounded operator of the level difference.
+
+\paragraph{How far the paper goes.} The paper gives a way to compute the \Matern{} pyramid in the
+plane, and says what each stencil gives up (Table~\ref{tab:stencils}). For the five-point and nine-point stencils it proves a
+bound on how far the levels lie from the same octave steps on the continuum. Its default is the
+five-point stencil, the only one of the three that keeps the principle on the axis neighbours. The
+nine-point stencil is the option where isotropy matters. By the measurements, in total variation at
+level 8 with $q = 2$ and index 1, the full Mehrstellen scheme is the option where closeness to the
+continuum matters (Section~\ref{sec:computation-decimation}). Several answers are partial. The
+distance to the continuum is proved for the transfer of the impulse response and only measured in
+total variation. The bound and
+the derivatives take one solve per octave, and the derivatives stop at order two. Every measurement
+on an image is on a periodic array, so the image wraps around and no boundary condition is studied. The measurements report cost, anisotropy and
+aliasing, and say nothing about how a detector performs. Multigrid was not implemented.
+Section~\ref{sec:discussion} reads the results as advice and lists what they leave open.
+
+\textbf{Relation to the literature.} The \Matern{} step is the operator of the stochastic PDE route
+to \Matern{} fields, whose computation is a sparse Cholesky factorization
+\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is
+the step sequence of nonstationary iterated Tikhonov regularization \cite{hanke1998nonstationary},
+read as diffusion time \cite{radmoser2000scale}, and of multi-scale weighted-least-squares
+decompositions \cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator
+\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with
+the diagonal one by a free weight, and keeps the weight a free parameter of the scale space
+\cite[p.~246]{lindeberg1990scalespace}. His thesis expands the symbol in that family and finds that
+the weight $1/3$, which gives Collatz's stencil, makes the term of order four in the frequency,
+the error of order $h^2$, rotation invariant \cite[Prop.~3.10 and (3.44), p.~68]{lindeberg1991discrete}.
+Patra and Karttunen find by symbolic computation that Collatz's stencil is the only consistent
+$3 \times 3$ stencil with an isotropic error of order $h^2$ \cite[\S V.A, p.~942]{patra2006stencils}. Proposition~\ref{prop:nine-point-family-unique}
+proves the uniqueness among the stencils with fixed weights and the square's symmetries, and adds
+two bounds. For every other weight the axis and the diagonal differ at order $h^2$, and for every
+weight their difference is at least of order $h^4$. The paper uses the stencil for the implicit
+step, which Lindeberg's semigroup does not treat. Decimation between explicit steps is Burt's
+\cite[\S 4, p.~29]{burt1981fast}. On graphs, implicit steps between resolutions are known. A
+pyramid for graph signals filters and keeps a subset of the vertices, with the filter
+$c/(c + \lambda)$ of the Laplacian's eigenvalue $\lambda$ in its examples
+\cite[(17)]{shuman2016multiscale}. A function smoothed by a resolvent of the graph Laplacian and
+restricted to a subset of the vertices is the next approximation of a multiresolution
+\cite[(4) and (6), pp.~952--953]{avena2020intertwining}. A comparison of the decimated levels of the
+\Matern{} step with the continuum family it approximates, uniform in the level, was not found in that
+literature. Section~\ref{sec:computation-solvers} gives the detail, with the solvers'
+sources.
+
+\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete
+Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are
+restated in Section~\ref{sec:theory} with the theory paper's statement numbers, so that this paper
+is read without it open. The author's released earlier papers, on the line
+\cite{fagerstrom2026spatial}, its admissible cone \cite{fagerstrom2026cone}, the selection of the
+Gaussian \cite{fagerstrom2026selection}, rotation-invariant kernels in $\RR^d$
+\cite{fagerstrom2026isotropic} and affine covariance \cite{fagerstrom2026affine} are cited where a
+remark uses them.
+
+\textbf{How the paper is organized.} Section~\ref{sec:trust} says what is machine-checked.
+Section~\ref{sec:theory} restates what is used from the theory paper. Section~\ref{ch:helmholtz}
+compares the stencils, asks what survives subsampling, and measures the price of the plane.
+Section~\ref{ch:computation} treats the computation itself: why the line's recursion does not carry
+over, the solvers, what stays separable, how far the decimated pyramid lies from the continuum, a
+ring of directions, and the cost of a level. Section~\ref{ch:jet} treats the jet.
+Section~\ref{sec:images} shows the pyramids and their jet on a photograph and on synthetic images,
+each example tied to a statement or a measurement of the earlier sections.
+Section~\ref{sec:discussion} reads the results as advice for computing a pyramid, and says what
+they do not cover and what they leave open.
+
+\subsection{What is machine-checked}
+\label{sec:trust}
+
+The numbered statements of Sections~\ref{ch:helmholtz}--\ref{ch:jet}, except
+Propositions~\ref{prop:ring-threshold} and~\ref{prop:grid-jet-sharp}, have formal counterparts in
+the Lean~4 proof assistant, on its mathematical library Mathlib, and the printed proofs follow the
+checked route. All of them are machine-checked except where the list below says otherwise: the
+bounds in total variation of Proposition~\ref{prop:subsampling-discrepancy} have no formal proof,
+nor have Propositions~\ref{prop:ring-threshold} and~\ref{prop:grid-jet-sharp}, and one clause is
+computer-assisted. For
+each checked statement, Lean checked that the formal statement follows from the formal definitions,
+Lean's three logical axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and
+the cited facts named below. The formal statements were compared with the printed ones by AI
+agents, statement by statement. The restated statements of Section~\ref{sec:theory} are the theory
+paper's, proved and checked there, on that paper's trust base.
+
+The connecting prose between the numbered statements is not formalized, and a mathematical claim
+made there is covered only through the numbered statement it cites. In particular, three
+arguments of Section~\ref{sec:jet-matern} after Theorem~\ref{cor:hessian-from-level-difference} are
+made in prose: the short argument that applies the theorem to the levels of the pyramid (a level is
+in $L^2$, and the identities hold at every point), the Sobolev reading of one step, and the two
+computations on white noise and on a square, which are also checked numerically. So are three
+computations of Section~\ref{sec:computation-decimation}: the expansion that reads the constant
+$\xi_q$, the leading term of the error in total variation, and the first-order constants of its
+plateau, each reported beside the measurement it predicts. The measurements are not formally
+certified, and the scripts deposited with the code reproduce them: the anisotropy and aliasing of Section~\ref{sec:price-measured},
+the fill of Section~\ref{sec:computation-solvers}, the rounding check of
+Section~\ref{sec:computation-separable}, the plateaus, slopes, level-1 comparisons,
+axis-diagonal differences and the full Mehrstellen subsample of
+Section~\ref{sec:computation-decimation}, the ring numbers and the
+interpolation bias of Section~\ref{sec:computation-corners}, the costs and runs of
+Sections~\ref{sec:computation-cost}--\ref{sec:computation-run}, and every example of
+Section~\ref{sec:images}.
+
+The development imports two released Lean packages: ScaleSpaceCore, the library the author's
+earlier papers share, and AffineHemigroup, the development of the affine paper
+\cite{fagerstrom2026affine}. The development's own source is deposited with the paper.
+Appendix~\ref{app:verification} gives the versions and prints what Lean reports for the headline
+statements' axioms. A cited
+fact is named by the theorem that states it in the theory paper, where its source and page are
+given.
+
+% trust base: begin
+\begin{itemize}
+\item Section~\ref{ch:helmholtz}: Propositions~\ref{prop:nine-point-family-levy},
+\ref{prop:nine-point-family-rotation}, \ref{prop:nine-point-family-unique},
+\ref{prop:nine-point-family-kernel}, \ref{prop:nine-point-family-sharp},
+\ref{prop:grid-implicit-euler-principle}, \ref{prop:grid-implicit-euler-principle-five},
+\ref{prop:grid-implicit-euler-principle-nine}, \ref{prop:grid-implicit-euler-principle-nine-axis},
+\ref{prop:grid-implicit-euler-principle-frame}, \ref{prop:full-mehrstellen},
+\ref{prop:positivity-threshold}, \ref{prop:positivity-threshold-onset},
+\ref{prop:full-mehrstellen-cascade}, \ref{prop:full-mehrstellen-no-principle},
+\ref{prop:helmholtz-subsampling}, \ref{prop:frame-pyramid-index} and
+Lemmas~\ref{lem:mehrstellen-splitting} and~\ref{lem:exact-ladder-powers} are machine-checked.
+Proposition~\ref{prop:nine-point-family-levy} reads the \Levy{}--Khintchine representation,
+\ledger{A39} \cite[Theorem~8.1, pp.~37--38]{sato1999levy}, through clause (1) of the theory
+paper's resolvent-mask statement restated in Section~\ref{sec:theory-exact}. Its declaration
+\texttt{nine\_point\_family\_levy\_compound} depends, beyond Lean's three, on two axioms only, those
+of that theorem that state uniqueness and the converse. Beyond Lean's three,
+Proposition~\ref{prop:frame-pyramid-index} depends on the three axioms of the representation and on
+that of Khintchine's theorem on null arrays, \ledger{A41}, through the exactness of the frame mask
+at index $1$, which the theory paper proves. Neither proposition uses any other cited fact. The
+theory paper proves five of its cited facts from these same axioms. The ledger of the development
+maps the axioms to them, and the check of this account requires each to be named: the classifications of the families on the line and in $\RR^d$
+(\ledger{A4} and \ledger{A31}), the uniqueness of the \Levy{}--Khintchine pair on the line
+(\ledger{A9}), the characterization of semi-selfdecomposable laws (\ledger{A44}) and the absence of
+zeros of an infinitely divisible transform (\ledger{A40}). Every other statement of the section
+depends on Lean's three axioms only.
+\item Section~\ref{ch:computation}: Theorems~\ref{cor:no-first-order-cascade}
+and~\ref{cor:ring-cascade-error}, Lemmas~\ref{lem:rotation-invariant-product},
+\ref{lem:rotation-invariant-image}, \ref{lem:subsampling-alias},
+\ref{lem:subsampling-symbol-bounds}, \ref{lem:dyadic-coefficient-bound}, \ref{lem:alias-sum-levels}
+and~\ref{lem:no-regular-ring},
+and Propositions~\ref{prop:separable-frame}, \ref{prop:transfer-uniformly-close}
+and~\ref{prop:ring-quadrature} are machine-checked, on Lean's three axioms only. In clause (1) of
+Proposition~\ref{prop:separable-frame} the formal identity holds at every point because Lean's
+integral of a function that is not integrable is $0$. A second declaration shows that the two sides
+converge absolutely at the same points, and the two together are the printed statement.
+\item Proposition~\ref{prop:ring-threshold} is proved on paper and has no formal proof. It reads
+Landau's bound on Bessel functions \cite[(43), p.~208]{landau2000bessel}, which Mathlib does not
+prove and the development does not admit.
+\item Proposition~\ref{prop:subsampling-discrepancy} is proved on paper: its bounds in total
+variation, clause (3) and the upper bound of clause (4), have no formal proof. Its clauses (1) and
+(2) and the lower bound of (4) are machine-checked, on Lean's three axioms only.
+\item Section~\ref{ch:jet}: Lemma~\ref{lem:affine-jet}, Propositions~\ref{prop:matern-hessian}
+and~\ref{prop:grid-jet} and Theorem~\ref{cor:hessian-from-level-difference} are machine-checked, on
+Lean's three axioms only.
+\item Proposition~\ref{prop:grid-jet-sharp}, the sharp constant of the decay of a root, is proved on
+paper and has no formal proof.
+\end{itemize}
+% trust base: end
+
+So the machine-checked statements take no fact of the literature as given beyond what the theory
+paper admits, and they reach two of those, the \Levy{}--Khintchine representation and Khintchine's theorem on null
+arrays, through the theory paper's statements on resolvent masks and on the frame mask, as the list
+says. In the development these
+facts are axioms of the AffineHemigroup package, which the theory paper admits by name. Standard analysis, such as
+Plancherel's theorem, the uniqueness of a finite measure with a given transform and the
+Stone--Weierstrass theorem, is read from Mathlib, where it is proved. Three steps rest on less
+common results that Mathlib proves: Jordan's inequality (Proposition~\ref{prop:nine-point-family-kernel},
+Lemma~\ref{lem:subsampling-symbol-bounds}), Niven's theorem on the rational values of the cosine
+\cite[Cor.~3.12, p.~41]{niven1956irrational} (Lemma~\ref{lem:no-regular-ring}), and the Hilbert basis of the square-integrable functions on the
+torus, from which the development proves the Fourier series that Proposition~\ref{prop:grid-jet}
+reads. Clause (3) of Proposition~\ref{prop:full-mehrstellen} is computer-assisted: two Fourier
+coefficients are computed in exact rational arithmetic by the proof checker's kernel. Two formal
+declarations, \texttt{subsampling\_discrepancy\_3} and \texttt{subsampling\_discrepancy\_4}, state
+clause (3) and the upper bound of clause (4) of Proposition~\ref{prop:subsampling-discrepancy}
+without a proof, and no checked statement depends on them. Appendix~\ref{app:verification} lists
+the declarations of each clause.

@@ -1,0 +1,2438 @@
+% !TEX root = ../print.tex
+% Chapter 6: computation in the plane. Draft section 6, lines 1045-1290 of
+% draft/spatial-hemigroup-pyramids.md, and the proofs of Appendix B (lines 1504-1542) that prove
+% statements of section 6. Its "Checks for section 6" (lines 1291-1303) are records, not
+% transcribed. Lemma 6.2 (lem:no-first-order-factorization) moved to chapter 4 with its proof
+% (adr/0004); this chapter cites it behind. Appendix B's proof of Proposition 5.12 belongs to
+% chapter 5 (prop:positivity-threshold) and is not here.
+%
+% Nodes. Moved from the affine blueprint (06-paper-vi.tex, plan decision 5), machine-checked:
+% prop:recursion-helmholtz (Proposition 6.1), lem:rotation-invariant-product (Lemma 6.4),
+% lem:rotation-invariant-image (Lemma 6.5), prop:separable-frame (Proposition 6.6, its clause (3)
+% with the proof of Appendix B). New here, proved in print: cor:no-first-order-cascade (the
+% "more passes do not help" paragraph after Lemma 6.2), def:subsampling-setting and
+% def:computed-pyramid-levels (the notation before Propositions 6.7 and 6.8),
+% lem:dyadic-coefficient-bound (the dyadic lemma inside Appendix B's proof of Proposition 6.7(3)),
+% prop:subsampling-discrepancy (Proposition 6.7), prop:transfer-uniformly-close (Proposition 6.8),
+% prop:ring-quadrature (Proposition 6.10), cor:ring-cascade-error (the kernel bound after
+% Proposition 6.10), lem:no-regular-ring (Lemma 6.11). No node of this chapter spends a ledger
+% entry.
+%
+% What stays prose, and why (one line each):
+% - the chapter's opening and the section leads: they say what the sections prove;
+% - the remarks around Lemma 6.2 (the constant term, what the lemma does not exclude): readings;
+% - section 6.2, the list of solvers and the measured fill: a survey and a measurement;
+% - Remark 6.3 (the solvers and the ladder in the literature): it positions literature;
+% - the comments after Proposition 6.6 (the grid frame pyramid, its operation counts, the
+%   measured sense-(i) exactness): counts and a measurement, citing the statements they rest on;
+% - the comment after Proposition 6.7 (the floor, the predicted logarithm): a reading of the
+%   proof's expansion and a measurement, both labelled as such;
+% - the comment after Proposition 6.8, Tables 6.1 and 6.2 and their comments: measurements, and a
+%   first-order computation of the plateau that is not proved;
+% - Remark 6.9 and Table 6.3 (the choice of stencil): each entry names the node that proves it, or
+%   says that it is measured or computed;
+% - section 6.5 apart from the two statements: the Gaussian, stable and Student-t corners (prose
+%   citing released statements), Landau's bound (a numerical comparison), the measured ring sizes,
+%   the bilinear interpolation of the ring (measured);
+% - sections 6.6 and 6.7, Tables 6.4 and 6.5: costs, timings and a numerical run.
+
+\chapter{Computation in the plane}
+\label{ch:computation}
+
+A pyramid is computed one level at a time. The current array is smoothed with one mask and every
+$q$-th sample along each axis is kept, and the same is done to the result. Covariance makes the
+mask the same array at every level, so the whole pyramid costs one smoothing step on the finest
+grid times $q^2/(q^2 - 1)$ in the plane. What has to be implemented is that one step. For the
+\Matern{} pyramid it is one implicit heat step, the solve of $(1 - c^2t^2\Delta)u = f$:
+Theorem~\ref{thm:matern-pyramid-line} on the line, and Theorem~\ref{thm:matern-pyramid} in
+$\RR^d$. On the line this solve costs a forward and a backward first-order recursion. In the plane
+it costs more, and this chapter says how much and what a grid can still compute exactly.
+
+The path has several steps. Section~\ref{sec:computation-line} shows that the line's recursion is
+the factorization of a tridiagonal matrix into two bidiagonal ones, and that running it along each
+axis computes a different, anisotropic family. Lemma~\ref{lem:no-first-order-factorization} says
+that the Helmholtz operator has no first-order factors in $d \ge 2$.
+Section~\ref{sec:computation-solvers} says what replaces the recursion. The grid family it solves
+for, the discrete Helmholtz family with its stencils, is
+Proposition~\ref{prop:discrete-helmholtz}. Section~\ref{sec:computation-separable} says which
+families are still computed axis by axis. Section~\ref{sec:computation-decimation} measures what
+decimation costs a family that is exact on one grid only, and recommends a stencil.
+Section~\ref{sec:computation-corners} treats the other corners of the cone, and
+Sections~\ref{sec:computation-cost} and~\ref{sec:computation-run} the cost of a level and a run on
+images.
+
+\textbf{Notation.} The grid is $h\ZZ^2$ (or $h\ZZ^d$ where stated), $q \ge 2$ an integer, and a
+smoothing step of range $s$ has the grid ratio $\rho := h/s$. In the \Matern{} pyramid every level
+has the same ratio on its own grid, by covariance, and $\rho$ is the one parameter the axioms leave
+free. From Section~\ref{sec:computation-decimation} on, the octave range $ct$ of
+Theorem~\ref{thm:matern-pyramid} is written $t$, so that $\rho = h/t$. Write $g(x) := 2 - 2\cos x$, $\theta := h\omega$, and
+$\Pi := [-\pi, \pi]^2$. The transform of a kernel $K$ on $\ZZ^d$ is
+$\widehat K(\vartheta) := \sum_nK(n)e^{i\langle n,\vartheta\rangle}$. Every measurement in this
+chapter is on periodic $n_{\mathrm{px}} \times n_{\mathrm{px}}$ arrays, so the boundary does not
+enter.
+
+\section{The line, and why its recursion does not carry over}
+\label{sec:computation-line}
+
+On the line the \Matern{} stage of integer index $\gamma$ is a rational filter. A stage runs from
+one knot to the next, the knots being the scales $t_k$ at which the levels sit. Its transfer
+$\bigl((1 + t_k^2\omega^2)/(1 + t_{k+1}^2\omega^2)\bigr)^\gamma$ splits into $\gamma$ causal and
+$\gamma$ anticausal first-order sections, each a convex combination of the identity and a one-sided
+exponential average, run forward and backward along the signal
+\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. It costs $4\gamma$ multiply--adds per sample and knot
+\prog{V-cone v0.1}{Rem.~7.11}. That account is for signals on the line, and its grid counterpart
+is the sampled Laplace family of Proposition~\ref{prop:sampled-laplace-exact}. The next
+proposition says what the two passes are. They are the two first-order factors of the Helmholtz
+operator, and on the grid the two bidiagonal factors of a tridiagonal one.
+
+% The split (adr/0007, 2026-11-16): prop:recursion-helmholtz, the draft's Proposition 6.1, moved
+% verbatim to 02-line.tex, before prop:sampled-laplace-exact, which the theory paper proves from it,
+% as do prop:discrete-helmholtz and thm:matern-pyramid-line; the computation paper cites it there.
+% "The next proposition" above, and "So" below, are the writing session's to reword.
+% draft: the comments after Proposition 6.1 and after Lemma 6.2, lines 1076-1080 and 1086-1088.
+So the line's recursion is Gaussian elimination on the tridiagonal matrix of
+$1 - t_h^2\Delta_h$. The factors $1 - aS$ and $1 - aS^{-1}$ have one off-diagonal each, and the
+elimination creates no fill.
+
+The plain way to carry this to the plane is to run the line's recursion along each axis in turn.
+That computes a family exactly and cheaply, but it is not the Helmholtz step. Its transfer is the
+product of the two line transfers,
+\[
+  \frac{1}{1 + t^2\omega_1^2}\cdot\frac{1}{1 + t^2\omega_2^2}
+   = \frac{1}{1 + t^2|\omega|^2 + t^4\omega_1^2\omega_2^2} ,
+\]
+and the cross term $t^4\omega_1^2\omega_2^2$ vanishes on the axes and is largest on the diagonals.
+The axiswise recursion is the frame \Matern{} family of Section~\ref{sec:computation-separable}.
+Its anisotropy does not depend on $\rho$, so no refinement of the grid removes it, as the
+measurement of the price in Section~\ref{sec:price-measured} shows. Could other first-order passes
+give the isotropic step itself, along other directions or with complex coefficients? On the line
+the two passes are the two factors of the symbol, $1 + t^2\omega^2 = (1 - it\omega)(1 + it\omega)$.
+Lemma~\ref{lem:no-first-order-factorization} says that in $d \ge 2$ the symbol has no such factors.
+The constant term is the obstruction. Without it the symbol factors in the plane,
+$\omega_1^2 + \omega_2^2 = (\omega_1 + i\omega_2)(\omega_1 - i\omega_2)$. More passes do not help.
+A first-order section along a fixed direction has a transfer $N_j/D_j$ with $N_j$ and $D_j$
+polynomials of degree at most one: a pure pole when $N_j$ is constant, and a convex combination with
+the identity, as on the line, when it is not. A cascade of them has the transfer
+$\prod_jN_j/\prod_jD_j$, and the next statement says that no such quotient is the Helmholtz
+resolvent.
+
+% draft: the paragraph after Lemma 6.2, line 1086 ("More passes do not help. ... Degrees add, so
+% for a symbol of degree two at most two factors are nonconstant."). An argued claim, so a node.
+% CHANGED: the prose sentence written as a statement with its proof; the label is new.
+% CHANGED (blind review 2026-11-12, flag 3): the statement is now the irreducibility of the symbol
+% and its consequence for quotients of products, which covers sections with a numerator (the line's
+% convex combinations). The draft's sentence, "a product of first-order factors is not the symbol",
+% covers pure-pole passes only and is the case of an empty numerator; the new statement is
+% stronger than the draft's and is proved here.
+\begin{theorem}[the Helmholtz symbol is irreducible]
+\label{cor:no-first-order-cascade}
+\lean{Pyramids.no_first_order_cascade_1, Pyramids.no_first_order_cascade_2,
+Pyramids.no_first_order_cascade_2_quotient}\leanok
+\uses{lem:no-first-order-factorization}
+Let $d \ge 2$ and $t > 0$.
+\begin{enumerate}
+\item The polynomial $1 + t^2|\omega|^2$ is irreducible in $\CC[\omega_1, \dots, \omega_d]$.
+\item It divides no nonzero product of polynomials of degree at most one. In particular, for no
+polynomials $N_1, \dots, N_k$ and nonzero polynomials $D_1, \dots, D_k$, all of degree at most one
+with complex coefficients, is
+$\prod_jN_j(\omega)/\prod_jD_j(\omega) = (1 + t^2|\omega|^2)^{-1}$ at every $\omega \in \RR^d$ where
+no $D_j$ vanishes.
+\end{enumerate}
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing: the degree count, unique factorization in a polynomial ring,
+and Lemma~\ref{lem:no-first-order-factorization}. \textbf{Hypotheses} (the node's, each with what
+its declarations require): $d \ge 2$: same; $t > 0$: same; (2): the factors of degree at most one with
+a nonzero product: same, in \texttt{no\_first\_order\_cascade\_2}; the $N_j$ of degree at most one,
+the $D_j$ nonzero of degree at most one, complex coefficients, and the identity at every real
+$\omega$ where no $D_j$ vanishes: same, in \texttt{no\_first\_order\_cascade\_2\_quotient}.)}
+\end{theorem}
+
+% CHANGED (wave 1b, 2026-11-13): the checked route. In (1) the degree of the symbol is bounded below by the lemma itself and a factorization is evaluated at real points; in (2) the quotient identity is multiplied out and the product vanishes on all of R^d, so it is zero by the grid argument, in place of the open dense set.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the closing sentence is the one plain form,
+% "The proof uses no cited fact.", where it read "in Lean core".
+\begin{proof}
+\uses{lem:no-first-order-factorization}
+\leanok
+(1) A polynomial of degree at most one is $\alpha + \sum_i\beta_i\omega_i$, so its values at the
+points of $\RR^d$ are those of an affine function. If $1 + t^2|\omega|^2$ had degree at most one,
+it would be such a function times the constant $1$, which
+Lemma~\ref{lem:no-first-order-factorization} excludes; it has degree at most $2$, so its degree is
+$2$. In $\CC[\omega_1, \dots, \omega_d]$ the degree of a product of nonzero polynomials is the sum
+of the degrees, since the product of the top-degree homogeneous parts is not zero. In a
+factorization into two factors, a factor of degree $0$ is a nonzero constant, a unit. Otherwise both
+factors have degree one, and evaluating the factorization at the points of $\RR^d$ gives an identity
+of functions that Lemma~\ref{lem:no-first-order-factorization} excludes. The polynomial is not a
+unit, as its degree is not $0$. So it is irreducible.
+
+(2) The ring $\CC[\omega_1, \dots, \omega_d]$ has unique factorization, so an irreducible element is
+prime: if it divides a product, it divides a factor. A nonzero factor of degree at most one is not
+divisible by a polynomial of degree $2$, so $1 + t^2|\omega|^2$ divides no nonzero product of such
+factors. For the quotient, put $Q := (1 + t^2|\omega|^2)\prod_jN_j - \prod_jD_j$. At a point of
+$\RR^d$ where no $D_j$ vanishes, the identity gives $Q(\omega) = 0$; at the other points
+$\prod_jD_j(\omega) = 0$. So $Q\prod_jD_j$ vanishes at every point of $\RR^d$. A polynomial of
+degree at most $m_i$ in $\omega_i$ for each $i$ that vanishes on the grid
+$\{0, 1, \dots, m_1\} \times \dots \times \{0, 1, \dots, m_d\}$ is zero, by induction on $d$, since a
+polynomial in one variable of degree at most $m$ with $m + 1$ roots is zero. So $Q\prod_jD_j = 0$.
+As $\prod_jD_j \ne 0$ and the ring has no zero divisors, $Q = 0$. Then
+$\prod_jD_j = (1 + t^2|\omega|^2)\prod_jN_j$ is a nonzero product of polynomials of degree at most
+one divisible by $1 + t^2|\omega|^2$, which is excluded.
+
+The proof uses no cited fact.
+\end{proof}
+
+The axiswise scheme above has the four factors $(1 \mp it\omega_1)(1 \mp it\omega_2)$, and its
+symbol has degree four. The lemma and its consequence are about rational symbols built from
+polynomials of degree at most one, which is what a cascade of first-order passes along fixed
+directions realizes. They do not exclude every
+recursive scheme. A pseudo-differential square root of $1 - t^2\Delta$ is not covered, and neither
+is a recursion that does not run along lines. On the grid the measured fill of
+Section~\ref{sec:computation-solvers} shows that elimination is no longer cheap, though no
+statement here excludes a sparse one-sided factorization of the five-point operator.
+
+\section{What replaces the recursion}
+\label{sec:computation-solvers}
+
+% draft: section 6.2, lines 1090-1101, with Remark 6.3. Prose: a survey of solvers, a measurement
+% and the literature.
+One step of the \Matern{} pyramid on $h\ZZ^2$ is a sparse linear solve,
+$(1 + s^2(-\Delta_h))u = f$ with five nonzeros per row. From here on $\Delta_h$ is the five-point
+Laplacian of Proposition~\ref{prop:discrete-helmholtz} at $d = 2$ and $D_h$ its symbol, not the
+three-point operator on $h\ZZ$ of Proposition~\ref{prop:recursion-helmholtz}(2). Index $\gamma$
+costs $\gamma$ such solves.
+The methods that do it:
+\begin{itemize}
+\item \textbf{Transform division.} On a periodic array the discrete Fourier transform diagonalizes
+$\Delta_h$, and the step is the pointwise division $\widehat u = (1 + s^2D_h)^{-\gamma}\widehat f$,
+exact to rounding. The index enters the symbol only, so the operation count does not depend on
+$\gamma$. This is the computation the reference results below use.
+\item \textbf{Sparse direct solve.} An LU factorization of the matrix. Unlike the tridiagonal case
+it fills in. Measured with SuperLU's default ordering, $L + U$ has $98$, $149$ and $175$ nonzeros
+per unknown at $n_{\mathrm{px}} = 64$, $128$, $256$, against $5$ in the stencil. The factorization
+is paid once per level, whatever $\gamma$.
+\item \textbf{Multigrid.} Linear in the number of unknowns. It is not implemented here.
+\item \textbf{Line solves.} A row solve followed by a column solve, each tridiagonal and so each the
+line's recursion. Their product is $(1 + s^2D_{h,1})^{-1}(1 + s^2D_{h,2})^{-1}$, with $D_{h,i}$ the
+symbol of the second difference along axis $i$, and that is not the Helmholtz resolvent. It is the
+mask of a different family, the frame \Matern{} family of Section~\ref{sec:computation-separable}.
+\end{itemize}
+
+% draft: Remark 6.3 (the solvers and the ladder in the literature), lines 1099-1101. Prose: it
+% positions literature.
+\textbf{The solvers and the ladder in the literature.} Each method is known for this operator.
+Sparse Cholesky with a nested-dissection ordering is the computation of the SPDE route to \Matern{}
+fields [\sscite{lindgren2011explicit}, p.~434; \sscite{lindgren2022spde}, p.~26], with multigrid
+named there as the linear-time alternative [\sscite{lindgren2011explicit}, p.~488, discussion;
+\sscite{lindgren2022spde}, p.~26]. Alternating directions are in
+[\sscite{peaceman1955numerical}, pp.~28, 35]. The locally one-dimensional step is in
+[\sscite{gourlay1985implicit}, (9), p.~18] and [\sscite{cai1989small}, (6)--(7), p.~1586].
+Additive operator splitting is
+[\sscite{weickert1998anisotropic}, (4.18) and Thm.~9, pp.~107--108]. Multigrid reduction through
+the rotated grid of mesh $\sqrt2h$ treats the Poisson and Helmholtz operators [\sscite{ries1983note}, pp.~1--2]. For a fractional index there are
+rational and sinc quadratures of shifted resolvents [\sscite{lindgren2022spde}, p.~14;
+\sscite{herrmann2020multilevel}, p.~189], and for Green's functions of this kind optimized small
+filters on a subsampled hierarchy [\sscite{farbman2011convolution}, p.~3]. On the line, one
+implicit step is a causal and an anticausal first-order recursion [\sscite{alvarez1994signal},
+Lemma~1, p.~594].
+
+{\sloppy
+The step is older than the solvers. $(1 - \tau\Delta)u_{n+1} = u_n$ is one backward Euler step of
+the heat equation with time step $\tau$, the step of semi-implicit diffusion schemes
+[\sscite{weickert1998anisotropic}, p.~103]. Each octave of the \Matern{} pyramid is one implicit
+heat step, with step sizes growing geometrically as in nonstationary iterated Tikhonov
+regularization [\sscite{hanke1998nonstationary}, pp.~38--39, 49], read as diffusion time
+[\sscite{radmoser2000scale}, pp.~98, 102--105], and in multi-scale WLS decompositions
+[\sscite{farbman2008edge}, (14), p.~67:4]. Decimation between implicit steps, the covariant family
+through them and its uniqueness were not found in that literature. Decimation between explicit
+steps is Burt's [\sscite{burt1981fast}, pp.~21, 29]. The uniqueness meant is that of the
+selection: Theorem~\ref{thm:matern-pyramid-line}(2) on the line, and in the plane the selection
+inside stratum 2, Theorem~\ref{thm:selection-stratum-two}, which rests on the stage lemma,
+Proposition~\ref{prop:stage-lemma}. Farbman et al.'s operator is edge-preserving, and its
+constant-weight case on the five-point grid is the ladder. No comparison of the solvers for the
+discrete Helmholtz family with decimation at every level was found either, and
+Sections~\ref{sec:computation-decimation} and~\ref{sec:computation-cost} give one as measurements.
+\par}
+
+\section{What stays separable}
+\label{sec:computation-separable}
+
+A family whose kernel is a product over the axes is computed by one-dimensional passes, and then
+the line's recursion applies along each axis. So the question is which families are products, in
+some frame. Among the isotropic laws only the Gaussian is, and only in frames with orthogonal
+columns.
+
+% draft: Lemma 6.4 (section 6.3), lines 1107-1109. Moved from the affine blueprint
+% (lem:rotation-invariant-product), plan decision 5; statement and proof unchanged.
+% CHANGED (blind review 2026-11-12, flag 34): some semicolons of the proof and the status line
+% become full stops. No step changed.
+\begin{lemma}[a rotation-invariant product law is Gaussian]
+\label{lem:rotation-invariant-product}
+\lean{Pyramids.rotation_invariant_product}\leanok
+Let $d \ge 2$ and let $\mu = \nu_1 \otimes \dots \otimes \nu_d$ be a product of probability measures
+on $\RR$ with $Q_*\mu = \mu$ for every $Q \in \Orth(d)$. Then there is $b \ge 0$ such that $\mu$ is
+the centred Gaussian law with covariance $2bI$ (the point mass $\delta_0$ when $b = 0$).
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing: the classical argument, written out. Machine-checked, Lean
+core, no ledger entry. \textbf{The declaration.} \texttt{rotation\_invariant\_product}: its
+hypotheses $d \ge 2$, the $\nu_i$ probability measures, and $Q_*\mu = \mu$ for every orthogonal $Q$
+(same). Its conclusion: some $b \ge 0$ with $\mu$ the centred Gaussian of covariance $2bI$, and
+$\mu = \delta_0$ when $b = 0$ (same). \textbf{Not claimed}: any version under a finite subgroup,
+such as the signed permutations, which fix every product of equal symmetric factors.
+\textbf{Hypotheses} (the node's, each with what its declarations require): $d \ge 2$: same; the $\nu_i$
+probability measures on $\RR$: same; $Q_*\mu = \mu$ for every $Q \in \Orth(d)$: same
+(\texttt{IsRotationInvariant}, the push-forward under every orthogonal matrix).)}
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $\varphi_i := \widehat{\nu_i}$ and $\psi(\omega) := \widehat\mu(\omega) = \prod_i\varphi_i(\omega_i)$.
+Invariance gives $\psi(Q^{\tp}\omega) = \psi(\omega)$, so $\psi(\omega) = f(|\omega|^2)$ with
+$f(u) := \psi(\sqrt u\,e_1)$, continuous, $f(0) = 1$. $Q = -I$ makes $\psi$ real, and $|f| \le 1$.
+As every $\varphi_j(0) = 1$, $\varphi_i(t) = \psi(te_i) = f(t^2)$, and
+$\omega = \sqrt x\,e_1 + \sqrt y\,e_2$ gives $f(x+y) = f(x)f(y)$ for $x, y \ge 0$. Hence
+$f(x) = f(x/2)^2 \ge 0$, and a zero $x_0$ would give $f(x_02^{-n}) = 0$ for every $n$, against
+continuity at $0$. So $f > 0$ and $G := -\log f$ is continuous, nonnegative and additive. Then
+$G(r) = rG(1)$ for positive rationals $r$ by induction, and for all $u \ge 0$ by continuity. With
+$b := G(1) \ge 0$, $\widehat\mu(\omega) = e^{-b|\omega|^2}$, the transform of the stated law, which
+the transform determines.
+\end{proof}
+
+% draft: Lemma 6.5 (section 6.3), lines 1111-1121. Moved from the affine blueprint
+% (lem:rotation-invariant-image), plan decision 5; statement and proof unchanged.
+% CHANGED (blind review 2026-11-12, flag 34): some semicolons of the proof and the status line
+% become full stops. No step changed.
+\begin{lemma}[a rotation-invariant linear image of a product law]
+\label{lem:rotation-invariant-image}
+\uses{lem:rotation-invariant-product}
+\lean{Pyramids.rotation_invariant_image, Pyramids.rotation_invariant_image_converse}\leanok
+Let $d \ge 2$, let $\nu_1, \dots, \nu_d$ be probability measures on $\RR$ and $B \in \GL(d)$, and
+suppose that $\mu := B_*(\nu_1 \otimes \dots \otimes \nu_d)$ has $Q_*\mu = \mu$ for every
+$Q \in \Orth(d)$. Then there is $b \ge 0$ such that $\mu$ is the centred Gaussian law with
+covariance $2bI$ (the point mass $\delta_0$ when $b = 0$), and if $b > 0$ the matrix $B^{\tp}B$ is
+diagonal. Conversely, if $B^{\tp}B$ is diagonal, every centred Gaussian law with covariance $2bI$,
+$b \ge 0$, is of this form.
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing. Machine-checked, Lean core, no ledger entry. \textbf{The
+declarations.} \texttt{rotation\_invariant\_image} carries the first statement: its hypotheses
+$d \ge 2$, the $\nu_i$ probability measures, $B$ invertible and $\mu$ invariant under every
+orthogonal map (same). Its conclusion: $b \ge 0$ with $\mu$ the centred Gaussian of covariance
+$2bI$, $\mu = \delta_0$ when $b = 0$, and $B^{\tp}B$ diagonal when $b > 0$ (same).
+% CHANGED (2026-11-14, a strengthening): the converse's unused d >= 2 dropped from the Lean.
+\texttt{rotation\_invariant\_image\_converse} carries the converse: its hypotheses $B$
+invertible with $B^{\tp}B$ diagonal, $b \ge 0$ (same); its unused $d \ge 2$ was dropped on
+2026-11-14, and the node keeps $d \ge 2$, which the first statement reads. Its conclusion: probability measures
+$\nu_i$ with $B_*(\nu_1 \otimes \dots \otimes \nu_d)$ the centred Gaussian of covariance $2bI$
+(same). \textbf{What it is worth.} With $B = I$ it is \ref{lem:rotation-invariant-product}. The new
+case is a Gram matrix $B^{\tp}B$ that is not diagonal, and there the conclusion is the point mass:
+a product law seen through a map whose columns are not orthogonal is rotation invariant only when
+it is $\delta_0$. \textbf{Hypotheses} (the node's, each with what its declarations require): $d \ge 2$:
+same in \texttt{rotation\_invariant\_image}, absent from \texttt{rotation\_invariant\_image\_converse}
+(weaker); the $\nu_i$ probability measures on $\RR$: same; $B \in \GL(d)$: same, in both
+(\texttt{glSet}, a unit determinant); $Q_*\mu = \mu$ for every $Q \in \Orth(d)$: same; (converse)
+$B^{\tp}B$ diagonal and $b \ge 0$: same.)}
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $\varphi_i := \widehat{\nu_i}$ and $\psi := \widehat\mu$. As in the proof of
+\ref{lem:rotation-invariant-product}, invariance gives $\psi(\omega) = f(|\omega|^2)$ with
+$f(u) := \psi(\sqrt u\,e_1)$, continuous with $f(0) = 1$, since every $\omega$ is $Q(|\omega|e_1)$
+for some $Q \in \Orth(d)$. On the other hand
+$\psi(\omega) = \prod_i\varphi_i\bigl((B^{\tp}\omega)_i\bigr)$. Put $M := (B^{\tp}B)^{-1} \in \PD(d)$.
+For $\zeta \in \RR^d$ the vector $\omega := B^{-\tp}\zeta$ has $B^{\tp}\omega = \zeta$ and
+$|\omega|^2 = \langle\zeta,M\zeta\rangle$, so
+\[
+  f(\langle\zeta,M\zeta\rangle) = \prod_{i=1}^d\varphi_i(\zeta_i) \qquad (\zeta \in \RR^d) .
+\]
+At $\zeta = xe_i$ this is $\varphi_i(x) = f(M_{ii}x^2)$, every $\varphi_k(0)$ being $1$.
+
+\emph{$M$ not diagonal.} Take $i \ne j$ with $M_{ij} \ne 0$ and put
+$k := |M_{ij}|/(M_{ii}M_{jj})^{1/2}$, which lies in $(0,1)$ because the principal $2 \times 2$ minor
+of $M$ on the indices $i, j$ is positive. At $\zeta = xe_i + ye_j$ the identity reads
+$f(M_{ii}x^2 + 2M_{ij}xy + M_{jj}y^2) = f(M_{ii}x^2)f(M_{jj}y^2)$, and the right-hand side does not
+change when $y$ is replaced by $-y$. So $f(R + 2M_{ij}xy) = f(R - 2M_{ij}xy)$ with
+$R := M_{ii}x^2 + M_{jj}y^2$. Let $p, p' > 0$ with $|p - p'| \le k(p + p')$, put
+$\kappa := M_{ij}/(M_{ii}M_{jj})^{1/2}$, so $|\kappa| = k$, and $S := (p+p')/2$,
+$T := (p - p')/(2\kappa)$, so $|T| \le S$. With $X := ((S+T)^{1/2} + (S-T)^{1/2})/2$ and
+$Y := ((S+T)^{1/2} - (S-T)^{1/2})/2$ one has $X^2 + Y^2 = S$ and $2XY = T$. Put
+$x := X/M_{ii}^{1/2}$ and $y := Y/M_{jj}^{1/2}$. Then $R = S$ and $2M_{ij}xy = 2\kappa XY = (p - p')/2$,
+so $R + 2M_{ij}xy = p$ and $R - 2M_{ij}xy = p'$, and $f(p) = f(p')$. With $\tau := (1+k)/(1-k) > 1$
+the condition $|p - p'| \le k(p+p')$ holds whenever $p'/p \in [1/\tau, \tau]$, that is whenever
+$|\log p - \log p'| \le \log\tau$. Joining $\log u$ to $0$ by $n$ steps of length at most $\log\tau$
+gives $f(u) = f(1)$ for every $u > 0$. Continuity at $0$ gives $f = 1$: $\widehat\mu = 1$, and
+$\mu = \delta_0$, the case $b = 0$.
+
+\emph{$M$ diagonal}, $M = \diag(m_1,\dots,m_d)$ with $m_i > 0$. At $\zeta_i = \eta_i/m_i^{1/2}$ the
+identity reads $f(|\eta|^2) = \prod_i\varphi_i(\eta_i/m_i^{1/2})$, and the right-hand side is the
+transform of the product of the images of the $\nu_i$ under $x \mapsto x/m_i^{1/2}$. That product
+law has a radial transform, so it is rotation invariant, and \ref{lem:rotation-invariant-product}
+gives $f(u) = e^{-bu}$ with $b \ge 0$, so $\widehat\mu(\omega) = e^{-b|\omega|^2}$. As $M$ is
+diagonal exactly when $B^{\tp}B$ is, this proves the first statement.
+
+\emph{Converse.} If $B^{\tp}B = \diag(m_1,\dots,m_d)^{-1}$, let $\nu_i$ be the centred Gaussian of
+variance $2bm_i$ on $\RR$ ($\delta_0$ when $b = 0$). The transform of
+$B_*(\nu_1 \otimes \dots \otimes \nu_d)$ at $\omega$ is
+$\exp[-b\sum_im_i(B^{\tp}\omega)_i^2] = \exp[-b\langle B^{\tp}\omega,(B^{\tp}B)^{-1}B^{\tp}\omega\rangle]
+= e^{-b|\omega|^2}$.
+\end{proof}
+
+% draft: the paragraph before Proposition 6.6, line 1123.
+% CHANGED: "cascades of symmetric laws" is now "cascades of probability laws": the cited page
+% (affine v0.1, Prop. F.1, p. 93, records/pyramids/VERBATIM-selection-iso-affine.md) has no symmetry
+% hypothesis on the factors, and Proposition 6.6 assumes none.
+The next proposition puts the two lemmas to work on the frame families and the affine orbits of
+the affine paper. A \emph{frame family} \prog{affine v0.1}{Prop.~F.1, p.~93} is given by $d$
+cascades $(\nu^{(i)}_{s,s'})$ of probability laws on the line and a matrix $A \in \GL(d)$. Its
+increment from $s = (s_i)$ to $s' = (s'_i)$ is the image under $A$ of a product law. Its
+\emph{cascade hypothesis} is that each factor satisfies $\nu^{(i)}_{s,s''} = \nu^{(i)}_{s',s''} *
+\nu^{(i)}_{s,s'}$ for $s \le s' \le s''$, with $\nu^{(i)}_{s,s} = \delta_0$. With Gaussian factors
+it is the \emph{Gaussian frame family} \prog{affine v0.1}{Prop.~F.1(2), p.~93}. This paper uses
+$A = hI$ on the grid and the isotropic laws themselves.
+
+% draft: Proposition 6.6 (section 6.3), lines 1125-1140, with clause (3) and its proof from
+% Appendix B, lines 1508-1514. Moved from the affine blueprint (prop:separable-frame), plan
+% decision 5; the statement is the affine node's, whose clause (3) the draft prints in Appendix B.
+% CHANGED: renamed the Laplace density ell_s to L_s (BLUEPRINT-INPUTS).
+% CHANGED: the affine node's \ref{prop:frame-families} and \ref{prop:affine-orbits} are the
+% released numbers [affine v0.1, Prop. F.1, Prop. 4.4] (hub RELEASES.md), and its \uses of those two
+% labels is dropped (a released statement is cited, not used). The definitions the two \ref named
+% are restated at the source's letter in the statement: the frame family's increment and cascade
+% hypothesis, the Gaussian factors of clause (2), and the affine orbit of clause (3), the last with
+% the hypothesis of affine v0.1, Prop. 4.4, p. 38 (g continuous, g(0) = 0, e^{-g(|omega|^2)} a
+% characteristic function; the range [0, infinity) of g follows, as a characteristic function has
+% modulus at most 1). No symmetry is required of the factors, as on the page of Prop. F.1.
+% CHANGED (fidelity review, 2026-11-15, R36): the tag adds Pyramids.convd_push_eq_dilFun, the frame
+% identity (A_* P) * f = D_A[P * D_A^{-1} f] at every point, for every measure P and A in GL(d);
+% separable_frame_matern states it almost everywhere. The statement is unchanged.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the radial exponent of clause (3) is Psi,
+% where g collided with g(x) = 2 - 2 cos x of the chapter's notation. No claim changes.
+% CHANGED (review round 1 of the computation paper, 2026-11-28, A R4): clause (1) says "at every
+% point" for the frame identity (convd_push_eq_dilFun) and "almost everywhere" for the composition
+% of one-dimensional convolutions (convd_prodLaw_ae), as the proof and the Lean have them. The
+% statement had given the composition with no qualifier.
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C1/D1): clause (1)'s frame identity
+% holds "at every point at which either side converges absolutely, and then both do", as
+% lem:affine-jet words it, where it read "at every point": for f in L^1 the convolution can diverge
+% at a point (f = r^{-1} 1_{r<1} in L^1(R^2), mu = L_1 (x) delta_0, at the origin), and
+% convd_push_eq_dilFun holds there only because convd is a Bochner integral, 0 where the integrand
+% is not integrable. The tag adds Pyramids.convd_push_integrable_iff, the "both or neither".
+\begin{proposition}[what stays separable]
+\label{prop:separable-frame}
+\uses{prop:recursion-helmholtz, lem:rotation-invariant-image}
+\lean{Pyramids.separable_frame_matern, Pyramids.separable_frame_gaussian,
+Pyramids.separable_frame_no_frame, Pyramids.separable_frame_diag_iff,
+Pyramids.separable_frame_converse, Pyramids.convd_push_eq_dilFun,
+Pyramids.convd_push_integrable_iff}\leanok
+For cascades $(\nu^{(i)}_{s,s'})_{0 \le s \le s'}$, $i = 1, \dots, d$, of probability measures on
+$\RR$ and $A \in \GL(d)$, write $\mu^\otimes_{s,s'} := \nu^{(1)}_{s_1,s'_1} \otimes \dots \otimes
+\nu^{(d)}_{s_d,s'_d}$ and $\mu_{A;s,s'} := A_*\mu^\otimes_{s,s'}$ for $s \le s'$ in $[0,\infty)^d$,
+the frame family of \prog{affine v0.1}{Prop.~F.1, p.~93}.
+\begin{enumerate}
+% CHANGED (2026-11-14, a strengthening): gamma_i >= 1 widened to gamma_i >= 0; the proof never read it.
+\item \emph{(\Matern{} frame families.)} Let integers $\gamma_i \ge 0$, the factors
+$\nu^{(i)}_{s,s'}$ be the \Matern{} increments of index $\gamma_i$ on the line
+(\ref{prop:recursion-helmholtz}(1), with $\nu^{(i)}_{0,s} = L_s^{*\gamma_i}$), and
+$A \in \GL(d)$. Then for $f \in L^1(\RR^d)$,
+$\mu_{A;s,s'} * f = D_A\bigl[\mu^\otimes_{s,s'} * (D_A^{-1}f)\bigr]$ at every point at which
+either side converges absolutely, and then both do, with
+$D_Af := |\det A|^{-1}f(A^{-1}\,\cdot)$, and convolution with $\mu^\otimes_{s,s'}$ is, almost
+everywhere, the composition of $d$ one-dimensional convolutions, the $i$-th along the $i$-th axis, each of them, for
+$0 < s_i < s'_i$, $\gamma_i$ convex combinations of the identity with a forward--backward pair (for
+$s_i = 0$ the factor is $L_{s'_i}^{*\gamma_i}$, and for $s_i = s'_i$ it is $\delta_0$). These
+increments satisfy the cascade hypothesis of \prog{affine v0.1}{Prop.~F.1}, including at $s = 0$:
+their transforms $((1 + s^2\omega^2)/(1 + s'^2\omega^2))^{\gamma_i}$ telescope.
+\item \emph{(The Gaussian.)} For $b > 0$ and $\Sigma \in \PD(d)$ written
+$\Sigma = Q\diag(\sigma_1^2,\dots,\sigma_d^2)Q^{\tp}$ with $Q \in \Orth(d)$ and every
+$\sigma_i > 0$, the centred Gaussian of covariance $2b\Sigma$ is the frame family with Gaussian
+factors, $\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$
+\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \sigma$: separable in the
+eigenframe of $\Sigma$.
+% CHANGED (2026-11-14, a strengthening): the continuity, the range and g(0) = 0 are not assumed; the
+% proof never read them, and a g with e^{-g(|omega|^2)} a characteristic function has all three.
+\item \emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \ge 2$, let
+$\Psi : [0,\infty) \to \RR$ be such that $\omega \mapsto e^{-\Psi(|\omega|^2)}$ is the transform of a
+probability measure $\mu_I$ on $\RR^d$ (such a $\Psi$ is continuous, nonnegative and zero at $0$, the
+hypotheses of \prog{affine v0.1}{Prop.~4.4, p.~38}), and
+for $\Sigma \in \PD(d)$ let $\mu_\Sigma := (\Sigma^{1/2})_*\mu_I$, the affine orbit of $\mu_I$
+\prog{affine v0.1}{Prop.~4.4, p.~38}. If for some $\Sigma \in \PD(d)$ and some $A \in \GL(d)$ the
+law $\mu_\Sigma$ is the image under $A$ of a product of probability measures on $\RR$, then $\mu_I$
+is the centred Gaussian of covariance $2bI$ for some $b \ge 0$; and if $b > 0$, the matrix
+$A^{-1}\Sigma A^{-\tp}$ is diagonal, that is $A = \Sigma^{1/2}QD$ with $Q \in \Orth(d)$ and $D$
+diagonal. Conversely, when $\mu_I$ is such a Gaussian, $\mu_\Sigma$ is the image under every such
+$A$ of a product law.
+\end{enumerate}
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing. \prog{affine v0.1}{Prop.~F.1, Prop.~4.4} only name the objects:
+the frame family, its cascade hypothesis, the Gaussian factors of clause (2) and the affine orbit
+of clause (3), each restated in the statement. No step of the proof or of the Lean uses a fact of
+those propositions, so entries A38 and A37 are not spent: the law of the Gaussian frame family in
+clause (2) is computed in the proof. Machine-checked, Lean core. \texttt{separable\_frame\_gaussian}
+reaches that computation through the affine package's
+\texttt{AffineHemigroup.frame\_family\_gaussian}, a machine-checked theorem of a required package,
+not an axiom. \textbf{The declarations.} \texttt{separable\_frame\_matern} carries clause (1).
+% CHANGED (2026-11-14, a strengthening): the unused hypotheses dropped from the Lean, listed here.
+It requires nothing of the $\gamma_i$ (the unused $\gamma_i \ge 1$ was dropped on 2026-11-14), same. Conclusions: each family of increments is a cascade on the line,
+their transforms for $0 \le s \le s'$ with $s' > 0$, the factor $L_{s'}^{*\gamma_i}$ at $s = 0$, and,
+for $A$ invertible, $0 \le s \le s'$ and $f$ integrable, the frame identity and the factorization
+into axis convolutions. Both are stated almost everywhere. The factorization is almost everywhere
+in both. The frame identity at every point at which either side converges absolutely is
+\texttt{convd\_push\_eq\_dilFun} with \texttt{convd\_push\_integrable\_iff}. The first holds at every
+point under the Bochner convention: the convolution \texttt{convd} is a Bochner integral, which is
+$0$ where its integrand is not integrable, so at a point where both sides diverge the identity
+reads $0 = 0$ and says nothing. The second says that the integrand $y \mapsto f(x - y)$ of the left
+side is integrable for $A_*\mu^\otimes$ exactly when the integrand $z \mapsto (D_A^{-1}f)(A^{-1}x - z)$
+of the right side is integrable for $\mu^\otimes$, at every $x$, for any measure in place of
+$\mu^\otimes$ and any $f$. Together they are the statement's identity. The reading of each axis factor as $\gamma_i$ convex combinations of the
+identity with a forward--backward pair is the definition of the increment as the convolution power
+of the mixture, with \texttt{recursion\_line\_transforms} and \texttt{recursion\_line\_passes} of
+\ref{prop:recursion-helmholtz}. \texttt{separable\_frame\_gaussian} carries clause (2). Hypotheses:
+$b > 0$, $Q$ orthogonal, every $\sigma_i > 0$ and $\Sigma = Q\diag(\sigma^2)Q^{\tp}$, same.
+\texttt{separable\_frame\_no\_frame} carries clause (3)'s first sentence. Hypotheses: $d \ge 2$,
+$\mu_I$ a probability measure with transform $e^{-\Psi(|\omega|^2)}$ (the continuity of $\Psi$, its sign
+and $\Psi(0) = 0$ were unused and dropped on 2026-11-14), $\Sigma$ positive definite, $A$ invertible, the factors probability
+measures, and $\mu_\Sigma = A_*$ of their product, same. Conclusion: $\mu_I$ the centred Gaussian
+of covariance $2bI$ with $A^{-1}\Sigma A^{-\tp}$ diagonal if $b > 0$, same.
+\texttt{separable\_frame\_diag\_iff} carries the equivalence of the diagonal condition with
+$A = \Sigma^{1/2}QD$, for $\Sigma$ positive definite and $A$ invertible, same.
+\texttt{separable\_frame\_converse} carries the converse. Hypotheses: $b \ge 0$, $\Sigma$
+positive definite, $A$ invertible with $A^{-1}\Sigma A^{-\tp}$ diagonal; its $d \ge 2$, unused
+since the converse of Lemma~\ref{lem:rotation-invariant-image} dropped its own, was dropped on
+2026-11-14, and the node keeps $d \ge 2$ for the first sentence. \textbf{What it is
+worth.} In a frame $A$ with $A^{-1}\Sigma A^{-\tp}$ not diagonal not even the Gaussian is separable,
+the functional equation forcing $\mu_I = \delta_0$. The frames that separate a Gaussian member are
+those whose columns are orthogonal for $\Sigma^{-1}$, and the eigenframe of clause (2) is one of
+them. \textbf{Not claimed}: the grid version on $A(h\ZZ^d)$, which interpolation breaks.
+\textbf{Hypotheses} (the node's, each with what its declarations require): the head's cascades of
+probability measures: in (1) the factors are the \Matern{} increments, and
+\texttt{separable\_frame\_matern} proves them cascades, so nothing is assumed; $A \in \GL(d)$: same
+(\texttt{glSet}); $s \le s'$ in $[0,\infty)^d$: same. (1): integers $\gamma_i \ge 0$: same;
+$f \in L^1(\RR^d)$: same, real-valued (\texttt{Integrable}), and weaker in
+\texttt{convd\_push\_eq\_dilFun} and \texttt{convd\_push\_integrable\_iff}, which require nothing of
+$f$ and take any measure in place of $\mu^\otimes_{s,s'}$; the transforms for $s \le s'$: stronger in form, required with $s' > 0$, which
+leaves out only $s = s' = 0$, where the increment is $\delta_0$ and the formula reads $1$;
+$\nu^{(i)}_{0,s} = L_s^{*\gamma_i}$: same, for $s > 0$, where $L_s$ is defined. (2): $b > 0$: same;
+$Q \in \Orth(d)$, every $\sigma_i > 0$ and $\Sigma = Q\diag(\sigma^2)Q^{\tp}$: same; $\Sigma \in
+\PD(d)$: same, implied by the decomposition and not required apart. (3): $d \ge 2$: same in
+\texttt{separable\_frame\_no\_frame}, absent from \texttt{separable\_frame\_diag\_iff} and
+\texttt{separable\_frame\_converse} (weaker); $\Psi : [0,\infty) \to \RR$: same, a function on $\RR$ read
+only at $|\omega|^2$; $e^{-\Psi(|\omega|^2)}$ the transform of a probability measure $\mu_I$: same;
+$\Sigma \in \PD(d)$: same; $A \in \GL(d)$: same; the factors probability measures on $\RR$: same;
+(converse) $\mu_I$ the Gaussian of covariance $2bI$, $b \ge 0$: same; $A$ of the form
+$\Sigma^{1/2}QD$: same, required as $A \in \GL(d)$ with $A^{-1}\Sigma A^{-\tp}$ diagonal, which
+\texttt{separable\_frame\_diag\_iff} shows equivalent.)}
+\end{proposition}
+
+% CHANGED: the proof of clause (2) computes the law of the Gaussian frame family, in place of citing
+% [affine v0.1, Prop. F.1(2)] for it, so that the proof of record uses no fact of that proposition.
+% CHANGED (blind review 2026-11-12, flags 18, 34): in the proof, g := D_A^{-1} f is written f_A (g
+% is the exponent of clause (3)); two semicolons become full stops.
+\begin{proof}
+\uses{prop:recursion-helmholtz, lem:rotation-invariant-image}
+\leanok
+\emph{Clause (1), the factors.} For $0 \le s < t$ the measure
+$m_{s,t} := (s^2/t^2)\,\delta_0 + (1 - s^2/t^2)\,L_t(x)\,dx$ is a probability measure, as
+$0 \le s^2/t^2 \le 1$, and its transform is
+$s^2/t^2 + (1 - s^2/t^2)(1 + t^2\omega^2)^{-1} = (1 + s^2\omega^2)/(1 + t^2\omega^2)$, by
+$\widehat{L_t}(\omega) = (1 + t^2\omega^2)^{-1}$ (\ref{prop:recursion-helmholtz}(1)). The increment
+$\nu_{s,t}$ of index $\gamma$ is $m_{s,t}^{*\gamma}$ for $s < t$ and $\delta_0$ for $s = t$. In both
+cases it is a probability measure with transform $((1 + s^2\omega^2)/(1 + t^2\omega^2))^\gamma$. At
+$s = 0$, $m_{0,t} = L_t(x)\,dx$, so $\nu_{0,t} = L_t^{*\gamma}$. For $0 \le s \le s' \le s''$ the
+transforms of $\nu_{s,s''}$ and of $\nu_{s',s''} * \nu_{s,s'}$ agree, since
+\[
+  \frac{1 + s^2\omega^2}{1 + s''^2\omega^2}
+   = \frac{1 + s'^2\omega^2}{1 + s''^2\omega^2}\cdot\frac{1 + s^2\omega^2}{1 + s'^2\omega^2} ,
+\]
+and a finite measure on $\RR$ is determined by its transform: the increments are a cascade, and
+$\nu_{s,s} = \delta_0$.
+
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C1/D1): the identity is proved at
+% every point at which either side converges absolutely, the change of variables carrying the
+% absolute integrals too, where it read "for every x".
+\emph{Clause (1), the frame identity.} Write $\mu^\otimes := \nu^{(1)}_{s_1,s'_1} \otimes \dots \otimes
+\nu^{(d)}_{s_d,s'_d}$ and $f_A := D_A^{-1}f = |\det A|\,f(A\,\cdot)$. Fix $x$. The map
+$z \mapsto Az$ is a linear homeomorphism of $\RR^d$, so the change of variables $y = Az$ holds for
+every nonnegative measurable integrand. It gives
+\[
+  \int|f(x - y)|\,(A_*\mu^\otimes)(dy) = \int|f(x - Az)|\,\mu^\otimes(dz)
+   = |\det A|^{-1}\int|f_A(A^{-1}x - z)|\,\mu^\otimes(dz) ,
+\]
+as $f_A(A^{-1}x - z) = |\det A|\,f(x - Az)$. So the integral defining the left side at $x$ converges
+absolutely exactly when the one defining the right side does. Then the change of variables holds for
+the integrand itself, and
+\[
+  \bigl((A_*\mu^\otimes) * f\bigr)(x) = \int f(x - Az)\,\mu^\otimes(dz)
+   = |\det A|^{-1}\int f_A(A^{-1}x - z)\,\mu^\otimes(dz) = D_A\bigl[\mu^\otimes * f_A\bigr](x) .
+\]
+
+\emph{Clause (1), the axis convolutions.} Let $\rho_i$ be the image of $\nu^{(i)}_{s_i,s'_i}$ under
+$y \mapsto ye_i$. Convolution with $\rho_i$ is the convolution along the $i$-th axis, at every point,
+as $y \mapsto ye_i$ is a closed embedding. The transform of $\rho_1 * \dots * \rho_d$ at $\omega$ is
+$\prod_i\widehat{\nu^{(i)}}(\omega_i)$, that of the product law, so $\mu^\otimes = \rho_1 * \dots * \rho_d$.
+It remains that for finite measures $\mu, \nu$ on $\RR^d$ and $f \in L^1(\RR^d)$,
+$(\mu * \nu) * f = \mu * (\nu * f)$ almost everywhere, and that $\mu * f = \mu * f'$ almost everywhere
+when $f = f'$ almost everywhere. Induction on the number of factors then gives
+$\mu^\otimes * f = \rho_1 * (\rho_2 * \dots (\rho_d * f))$ almost everywhere. Both rest on the shear
+$(x, y) \mapsto (x - y, y)$, which preserves $dx \otimes \mu$. It carries the null set
+$\{f \ne f'\} \times \RR^d$ to a null set, so for almost every $x$, $f(x - y) = f'(x - y)$ for
+$\mu$-almost every $y$. It carries the integrable function $(x, y) \mapsto f(x)$ to
+$(x, y) \mapsto f(x - y)$, so for almost every $x$ the function $f(x - \cdot)$ is integrable for
+$\mu * \nu$. At such an $x$, Fubini's theorem on $\mu \otimes \nu$ gives
+$\int f(x - z)\,(\mu * \nu)(dz) = \int\int f(x - y - w)\,\nu(dw)\,\mu(dy)$, which is
+$(\mu * (\nu * f))(x)$.
+
+\emph{Clause (2).} The factor $\nu^{(i)}_{0,\sigma_i}$ is the centred Gaussian of variance
+$2b\sigma_i^2$, with transform $e^{-b\sigma_i^2x^2}$. So the transform of
+$\mu_{Q;0,\sigma} = Q_*\mu^\otimes_{0,\sigma}$ at $\omega$ is
+\[
+  \prod_i\exp[-b\sigma_i^2(Q^{\tp}\omega)_i^2] = \exp[-b\langle Q^{\tp}\omega,\diag(\sigma^2)Q^{\tp}\omega\rangle]
+  = e^{-b\langle\omega,\Sigma\omega\rangle} ,
+\]
+the transform of the centred Gaussian of covariance
+$2b\Sigma$, and a law is determined by its transform. This is the computation of
+\prog{affine v0.1}{Prop.~F.1(2)}.
+
+\emph{Clause (3).} Put $B := \Sigma^{-1/2}A \in \GL(d)$. Then
+$B^{\tp}B\,(A^{-1}\Sigma A^{-\tp}) = A^{\tp}\Sigma^{-1/2}\Sigma^{-1/2}\Sigma A^{-\tp} = I$, so $B^{\tp}B$ and
+$A^{-1}\Sigma A^{-\tp}$ are inverse to each other, and one is diagonal exactly when the other is. If
+$\mu_\Sigma = A_*\mu^\otimes$ with $\mu^\otimes$ a product law, then
+$\mu_I = (\Sigma^{-1/2})_*\mu_\Sigma = B_*\mu^\otimes$, and $\mu_I$ is rotation invariant, its transform
+being radial. \ref{lem:rotation-invariant-image} makes $\mu_I$ the centred Gaussian of covariance
+$2bI$, with $B^{\tp}B$, hence $A^{-1}\Sigma A^{-\tp}$, diagonal if $b > 0$.
+
+If $A^{-1}\Sigma A^{-\tp} = \Lambda$ is diagonal, it is positive definite, and $C := A\Lambda^{1/2}$
+has $CC^{\tp} = A\Lambda A^{\tp} = \Sigma$, so $Q := \Sigma^{-1/2}C$ is orthogonal and $A = \Sigma^{1/2}QD$
+with $D := \Lambda^{-1/2}$. Conversely, if $A = \Sigma^{1/2}QD$ with $Q$ orthogonal and $D$ diagonal,
+then $B = QD$ and $B^{\tp}B = D^{\tp}D$ is diagonal, hence so is $A^{-1}\Sigma A^{-\tp}$.
+
+For the converse sentence, let $A^{-1}\Sigma A^{-\tp}$ be diagonal. Then $B^{\tp}B$ is diagonal, and
+the converse in \ref{lem:rotation-invariant-image} gives probability measures $\nu_1, \dots, \nu_d$ on
+$\RR$ with $B_*(\nu_1 \otimes \dots \otimes \nu_d)$ the centred Gaussian of covariance $2bI$. So
+$\mu_\Sigma = (\Sigma^{1/2})_*B_*(\nu_1 \otimes \dots \otimes \nu_d) = A_*(\nu_1 \otimes \dots \otimes \nu_d)$.
+\end{proof}
+
+% draft: the comments after Proposition 6.6, lines 1142-1144. Prose: a reading of clause (3), and
+% operation counts and a measurement that cite the statements they rest on.
+In a frame $A$ whose columns are not orthogonal for $\Sigma^{-1}$, that is with
+$A^{-1}\Sigma A^{-\tp}$ not diagonal, not even the Gaussian member is separable: by
+Proposition~\ref{prop:separable-frame}(3) the functional equation forces the law to be $\delta_0$.
+
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C2 and S5): the frame pyramid is the
+% lattice analogue of clause (1) at A = hI, not its case (clause (1) has absolutely continuous
+% factors, the lattice frame's are atomic); and Prop. helmholtz-subsampling(4) gives a subsample
+% proportional to a product of line members with refitted ranges, which is not sense (ii) of
+% def:exact-senses (that needs the powers of the decimated mask itself).
+On the grid the separable family is the frame \Matern{} pyramid of
+Proposition~\ref{prop:grid-pyramid-not-isotropic}(3), the lattice analogue of clause (1) at
+$A = hI$, at index $1$ along every axis. Its mask along each axis is the line mask
+$\lambda^{\mathrm L}_a$ of ratio $a$, which is the sampled Laplace kernel $\lambda_t$ of
+Proposition~\ref{prop:recursion-helmholtz}(2) at $a = e^{-h/t}$. Its index-$\gamma$ form applies
+the $\gamma$-th power of $\lambda^{\mathrm L}_a$ along each axis. It is the ladder of the mask
+$(\lambda^{\mathrm L}_a)^{*\gamma} \otimes (\lambda^{\mathrm L}_a)^{*\gamma}$, and by
+Proposition~\ref{prop:helmholtz-subsampling}(4) its subsample is proportional to a product of
+members of the line family on the coarse grid, with refitted ranges, only at $\gamma = 1$. A level costs $\gamma$ forward and $\gamma$ backward sections along each axis. With
+$q = 2$ a pyramid decimates the first axis before the second pass, so the second axis runs on half
+the samples, and with two multiply--adds per section a level costs $6\gamma$ per input sample. On a
+torus a pass started at rest needs a correction at the wrap-around, one multiply--add per sample
+and section, and the count is $9\gamma$ (Table~\ref{tab:level-cost}). For general $q$ the counts are
+$4\gamma(1 + 1/q)$ and $6\gamma(1 + 1/q)$. With $\widehat M$ the transfer of the frame mask, the
+decimated pipeline returns the samples of the undecimated kernel, whose transfer is
+$\prod_{k<n}\widehat M(q^k\theta)$ at level $n$, to rounding ($\le 10^{-12}$ at levels 1
+to 3 and $\gamma = 1, 2$). That is exactness in sense (i) of Definition~\ref{def:exact-senses},
+as it holds for the ladder of any mask whose grid pyramid is exact
+(Proposition~\ref{prop:line-and-arrays}(2)).
+
+\section{Decimating an approximate solve}
+\label{sec:computation-decimation}
+
+The discrete Helmholtz family is exact on one grid, and its subsample is not a member of the
+family on the coarser grid (Proposition~\ref{prop:helmholtz-subsampling}(3)). A pyramid that
+applies the mask $(1 + s^2D)^{-1}$ on each grid and decimates computes something else. It computes
+the ladder of that mask. That ladder is an exact grid pyramid in sense (iii), by
+Proposition~\ref{prop:resolvent-masks-exact}, and then, by
+Proposition~\ref{prop:grid-pyramid-not-isotropic}(2), it is not isotropic. As a computation of the
+isotropic \Matern{} pyramid it is approximate. Two questions measure how far: how far one
+subsample is from the nearest member on the coarse grid, and how far level $n$ of the computed
+pyramid is from the continuum level sampled on its grid. In the sup norm of the transfer both
+answers are at most of order $\rho^2$, the second uniformly in the level, and the first is of
+exactly that order
+(Propositions~\ref{prop:subsampling-discrepancy} and~\ref{prop:transfer-uniformly-close}). In
+total variation the first is $O(\rho^2\log(1/\rho))$ for the five-point stencil, and the second is
+measured.
+
+% draft: the notation before Proposition 6.7, lines 1150-1153, written as a definition so that the
+% statements below can name it.
+% CHANGED: renamed lambda := q rho to rho_q (lambda_t is the sampled Laplace kernel of
+% prop:recursion-helmholtz, and lambda^L_a the line mask, in this chapter).
+% CHANGED: the transform convention, the stencil kernels and the members of index gamma are named
+% explicitly; the alias formula (6.1) moves into the proof of prop:subsampling-discrepancy, which
+% derives it.
+% CHANGED (blind review 2026-11-12, flag 16): the lattice index is k, so that m is only the transfer.
+% CHANGED (second blind review 2026-11-12, flag 8): kappa_t is said to stand for the five-point
+% kernel or for kappa^9_t, according to the stencil, since chapter 5 keeps the two apart.
+% CHANGED (fidelity review, 2026-11-15, R17): the tag adds norm_gridFourier_sub_le_kernelTV, the
+% inequality of item (3), |K-hat - K'-hat| <= 2 TV(K, K') at every Theta for summable kernels; it was
+% asserted with no declaration. The statement is unchanged.
+% Fidelity review, 2026-11-15, R16: the two stencils D_5, D_9 are the inductive type
+% Pyramids.PlaneStencil (Defs/Computation.lean), which the \lean tag cannot name: linkage's
+% declaration scanner does not read `inductive` heads.
+% CHANGED (the computation paper's writing session, 2026-11-16): "which this chapter also writes
+% kappa_t" reads "also written kappa_t from here on", which reads the same in the paper, where the
+% chapter is a section. Wording only.
+% CHANGED (review round 1 of the computation paper, 2026-11-28, B14): D-tilde is said to be Phi_5 or
+% Phi_9, the names of the two functions of the phase (prop:full-mehrstellen,
+% def:nine-point-laplacian); the proof of lem:subsampling-symbol-bounds writes them so, where it
+% wrote D-tilde_5 and D-tilde_9. The \uses gains the two nodes that define the names. No claim
+% changes.
+\begin{definition}[the subsample and the coarse member]
+\label{def:subsampling-setting}
+\lean{Pyramids.stencilSymbol, Pyramids.subsTildeD, Pyramids.phaseBox, Pyramids.subsC2,
+Pyramids.stencilKernel, Pyramids.subsTransfer, Pyramids.subsample, Pyramids.renormSubsample,
+Pyramids.subsS, Pyramids.subsSPow, Pyramids.coarseMember, Pyramids.kernelTV, Pyramids.aliasReps,
+Pyramids.aliasPt, Pyramids.subsY0, Pyramids.subsYq,
+Pyramids.norm_gridFourier_sub_le_kernelTV}\leanok
+\uses{prop:discrete-helmholtz, prop:nine-point-family, def:nine-point-laplacian, prop:full-mehrstellen}
+Let $h > 0$, $q \ge 2$ an integer and $\Pi := [-\pi,\pi]^2$. Let $D$ be the five-point symbol $D_5$
+(\ref{prop:discrete-helmholtz} at $d = 2$) or the nine-point symbol $D_9$
+(\ref{prop:nine-point-family}), as a function of $\omega \in \RR^2$, put
+$\tilde D(\theta) := h^2D(\theta/h)$ for $\theta \in \RR^2$, which is $\Phi_5$ or $\Phi_9$
+(\ref{prop:full-mehrstellen}, \ref{def:nine-point-laplacian}), and
+$c_2 := \inf_{\theta \in \Pi, \theta \ne 0}\tilde D(\theta)/|\theta|^2$. For $t > 0$ let $\kappa_t$
+be the kernel on $\ZZ^2$ of the same stencil, of range $t$ on $h\ZZ^2$: the five-point kernel
+$\kappa_t$ of \ref{prop:discrete-helmholtz}, or the nine-point kernel $\kappa^9_t$ of
+\ref{prop:nine-point-family}, also written $\kappa_t$ from here on. Put $\rho := h/t$, so that
+its transfer is
+\[
+  m(\theta) := \widehat{\kappa_t}(\theta) = \frac{\rho^2}{\rho^2 + \tilde D(\theta)} .
+\]
+Put $\rho_q := q\rho$.
+\begin{enumerate}
+\item The \emph{subsample} of a kernel $K$ on $\ZZ^2$ is $k \mapsto K(qk)$, read on the coarse
+grid $qh\ZZ^2$, and its \emph{renormalized subsample} is that kernel divided by its mass
+$\sum_kK(qk)$. The renormalized subsample of $\kappa_t$ is written $S$, and that of
+$\kappa_t^{*\gamma}$ is written $S_\gamma$.
+\item The \emph{coarse member} of range $t' > 0$ is $\kappa'_{t'}$, the kernel of the same stencil
+on $qh\ZZ^2$, with transfer $\rho'^2/(\rho'^2 + \tilde D(\Theta))$, $\rho' := qh/t'$, in the coarse
+variable $\Theta \in \Pi$. Its member of index $\gamma \ge 1$ is $\kappa'^{*\gamma}_{t'}$.
+\item The \emph{total variation} distance of two kernels is
+$\mathrm{TV}(K, K') := \tfrac12\sum_{k \in \ZZ^2}|K(k) - K'(k)|$, and
+$\sup_\Theta|\widehat K(\Theta) - \widehat{K'}(\Theta)| \le 2\,\mathrm{TV}(K, K')$.
+\item With $r$ running over the nonzero classes of $(\ZZ/q)^2$, represented in $\{0,\dots,q-1\}^2$,
+\[
+  Y_0 := \sum_{r \ne 0}\frac{1}{\tilde D(2\pi r/q)} , \qquad
+  \mathbf{Y}_q := \sup_{\Theta \in \Pi}\sum_{r \ne 0}\frac{1}{\tilde D((\Theta + 2\pi r)/q)} .
+\]
+\end{enumerate}
+\statusT\quad\emph{(A definition. The values $c_2 = 4/\pi^2$ for the five-point and
+$c_2 = 8/(3\pi^2)$ for the nine-point stencil, and the finiteness of $\mathbf{Y}_q$, are
+\ref{lem:subsampling-symbol-bounds}.)}
+\end{definition}
+
+The subsample is computed by the alias formula, and the stencil enters through two bounds on its
+symbol. The next two lemmas give them, so that both propositions of this section can cite them.
+
+% draft: the alias formula (6.1), line 1153, and its derivation in Appendix B, line 1525.
+% CHANGED (second blind review 2026-11-12, flag 15): the alias formula, derived inside the proof of
+% prop:subsampling-discrepancy until now and used by the proof of prop:transfer-uniformly-close, is
+% a lemma of its own; the label is new.
+% CHANGED (fidelity review, 2026-11-15, R16): the tag adds Pyramids.aliasSum, the alias sum
+% a_gamma the lemma defines. The statement is unchanged.
+\begin{lemma}[the alias formula]
+\label{lem:subsampling-alias}
+\lean{Pyramids.subsampling_alias, Pyramids.subsampling_alias_renorm, Pyramids.aliasSum}\leanok
+\uses{def:subsampling-setting}
+In the setting of \ref{def:subsampling-setting}, let $K$ be a summable kernel on $\ZZ^2$. Its
+subsample $k \mapsto K(qk)$ has the transfer
+\[
+  \sum_{k \in \ZZ^2}K(qk)e^{i\langle k,\Theta\rangle}
+   = q^{-2}\sum_{r \in (\ZZ/q)^2}\widehat K\Bigl(\frac{\Theta + 2\pi r}{q}\Bigr) ,
+   \qquad \Theta \in \RR^2 ,
+\]
+and the mass $q^{-2}\sum_r\widehat K(2\pi r/q)$. In particular, with
+$\theta_r := (\Theta + 2\pi r)/q$,
+\[
+  \widehat S(\Theta) = \frac{m(\Theta/q) + a(\Theta)}{1 + a(0)} , \qquad
+  a(\Theta) := \sum_{r \ne 0}m(\theta_r) ,
+\]
+and for an integer $\gamma \ge 1$,
+$\widehat{S_\gamma}(\Theta) = (m(\Theta/q)^\gamma + a_\gamma(\Theta))/(1 + a_\gamma(0))$ with
+$a_\gamma(\Theta) := \sum_{r \ne 0}m(\theta_r)^\gamma$. The full sums over all classes,
+$m(\Theta/q) + a(\Theta)$ and $m(\Theta/q)^\gamma + a_\gamma(\Theta)$, are $2\pi$-periodic in
+$\Theta$. The functions $a$ and $a_\gamma$ are even.
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing: a sum of roots of unity. Machine-checked, Lean core, no ledger
+entry. The general formula for a summable kernel is \texttt{Pyramids.subsampling\_alias}; the
+renormalized forms, the periodicity and the evenness are \texttt{Pyramids.subsampling\_alias\_renorm},
+which reads $\widehat{\kappa_t} = m$ from \ref{prop:discrete-helmholtz} and
+\ref{prop:nine-point-family}. \textbf{Hypotheses} (the node's, each with what its declarations
+require): $h > 0$ and $t > 0$: same in \texttt{subsampling\_alias\_renorm}, absent from
+\texttt{subsampling\_alias} (weaker); $q \ge 2$ an integer: same, in both; $K$ a summable kernel on
+$\ZZ^2$: same, real-valued (\texttt{Summable} on $\ZZ^2 \to \RR$); either stencil: same; $\gamma \ge 1$
+an integer: same. \texttt{aliasSum} is a definition and requires nothing.)}
+\end{lemma}
+
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the closing sentence is the one plain form,
+% "The proof uses no cited fact.", where it read "in Lean core".
+\begin{proof}
+\uses{def:subsampling-setting}
+\leanok
+For $n \in \ZZ^2$ the sum $q^{-2}\sum_{r \in (\ZZ/q)^2}e^{2\pi i\langle n,r\rangle/q}$ is a product of
+two geometric sums of $q$-th roots of unity. It is $1$ when $n \in q\ZZ^2$ and $0$ otherwise. So
+\[
+  q^{-2}\sum_{r \in (\ZZ/q)^2}\widehat K\Bigl(\frac{\Theta + 2\pi r}{q}\Bigr)
+   = \sum_nK(n)e^{i\langle n,\Theta\rangle/q}\,q^{-2}\sum_re^{2\pi i\langle n,r\rangle/q}
+   = \sum_kK(qk)e^{i\langle k,\Theta\rangle} ,
+\]
+where the two sums may be exchanged because $\sum_n|K(n)| < \infty$ and the inner sum is finite. At
+$\Theta = 0$ this is the mass. Take $K = \kappa_t$. The class $r = 0$ contributes $m(\Theta/q)$ and
+the others $a(\Theta)$, and $m(0) = 1$. Dividing the transfer by the mass gives $\widehat S$. With
+$K = \kappa_t^{*\gamma}$, whose transfer is $m^\gamma$, the same computation gives
+$\widehat{S_\gamma}$. A shift of $\Theta$ by $2\pi e_i$ sends $(\Theta + 2\pi r)/q$ to
+$(\Theta + 2\pi(r + e_i))/q$, and $r \mapsto r + e_i$ permutes $(\ZZ/q)^2$. The summand depends on
+$r$ only through its class, since $m$ is $2\pi$-periodic. So the full sums are periodic. Their parts
+$m(\Theta/q)$ and $a(\Theta)$ are not, as the shift moves the class $r = 0$ into the alias sum.
+Finally $\tilde D$ is even, so $m$ is even, and $m((-\Theta + 2\pi r)/q) = m((\Theta + 2\pi(-r))/q)$,
+where $r \mapsto -r$ permutes the nonzero classes. So $a$ and $a_\gamma$ are even.
+
+The proof uses no cited fact.
+\end{proof}
+
+% draft: the facts about the symbols used in Appendix B, lines 1525-1527 (c_2 and the Taylor bound).
+% CHANGED (second blind review 2026-11-12, flags 14, 15): the two facts about the symbols, derived
+% inside the proof of prop:subsampling-discrepancy until now, are a lemma of its own, and the
+% one-sided Taylor bound of the cosine is cited from lem:cosine-bounds instead of being read from the
+% proof of prop:discrete-helmholtz(3); the label is new.
+% CHANGED (fidelity review, 2026-11-15, R65): the tag adds Pyramids.subsTildeD_aliasPt_ge,
+% D-tilde(theta_r) >= 8/(3q^2) at every nonzero class, which is what keeps the alias points off the
+% zeros of D-tilde; Y_q < infinity alone does not, since ofReal(1/0) = 0. The statement is unchanged.
+\begin{lemma}[two bounds on the symbols]
+\label{lem:subsampling-symbol-bounds}
+\lean{Pyramids.subsampling_symbol_bounds_1, Pyramids.subsampling_symbol_bounds_2,
+Pyramids.subsTildeD_aliasPt_ge}\leanok
+\uses{def:subsampling-setting, lem:nine-point-symbol, lem:cosine-bounds}
+In the setting of \ref{def:subsampling-setting}, for either stencil:
+\begin{enumerate}
+\item $c_2 = 4/\pi^2$ for the five-point and $c_2 = 8/(3\pi^2)$ for the nine-point stencil, so
+$\tilde D(\theta) \ge c_2|\theta|^2$ on $\Pi$, and $\mathbf{Y}_q < \infty$.
+\item $T(\theta) := |\theta|^2 - \tilde D(\theta)$ satisfies $0 \le T(\theta) \le |\theta|^4/12$ for
+every $\theta \in \RR^2$.
+\end{enumerate}
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing beyond \ref{lem:cosine-bounds} and Jordan's inequality, which
+the Lean reads from Mathlib. Machine-checked, Lean core, no ledger entry. \textbf{Hypotheses} (the
+node's, each with what its declarations require): $h > 0$: same in
+\texttt{subsampling\_symbol\_bounds\_1} and \texttt{\_2}, weaker in \texttt{subsTildeD\_aliasPt\_ge}
+($h \ne 0$); $q \ge 2$ an integer: same in \texttt{\_1}, absent from \texttt{\_2} (weaker), weaker in
+\texttt{subsTildeD\_aliasPt\_ge} ($q \ge 1$); $t > 0$: absent from all three (weaker), the symbols
+not depending on it; either stencil: same; (1) $\theta \in \Pi$: same; (2) $\theta \in \RR^2$: same.
+\texttt{subsTildeD\_aliasPt\_ge} requires $\Theta \in \Pi$ and $r$ a nonzero class in
+$\{0, \dots, q-1\}^2$, the range of the bound at the alias points in the proof.)}
+\end{lemma}
+
+% CHANGED (fifth blind pass, 2026-11-15, flags 1, 6): the lower bound 8/(3q^2) of the symbol at the
+% alias points is a labelled display, eq:subsampling-alias-symbol-lower, which the proofs of
+% prop:subsampling-discrepancy and prop:transfer-uniformly-close cite. The statement is unchanged:
+% its declaration subsampling_symbol_bounds_1 does not state the bound.
+% CHANGED (wave 1f, 2026-11-13): the checked route for the finiteness of Y_q. The symbol at an alias point is bounded below explicitly, by 8/(3q^2), from D-tilde >= (2/3)(g(theta_1) + g(theta_2)), Jordan's inequality and the periodicity of g, in place of a positive lower bound on the points at distance at least pi/q from 2 pi Z^2.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the closing sentence is the one plain form,
+% "The proof uses no cited fact.", where it read "in Lean core".
+\begin{proof}
+\uses{def:subsampling-setting, lem:nine-point-symbol, lem:cosine-bounds}
+\leanok
+With $g(x) := 2 - 2\cos x = 4\sin^2(x/2)$, the five-point symbol is
+$\Phi_5(\theta) = g(\theta_1) + g(\theta_2)$. By the second form of
+\ref{lem:nine-point-symbol}, the nine-point symbol is
+$\Phi_9(\theta) = \tfrac23(g(\theta_1) + g(\theta_2)) + \tfrac16(g(\theta_1 + \theta_2) +
+g(\theta_1 - \theta_2))$, which is also $\tfrac23(g(\theta_1) + g(\theta_2)) +
+\tfrac13(2 - 2\cos\theta_1\cos\theta_2)$.
+
+(1) Jordan's inequality $\sin y \ge 2y/\pi$ on $[0,\pi/2]$, a consequence of the concavity of
+$\sin$ there, gives $g(x) \ge 4x^2/\pi^2$ for $|x| \le \pi$. So $\Phi_5 \ge 4|\theta|^2/\pi^2$
+on $\Pi$, with equality at $(\pi, 0)$. As $2 - 2\cos\theta_1\cos\theta_2 \ge 0$,
+$\Phi_9 \ge \tfrac23\cdot4|\theta|^2/\pi^2 = 8|\theta|^2/(3\pi^2)$ on $\Pi$, with equality at
+$(\pi,\pi)$. In each case the constant bounds the quotient $\tilde D(\theta)/|\theta|^2$ from below
+on $\Pi \setminus \{0\}$ and is attained there, so it is the infimum $c_2$, and $c_2 > 0$.
+
+For the finiteness of $\mathbf{Y}_q$, note first that
+$\tilde D(\theta) \ge \tfrac23(g(\theta_1) + g(\theta_2))$ for both stencils, as $g \ge 0$ and
+$2 - 2\cos\theta_1\cos\theta_2 \ge 0$. Let $\Theta \in \Pi$ and $r \ne 0$ in
+$\{0, \dots, q-1\}^2$, and choose $j$ with $1 \le r_j \le q - 1$. Then
+$x := (\Theta_j + 2\pi r_j)/q$ lies in $[\pi/q, 2\pi - \pi/q]$. If $x \le \pi$, then
+$g(x) \ge 4x^2/\pi^2 \ge 4/q^2$. If $x > \pi$, then $g(x) = g(x - 2\pi)$, where
+$|x - 2\pi| = 2\pi - x$ lies in $[\pi/q, \pi]$, and the same bound holds. So
+\begin{equation}
+\label{eq:subsampling-alias-symbol-lower}
+  \tilde D\bigl((\Theta + 2\pi r)/q\bigr) \ge \frac23\cdot\frac{4}{q^2} = \frac{8}{3q^2}
+  \qquad \bigl(\Theta \in \Pi,\ r \in \{0, \dots, q-1\}^2 \setminus \{0\}\bigr) .
+\end{equation}
+Each of the $q^2 - 1$ terms of
+the sum that defines $\mathbf{Y}_q$ is then at most $3q^2/8$, uniformly in $\Theta \in \Pi$, and
+$\mathbf{Y}_q \le 3q^2(q^2 - 1)/8 < \infty$.
+
+(2) By \ref{lem:cosine-bounds}, $0 \le x^2 - g(x) \le x^4/12$ for every real $x$. The five-point symbol is the sum of $g$ at $\theta_1, \theta_2$, and the nine-point symbol the sum
+of $g$ at $\theta_1, \theta_2, \theta_1 \pm \theta_2$ with the positive weights
+$\tfrac23, \tfrac23, \tfrac16, \tfrac16$. The weighted sums of the squares of the arguments are
+$|\theta|^2$ for both stencils, as $(\theta_1 + \theta_2)^2 + (\theta_1 - \theta_2)^2 =
+2|\theta|^2$. The weighted sums of the fourth powers are $\theta_1^4 + \theta_2^4 \le |\theta|^4$
+and $\tfrac23(\theta_1^4 + \theta_2^4) + \tfrac16((\theta_1+\theta_2)^4 + (\theta_1-\theta_2)^4) =
+|\theta|^4$, by $(\theta_1+\theta_2)^4 + (\theta_1-\theta_2)^4 = 2\theta_1^4 + 12\theta_1^2\theta_2^2
++ 2\theta_2^4$. Applying the bound on $x^2 - g(x)$ term by term gives $0 \le T(\theta) \le |\theta|^4/12$.
+
+The proof uses no cited fact. Jordan's inequality is read from Mathlib.
+\end{proof}
+
+% draft: Proposition 6.7 (section 6.4), lines 1155-1164, with the proofs of clauses (2)-(4) from
+% Appendix B, lines 1525-1535. Refereed blind (records/pyramids/REFEREE-stencil.md, as STENCIL.md
+% Prop. 3); the draft is the fixed version (findings 5, 6 and 12 landed in Appendix B).
+% CHANGED: renamed lambda := q rho to rho_q, and the floor ell_q to xi_q (ell is log q, defined
+% once in chapter 2).
+% CHANGED: clause (4)'s "this order is exact among members of index gamma" written out as the bound
+% its proof gives, a positive lower limit of the sup distance over all ranges.
+% CHANGED (blind review 2026-11-12, flag 7): clause (2)'s last sentence said the discrepancy has
+% "order exactly rho^2 ... whichever member is chosen", which is wrong for the members of index
+% >= 2, at distance of order 1. It now says that no member of any index or range is closer than order
+% rho^2, and that members of index 1 attain that order.
+% CHANGED (fifth blind pass, 2026-11-15, flag 7): the Lean tag names subsampling_discrepancy_4_lower
+% too, the checked lower bound of (4), so that it matches the "Machine-checked" paragraph of the
+% proof, which now marks subsampling_discrepancy_3 and _4 as the skeleton's placeholders.
+% CHANGED (fifth blind pass, 2026-11-15, flag 10): the status line reads "Cites nothing beyond the
+% nodes it uses"; the proof uses four lemmas of this chapter.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the consequence that closed clause (2) ("So
+% no coarse member ... no choice of range or index improves it"), which clauses (1) and (2) give,
+% moves out of the statement to the paragraph after the proof. No claim changes.
+\begin{proposition}[the subsampling discrepancy]
+\label{prop:subsampling-discrepancy}
+\lean{Pyramids.subsampling_discrepancy_1, Pyramids.subsampling_discrepancy_2,
+Pyramids.subsampling_discrepancy_3, Pyramids.subsampling_discrepancy_4,
+Pyramids.subsampling_discrepancy_4_lower}
+\notready
+\uses{def:subsampling-setting, prop:discrete-helmholtz, prop:nine-point-family}
+In the setting of \ref{def:subsampling-setting}, with either stencil, let $\kappa'_t$ be the coarse
+member of the same range $t' = t$.
+\begin{enumerate}
+\item \emph{(Sup norm, every $\rho$.)}
+$\sup_{\Theta \in \Pi}|\widehat S(\Theta) - \widehat{\kappa'_t}(\Theta)| \le
+\rho^2\bigl(\mathbf{Y}_q + q^2/(12c_2^2)\bigr)$.
+\item \emph{(Lower bound.)} For the nearest member of index $1$,
+\[
+  \liminf_{\rho \to 0}\ \rho^{-2}\inf_{t' > 0}\sup_{\Theta \in \Pi}
+   |\widehat S(\Theta) - \widehat{\kappa'_{t'}}(\Theta)| \ge \xi_q > 0 ,
+\]
+where $\xi_q := Y_0 - (q^2-1)/12$ for the nine-point and $\xi_q := Y_0 - (q^2-1)/24$ for the
+five-point stencil. A member of index $\gamma' \ge 2$, of any range, is at sup distance at least
+$0.02$ from $S$ for all small $\rho$.
+\item \emph{(Total variation, index $1$.)} There is $C = C(q)$ with
+$\mathrm{TV}(S, \kappa'_t) \le C\rho^2(1 + \log^+(1/\rho))$ for the five-point and
+$\mathrm{TV}(S, \kappa'_t) \le C\rho^2$ for the nine-point stencil.
+\item \emph{(Index $\gamma \ge 2$.)} For the subsample of $\kappa_t^{*\gamma}$ against
+$\kappa_t'^{*\gamma}$, $\mathrm{TV}(S_\gamma, \kappa'^{*\gamma}_t) \le C(q,\gamma)\rho^2$ for both
+stencils. This order is exact among members of index $\gamma$:
+$\liminf_{\rho \to 0}\rho^{-2}\inf_{t' > 0}\sup_\Theta|\widehat{S_\gamma} -
+(\widehat{\kappa'_{t'}})^\gamma| > 0$.
+\end{enumerate}
+% CHANGED (wave 3b, 2026-11-15): "Not formalized" is replaced by the state of the formalization.
+% CHANGED (2026-11-15, the author's decision, adr/0006): the bounds in total variation stay on paper.
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing beyond the nodes it uses: Taylor bounds, Fourier series on the
+torus and integration by parts. Clauses (1) and (2) and the lower bound of (4) are machine-checked, in Lean core; the bounds
+in total variation, (3) and the upper bound of (4), are proved here on paper only, by the author's
+decision (\texttt{adr/0006}). The declarations
+\texttt{subsampling\_discrepancy\_3} and \texttt{subsampling\_discrepancy\_4}, also named by the
+node, are placeholders: the statements of (3) and of (4) typed in the skeleton, which keep
+\texttt{sorry}. \textbf{Left}, and why the node is not yet marked proved: the bounds in total
+variation, priced at about 1700--2400 lines. They need the kernels as Fourier coefficients of the
+periodic symbols, the splitting, and the case $\rho_q > 1$ (about 250--350); the cutoffs $\chi$,
+$\psi_0$, $\psi$ and the dyadic partition with their derivative bounds (about 300--400); the
+derivative bounds of order at most $3$ for $V_i$, the reciprocals, $W$ and the quotient, on
+$|\Theta| < 3$ (about 600--800); the term away from the origin, a $C^3$ periodic function whose
+coefficients are bounded by integration by parts on the whole torus, which
+Lemma~\ref{lem:dyadic-coefficient-bound} does not cover (about 250--350); and the radial split of
+the nine-point stencil with the products of clause (4) (about 300--500). \textbf{Not claimed}: a lower bound with the logarithm for the five-point
+stencil in (3). The logarithm is an upper bound, and its predicted leading term is a computation
+and a measurement, reported after the proof. \textbf{Hypotheses} (the node's, each with what its
+checked declarations \texttt{subsampling\_discrepancy\_1}, \texttt{\_2} and \texttt{\_4\_lower}
+require): either stencil: same; $q \ge 2$ an integer: same; $h > 0$: same; $t > 0$: same in
+\texttt{\_1}, and in \texttt{\_2} and \texttt{\_4\_lower} absent as a hypothesis, $t$ being $h/\rho$
+with $\rho \to 0$ from above at fixed $h$, the limit of the statement; $t' = t$ in (1): same; (2)
+$t' > 0$ and $\gamma' \ge 2$: same; (4) $\gamma \ge 2$ and $t' > 0$: same; $\Theta \in \Pi$: same. Clause (3) and
+the upper bound of (4) have no checked declaration.)}
+\end{proposition}
+
+% CHANGED: rewritten beyond transcription in four places, each a step the draft leaves to the
+% reader: the alias formula and the two facts about the symbols (c_2, the Taylor bound) are
+% derived; the expansion (B.1) is derived term by term; the dyadic lemma is a separate node with a
+% complete proof; the dyadic partition of unity and the periodicity of the outer term are written
+% out.
+% CHANGED (blind review 2026-11-12, flags 4-6, 16, 17, 20, 25, 26): only the full alias sum is
+% periodic; in clause (3) the reciprocal bound comes before the split, chi a is bounded directly by
+% the dyadic lemma at a fixed radius, and the l^1 norm of the whole difference is bounded by the
+% triangle inequality; clause (4)'s upper bound reruns the three-term split with its derivative
+% bounds; the lattice index is k, the function log(4e^x - 3) is Phi and the angular coefficient is
+% alpha_phi.
+% CHANGED (second blind review 2026-11-12): the alias formula and the two facts about the symbols
+% move to lem:subsampling-alias and lem:subsampling-symbol-bounds (flags 14, 15); the index gamma' >= 2
+% part of clause (2) is rewritten with a comparison of exponents uniform in eta' and gamma' (flag 1);
+% the bound on |eta| is eta_0, the remainder of the nine-point bound is E, the angular coefficient is
+% zeta_phi and a generic function is f (flag 6).
+% CHANGED (fifth blind pass, 2026-11-15, flags 6, 8, 9): the bound D-tilde(theta_r) >= b_q is cited
+% from the labelled display eq:subsampling-alias-symbol-lower, in clause (2) and in the lower bound
+% of (4), where it read "the proof of" the lemma or nothing; the colliding names are renamed (in
+% clause (2) the generic numbers r, P, P_pm of the second-difference bound are y, Z, Z_pm, the
+% threshold k is k-bar, and v, P of the coefficient are z, P_e; the quotient Q of clauses (3)-(4)
+% is calligraphic Q; the constant c of the lower bound of (4) is c_gamma); the reciprocal bound
+% says that a third derivative of V_i is bounded by CM^{-1} because M <= 3.
+\begin{proof}
+\uses{def:subsampling-setting, lem:subsampling-alias, lem:subsampling-symbol-bounds, lem:cosine-bounds, lem:dyadic-coefficient-bound}
+The alias formula for $\widehat S$ and $\widehat{S_\gamma}$, with $a$, $a_\gamma$ and
+$\theta_r := (\Theta + 2\pi r)/q$, is \ref{lem:subsampling-alias}. The values of $c_2$, the
+finiteness of $\mathbf{Y}_q$ and the bound $0 \le T \le |\theta|^4/12$ on
+$T(\theta) := |\theta|^2 - \tilde D(\theta)$ are \ref{lem:subsampling-symbol-bounds}.
+
+\emph{Clause (1).} As $0 \le m \le 1$ and $a \ge 0$,
+$|\widehat S - m(\Theta/q)| = |a(\Theta) - a(0)m(\Theta/q)|/(1 + a(0)) \le \max(a(\Theta), a(0))$,
+and $a(\Theta) = \sum_{r \ne 0}\rho^2/(\rho^2 + \tilde D(\theta_r)) \le \rho^2\mathbf{Y}_q$. Next, as $\widehat{\kappa'_t}(\Theta) =
+\rho_q^2/(\rho_q^2 + \tilde D(\Theta))$,
+\[
+  m(\Theta/q) - \widehat{\kappa'_t}(\Theta)
+   = \frac{\rho^2\,W(\Theta)}{(\rho^2 + \tilde D(\Theta/q))(q^2\rho^2 + \tilde D(\Theta))} , \qquad
+  W(\Theta) := \tilde D(\Theta) - q^2\tilde D(\Theta/q) .
+\]
+Here $W = q^2T(\Theta/q) - T(\Theta)$ is the difference of two numbers in $[0, |\Theta|^4/12]$, so
+$|W| \le |\Theta|^4/12$. The denominator is at least
+$\tilde D(\Theta/q)\tilde D(\Theta) \ge c_2^2|\Theta|^4/q^2$, which gives the bound
+$\rho^2q^2/(12c_2^2)$ for this term, and clause (1).
+
+% CHANGED (wave 3b, 2026-11-15): clause (2) is rewritten to the checked route. The expansion in
+% (s, phi, eta) with O-terms, uniform on compact sets, is replaced by one-sided bounds with explicit
+% constants at two test points on one ray. For index gamma' >= 2 the two points and the constant
+% 0.02 are kept, and the comparison through the concavity of log(1 + u) and of log(4e^x - 3) is
+% replaced by the convexity of y^beta, beta = gamma'/2.
+\emph{Clause (2), the test points.} Let $e := (1, 1)$ and $c_e := 2$ for the five-point stencil,
+and $e := (1, 0)$ and $c_e := 1$ for the nine-point stencil. Then $\tilde D(ye) = c_eg(y)$ and
+$|ye|^2 = c_ey^2$ for real $y$, and $\xi_q = Y_0 - (q^2-1)/(12c_e)$. The coarse member of range
+$t'$ has the transfer $x/(x + \tilde D(\Theta))$ with $x := \rho'^2 = (qh/t')^2$. It increases with
+$x$ and decreases with $\tilde D(\Theta)$. By \ref{lem:cosine-bounds},
+\[
+  y^2 - \frac{y^4}{12} \le g(y) \le y^2 , \qquad g(y) \le y^2 - \frac{y^4}{12} + \frac{y^6}{360} .
+\]
+Let $w \ge 0$ with $\rho_qw \le 1$, put $\Theta_w := \rho_qwe \in \Pi$ and $\sigma := c_ew^2$. Then
+$m(\Theta_w/q) = \rho^2/(\rho^2 + c_eg(\rho w))$ and
+\[
+  m(\Theta_w/q) - \frac{1}{1 + \sigma}
+   = \frac{c_e(\rho^2w^2 - g(\rho w))}{(\rho^2 + c_eg(\rho w))(1 + \sigma)} ,
+\]
+where the denominator lies between $\rho^2$ and $\rho^2(1 + \sigma)^2$. So
+\begin{equation}
+\label{eq:subsampling-m-test}
+  \frac{1}{1 + \sigma} + \rho^2\frac{c_ew^4}{12(1 + \sigma)^2} - \rho^4\frac{c_ew^6}{360}
+   \le m(\Theta_w/q) \le \frac{1}{1 + \sigma} + \rho^2\frac{c_ew^4}{12} .
+\end{equation}
+
+\emph{Clause (2), the alias sum near $0$.} Put $b_q := 8/(3q^2)$. For $\Theta \in \Pi$ and
+$r \ne 0$, $\tilde D(\theta_r) \ge b_q$, by (\ref{eq:subsampling-alias-symbol-lower}) in the proof
+of \ref{lem:subsampling-symbol-bounds}(1). As
+$\rho^2/(\rho^2 + D) = \rho^2/D - \rho^4/(D(\rho^2 + D))$ and the sum has fewer than $q^2$ terms,
+\[
+  \rho^2Y_0 - \rho^4q^2/b_q^2 \le a(0) \le \rho^2Y_0 .
+\]
+The function $a$ is even (\ref{lem:subsampling-alias}) and $\theta_r(\pm\Theta) = \theta_r(0) \pm
+\Theta/q$, so $a(\Theta) - a(0)$ is half the sum over $r \ne 0$ of the second differences
+$m(\theta_r(0) + v) + m(\theta_r(0) - v) - 2m(\theta_r(0))$, $v := \Theta/q$. For numbers
+$Z, Z_\pm \ge b > 0$ and $y > 0$,
+\[
+  \Bigl|\frac{y}{y + Z_+} + \frac{y}{y + Z_-} - \frac{2y}{y + Z}\Bigr|
+   \le y\Bigl(\frac{|Z_+ + Z_- - 2Z|}{b^2} + \frac{2|Z_+ - Z|\,|Z_- - Z|}{b^3}\Bigr) ,
+\]
+and $|g'| \le 2$, $|g''| \le 2$ give $|\tilde D(x + v) - \tilde D(x)| \le 2(|v_1| + |v_2|)$ and
+$|\tilde D(x + v) + \tilde D(x - v) - 2\tilde D(x)| \le 2|v|^2$. With $(|v_1| + |v_2|)^2 \le 2|v|^2$
+each second difference is at most $\rho^2(2/b_q^2 + 16/b_q^3)|\Theta|^2/q^2$, and
+\[
+  |a(\Theta) - a(0)| \le \rho^2C_a|\Theta|^2 \quad (\Theta \in \Pi) , \qquad
+  C_a := 1/b_q^2 + 8/b_q^3 .
+\]
+For $0 \le m \le 1$, $a_0 \ge 0$ and $a \ge a_0 - E$,
+\[
+  \frac{m + a}{1 + a_0} = m + \frac{a - a_0m}{1 + a_0} \ge m + a_0(1 - m) - a_0^2 - E ,
+\]
+as $1/(1 + a_0) \ge 1 - a_0$. With $m = m(\Theta_w/q)$, $a_0 = a(0)$,
+$E = \rho^2C_a|\Theta_w|^2 = \rho^4C_ac_eq^2w^2$ and (\ref{eq:subsampling-m-test}),
+\begin{equation}
+\label{eq:subsampling-S-test}
+  \widehat S(\Theta_w) \ge \frac{1}{1 + \sigma}
+   + \rho^2\Bigl(\frac{c_ew^4}{12(1 + \sigma)^2} + Y_0\frac{\sigma}{1 + \sigma}\Bigr) - C_S\rho^4 ,
+\end{equation}
+with $C_S := c_ew^6/360 + Y_0c_ew^4/12 + q^2/b_q^2 + Y_0^2 + C_ac_eq^2w^2$.
+
+\emph{Clause (2), the bound for index $1$.} Fix $\epsilon > 0$ and put
+\[
+  B := \mathbf{Y}_q + \xi_q + \frac{c_e}{12} , \qquad \eta := \frac{2(1 + c_e)^2B}{c_e} , \qquad
+  w := 1 + \frac{2(Y_0 + \eta)}{\epsilon} , \qquad
+  C_\kappa := \sigma^2\Bigl(\eta + \frac{q^2w^2}{12}\Bigr)\frac{q^2w^2}{12} .
+\]
+Let $\rho \le \rho_0 := \min\bigl(1, 1/(qw), c_e/(2(1 + c_e)B), \epsilon/(2(C_S + C_\kappa))\bigr)$,
+and take a member of index $1$, with $x > 0$.
+
+The first point is $\Theta_1 = \rho_qe$. If the member is at distance at least $\xi_q\rho^2$ from
+$S$ there, there is nothing to prove. Otherwise, by the first estimate of clause (1) and
+(\ref{eq:subsampling-m-test}) at $w = 1$, its transfer at $\Theta_1$ is below
+$m(\Theta_1/q) + \rho^2\mathbf{Y}_q + \xi_q\rho^2 \le \bar k := 1/(1 + c_e) + B\rho^2$. As
+$g(\rho_q) \le \rho_q^2$, this gives $x/(x + c_e\rho_q^2) \le \bar k$, that is
+$(1 - \bar k)x \le \bar kc_e\rho_q^2$. Now $B\rho^2 \le c_e/(2(1 + c_e))$, so
+$1 - \bar k \ge c_e/(2(1 + c_e))$, and
+$\bar kc_e = (1 - \bar k) + (1 + c_e)B\rho^2 \le (1 - \bar k)(1 + \eta\rho^2)$. Hence
+\[
+  x \le \rho_q^2(1 + \eta\rho^2) .
+\]
+
+The second point is $\Theta_w$, in $\Pi$ as $\rho_qw \le 1$. Put $\tau := \rho_q^2w^2/12 \le 1$
+and $\delta := \eta\rho^2$. As $g(\rho_qw) \ge \rho_q^2w^2(1 - \tau)$, the member's transfer at
+$\Theta_w$ is at most its value at $x = \rho_q^2(1 + \delta)$ and
+$\tilde D = c_e\rho_q^2w^2(1 - \tau)$, which is $(1 + \delta)/(1 + \delta + \sigma(1 - \tau))$, and
+\[
+  \frac{1 + \delta}{1 + \delta + \sigma(1 - \tau)} - \frac{1}{1 + \sigma}
+   = \frac{\sigma(\delta + \tau)}{(1 + \delta + \sigma(1 - \tau))(1 + \sigma)}
+   \le \frac{\sigma(\delta + \tau)}{(1 + \sigma)^2} + \sigma^2(\delta + \tau)\tau .
+\]
+Here $\delta + \tau = \rho^2(\eta + q^2w^2/12)$, so the member's transfer at $\Theta_w$ is at most
+\[
+  \frac{1}{1 + \sigma} + \rho^2\frac{\sigma(\eta + q^2w^2/12)}{(1 + \sigma)^2} + C_\kappa\rho^4 .
+\]
+Subtract this from (\ref{eq:subsampling-S-test}). With $z := 1/(1 + \sigma)$ and
+$P_e := (q^2-1)/(12c_e)$ the coefficient of $\rho^2$ in the difference is
+\[
+  Y_0(1 - z) - P_e(1 - z)^2 - \eta(1 - z)z \ge Y_0 - P_e - (Y_0 + \eta)z = \xi_q - (Y_0 + \eta)z
+   \ge \xi_q - \frac{\epsilon}{2} ,
+\]
+since $zw \le 1$, as $w \le 1 + c_ew^2$, and $Y_0 + \eta \le \epsilon w/2$. As
+$\rho^4(C_S + C_\kappa) \le \rho^2\epsilon/2$,
+\[
+  \widehat S(\Theta_w) - \widehat{\kappa'_{t'}}(\Theta_w) \ge (\xi_q - \epsilon)\rho^2 .
+\]
+So for $\rho \le \rho_0(\epsilon)$ every member of index $1$ is at sup distance at least
+$(\xi_q - \epsilon)\rho^2$ from $S$, which is the lower limit of the statement. Positivity:
+$\tilde D \le 8$ for both stencils gives $Y_0 \ge (q^2-1)/8$, above $(q^2-1)/(12c_e)$.
+
+\emph{Clause (2), index $\gamma' \ge 2$.} The members are compared at the two points
+$\Theta_j := (\rho_qj, 0)$, $j \in \{1, 2\}$, where $\tilde D(\Theta_j) = g(\rho_qj)$ and
+$\tilde D(\Theta_j/q) = g(\rho j)$ for both stencils. Let
+$\rho \le \min\bigl(1, 1/(200(\mathbf{Y}_q + \tfrac43)), 3/(200q^2)\bigr)$, so that
+$\rho^2(\mathbf{Y}_q + \tfrac43) \le 1/200$, $\rho_q^2 \le 3/200$ and $\Theta_j \in \Pi$.
+
+The subsample at $\Theta_j$. By the first estimate of clause (1) and the bounds on $g$, as in
+(\ref{eq:subsampling-m-test}) with $c_e = 1$ and $w = j$,
+\[
+  \Bigl|\widehat S(\Theta_j) - \frac{1}{1 + j^2}\Bigr| \le \rho^2\Bigl(\mathbf{Y}_q + \frac{j^4}{12}\Bigr)
+   \le \frac{1}{200} \qquad (j = 1, 2) .
+\]
+
+The member at the two points. Take a member of index $n \ge 2$ with $x > 0$ and put
+$u := g(\rho_q)/x \ge 0$, so that its transfer at $\Theta_1$ is $(1 + u)^{-n}$. As
+$g(2\rho_q) \ge 4\rho_q^2 - \tfrac43\rho_q^4 \ge 3.98\rho_q^2 \ge 3.98\,g(\rho_q)$, its transfer at
+$\Theta_2$ is at most $(1 + 3.98u)^{-n}$. For $\beta \ge 1$, $c \ge 1$ and $u \ge 0$ the convexity of
+$y \mapsto y^\beta$ on $[0, \infty)$, read at $1 + u = (1 - \tfrac1c)\cdot1 + \tfrac1c(1 + cu)$, gives
+\[
+  (1 + cu)^\beta \ge 1 + c\bigl((1 + u)^\beta - 1\bigr) .
+\]
+
+The comparison. Suppose the member is at distance below $0.02$ from $S$ at $\Theta_1$. Then
+$(1 + u)^{-n} < \tfrac12 + \tfrac1{200} + 0.02 = 0.525$, so $(1 + u)^n \ge 1.9$ and
+$(1 + u)^{n/2} \ge 1.378$. By the convexity inequality with $\beta = n/2$ and $c = 3.98$,
+$(1 + 3.98u)^{n/2} \ge 1 + 3.98\cdot0.378 > 2.504$, so $(1 + 3.98u)^n \ge 6.27$. The member's
+transfer at $\Theta_2$ is therefore at most $1/6.27 < 0.16$, while
+$\widehat S(\Theta_2) \ge \tfrac15 - \tfrac1{200} = 0.195$. The distance there is above $0.02$. So
+for these $\rho$ every member of index $\gamma' \ge 2$, of every range, is at sup distance at least
+$0.02$ from $S$. With the bound for index $1$ at $\epsilon = \xi_q/2$, every member of every index
+and range is at sup distance at least $\min(\xi_q/2, 1/50)\rho^2$ from $S$ for all small $\rho$.
+
+\emph{Clause (3), the setting.} For $\rho_q > 1$, that is $\rho > 1/q$, the bound is trivial:
+$\mathrm{TV} \le 1 \le q^2\rho^2$. So let $\rho_q \le 1$. Each term below is a function on $\Pi$,
+extended periodically, and its kernel on $\ZZ^2$ is its sequence of Fourier coefficients. The
+$\ell^1$ norm of the kernel of $\widehat S - \widehat{\kappa'_t}$ is $2\,\mathrm{TV}(S, \kappa'_t)$.
+By the triangle inequality it is at most the sum of the $\ell^1$ norms of the kernels of the terms
+of any splitting.
+
+\emph{Clause (3), the reciprocal bound.} Put $V_1 := q^2\tilde D(\Theta/q)$ and
+$V_2 := \tilde D(\Theta)$, and let $M(\Theta) := \max(|\Theta|, \rho_q)$. On $|\Theta| < 3$,
+$V_i \ge c_2|\Theta|^2$, $|\partial^\beta V_i| \le C|\Theta|^{2-|\beta|}$ for $|\beta| \le 2$, and
+$|\partial^\beta V_i| \le C$ for $|\beta| = 3$. A derivative of order $k$ of $(\rho_q^2 + V_i)^{-1}$
+is a sum of terms $\prod_l\partial^{\beta_l}V_i/(\rho_q^2 + V_i)^{1+p}$ with $p$ factors and
+$\sum_l|\beta_l| = k$, and $\rho_q^2 + V_i \ge c_2M^2$. Each factor is at most
+$CM^{2 - |\beta_l|}$: for $|\beta_l| \le 2$ as $|\Theta| \le M$, and for $|\beta_l| = 3$ as
+$M \le 3$, since $|\Theta| < 3$ and $\rho_q \le 1$, so that $C \le 3CM^{-1}$. Each term is
+therefore at most $CM^{2p - k}/M^{2 + 2p}$, so
+\[
+  |\partial^\alpha(\rho_q^2 + V_i)^{-1}| \le CM^{-2-|\alpha|} \qquad (|\alpha| \le 3) .
+\]
+In particular $m(\Theta/q) = \rho_q^2/(\rho_q^2 + V_1)$ and $\widehat{\kappa'_t}(\Theta) =
+\rho_q^2/(\rho_q^2 + V_2)$ obey $|\partial^\alpha f| \le C(\rho_q/M)^2M^{-|\alpha|}$.
+
+\emph{Clause (3), the partition.} Fix a smooth radial cutoff $\chi$, equal to $1$ on
+$|\Theta| \le 1$ and supported in $|\Theta| < 3$. Fix $\psi_0$ smooth radial, equal to $1$ on
+$|\Theta| \le 1$ and supported in $|\Theta| < 2$, and put $\psi(\Theta) := \psi_0(\Theta) -
+\psi_0(2\Theta)$, supported in $\tfrac12 \le |\Theta| \le 2$. With $J$ the least integer with
+$2^J\rho_q \ge 3$,
+\[
+  \chi = \chi\,\psi_0(\Theta/\rho_q) + \sum_{j=1}^J\chi\,\psi(\Theta/(2^j\rho_q)) ,
+\]
+since the sum telescopes to $\chi\,\psi_0(\Theta/(2^J\rho_q))$, which is $\chi$. The $j$-th piece is
+supported in $|\Theta| \le 2\cdot2^j\rho_q$ and in $|\Theta| < 3$, its derivatives of order at most
+$3$ are bounded by $C(2^j\rho_q)^{-|\alpha|}$, and there are $J + 1 \le C(1 + \log^+(1/\rho))$ pieces.
+On the support of the $j$-th piece, $M \ge 2^{j-1}\rho_q$. A function $f$ with
+$|\partial^\alpha f| \le A_jM^{-|\alpha|}$ there, for $|\alpha| \le 3$, therefore gives a product with
+that piece to which \ref{lem:dyadic-coefficient-bound} applies at $\epsilon = 2^j\rho_q \le 6$, with
+constant $CA_j$, by the Leibniz rule.
+
+\emph{Clause (3), the split.} Write $\widehat S - \widehat{\kappa'_t} = (1-\chi)(\widehat S -
+\widehat{\kappa'_t}) + \chi(\widehat S - m(\Theta/q)) + \chi(m(\Theta/q) - \widehat{\kappa'_t})$.
+
+The first term is a smooth $2\pi$-periodic function, since $\widehat S$ and $\widehat{\kappa'_t}$
+are periodic and $\chi$ vanishes near the boundary of $\Pi$. On the support of $1 - \chi$ in $\Pi$,
+and on a neighbourhood of it, every argument at which $m$ or $\widehat{\kappa'_t}$ is evaluated in
+the full alias sum stays a fixed distance from $2\pi\ZZ^2$, where $\tilde D$ vanishes. So $\rho^{-2}$
+times the first term has derivatives of order at most $3$ bounded uniformly in $\rho \le 1/q$. A
+$C^3$ periodic function $f$ has Fourier coefficients bounded by
+$C\max_{|\alpha| \le 3}\sup|\partial^\alpha f|\,(1 + |k|)^{-3}$, which are summable on $\ZZ^2$. So the
+first term has $\ell^1$ norm $O(\rho^2)$.
+
+The second term is $(1 + a(0))^{-1}\bigl(\chi a(\Theta) - a(0)\chi m(\Theta/q)\bigr)$. For
+$|\Theta| < 3$ and $r \ne 0$ the points $\theta_r$ have a coordinate at distance at least
+$(2\pi - 3)/q$ from $2\pi\ZZ$. So on the support of $\chi$, $a$ is $\rho^2$ times a function whose
+derivatives of order at most $3$ are bounded uniformly in $\rho$. Then $\chi a$ satisfies the
+hypothesis of \ref{lem:dyadic-coefficient-bound} at the fixed radius $\epsilon = \tfrac32$ with
+$A = C\rho^2$, and its kernel has $\ell^1$ norm $O(\rho^2)$. Next $a(0) \le \rho^2\mathbf{Y}_q$, and
+$\chi m(\Theta/q)$ has a kernel of bounded $\ell^1$ norm: by the reciprocal bound, on the $j$-th
+piece it has $A_j \le C(\rho_q/(2^{j-1}\rho_q))^2 = C2^{-2j}$, which sums over $j$. So the second
+term has $\ell^1$ norm $O(\rho^2)$.
+
+The third term is $\chi$ times the difference displayed in clause (1), which reads
+$\rho^2q^2W/((\rho_q^2 + V_1)(\rho_q^2 + V_2))$. The function $W$ is analytic and vanishes to order
+four at $0$, so $|\partial^\alpha W| \le C|\Theta|^{4-|\alpha|}$ on the support of $\chi$. By the
+Leibniz rule and the reciprocal bound, the quotient
+$\mathcal{Q} := q^2W/((\rho_q^2 + V_1)(\rho_q^2 + V_2))$ has
+$|\partial^\alpha\mathcal{Q}| \le CM^{-|\alpha|}$, since $|\Theta| \le M$. It satisfies the hypothesis with
+$A_j \le C$ on every piece, and the $J + 1$ pieces give the bound $C\rho^2(1 + \log^+(1/\rho))$.
+This is the five-point bound.
+
+For the nine-point stencil the leading parts are radial: $W = -(1 - q^{-2})|\Theta|^4/12 +
+O(|\Theta|^6)$ and $V_i = |\Theta|^2 + O(|\Theta|^4)$, so the quotient is
+\[
+  -\frac{q^2-1}{12}\Bigl(1 - \frac{\rho_q^4 + 2\rho_q^2|\Theta|^2}{(\rho_q^2 + |\Theta|^2)^2}\Bigr)
+   + E(\Theta) ,
+\]
+with $W_0 := -(1 - q^{-2})|\Theta|^4/12$ the quartic part of $W$ and
+\[
+  E = \frac{q^2(W - W_0)}{(\rho_q^2 + V_1)(\rho_q^2 + V_2)}
+   + q^2W_0\Bigl[\frac{1}{(\rho_q^2 + V_1)(\rho_q^2 + V_2)} - \frac{1}{(\rho_q^2 + |\Theta|^2)^2}\Bigr] .
+\]
+Each term of $E$ obeys $|\partial^\alpha E| \le C|\Theta|^2M^{-|\alpha|}$, from
+$|\partial^\alpha(W - W_0)| \le C|\Theta|^{6-|\alpha|}$, the reciprocal bound, and
+$|\partial^\beta(V_i - |\Theta|^2)| \le C|\Theta|^{4-|\beta|}$ for $|\beta| \le 3$.
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C4): why the two derivative
+% bounds hold.
+These two bounds are Taylor's theorem. The functions $W - W_0$ and $V_i - |\Theta|^2$ are analytic,
+built from cosines, and even. The first vanishes at $0$ to order $6$, since $W_0$ is the quartic part
+of $W$, which has no quadratic part, and the second to order $4$. If $f$ is smooth and vanishes to
+order $k$ at $0$, then $\partial^\alpha f$ vanishes to order $k - |\alpha|$, and Taylor's formula with
+integral remainder along the segment from $0$ to $\Theta$ bounds it by $C|\Theta|^{k-|\alpha|}$ on
+$|\Theta| < 3$, with $C$ a multiple of the largest derivative of $f$ of order $k$ there. The constant times $\chi$ is one fixed
+kernel, of finite $\ell^1$ norm. The other two terms of the radial part,
+$\rho_q^4/(\rho_q^2 + |\Theta|^2)^2$ and $2\rho_q^2|\Theta|^2/(\rho_q^2 + |\Theta|^2)^2$, have
+$A_j \le C2^{-2j}$ on the $j$-th piece, and $E$ has $A_j \le C(2^j\rho_q)^2$. Both sum over $j$ to a
+bound independent of $\rho$, as $2^j\rho_q \le 6$. Multiplied by $\rho^2$, this is the nine-point
+bound.
+
+\emph{Clause (4), the upper bound.} Split as in clause (3):
+$\widehat{S_\gamma} - (\widehat{\kappa'_t})^\gamma = (1 - \chi)(\widehat{S_\gamma} -
+(\widehat{\kappa'_t})^\gamma) + \chi(\widehat{S_\gamma} - m(\Theta/q)^\gamma) +
+\chi(m(\Theta/q)^\gamma - (\widehat{\kappa'_t})^\gamma)$. The first term is bounded as there: away from
+$2\pi\ZZ^2$ every function in it is $\rho^2$ times a function with bounded derivatives.
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C4): the derivative bound written
+% out; it read "as m^gamma <= m", which bounds the values only.
+Indeed, at every argument $\theta$ at which $m$ or $\widehat{\kappa'_t}$ is evaluated there,
+$\tilde D(\theta) \ge b > 0$ with $b$ depending on $q$ only, so $m = \rho^2u$ with
+$u := (\rho^2 + \tilde D)^{-1}$, whose derivatives of order at most $3$ are bounded uniformly in
+$\rho \le 1$ by the quotient rule. By the product rule so are those of $u^\gamma$, and
+$m^\gamma = \rho^2\cdot\rho^{2(\gamma-1)}u^\gamma$ with $\rho^{2(\gamma-1)} \le 1$. The same holds for
+$\widehat{\kappa'_t} = \rho_q^2(\rho_q^2 + \tilde D)^{-1}$, with $\rho_q^2 = q^2\rho^2$. The second term is $(1 + a_\gamma(0))^{-1}(\chi a_\gamma(\Theta) -
+a_\gamma(0)\chi m(\Theta/q)^\gamma)$. Here $\chi a_\gamma$ satisfies the hypothesis of
+\ref{lem:dyadic-coefficient-bound} at $\epsilon = \tfrac32$ with $A = C\rho^{2\gamma}$,
+$a_\gamma(0) = O(\rho^{2\gamma})$, and $\chi m(\Theta/q)^\gamma$ has a kernel of bounded $\ell^1$ norm,
+with $A_j \le C2^{-2j\gamma}$ by the reciprocal bound and the Leibniz rule. The third term is
+$\chi\rho^2\mathcal{Q}\sum_{i=0}^{\gamma-1}m(\Theta/q)^i\,\widehat{\kappa'_t}(\Theta)^{\gamma-1-i}$,
+with $\mathcal{Q}$ as in clause (3). Each factor $m(\Theta/q)$ and $\widehat{\kappa'_t}$ obeys
+$|\partial^\alpha f| \le C(\rho_q/M)^2M^{-|\alpha|}$, so by the Leibniz rule each product of
+$\gamma - 1$ of them, and the sum, obey $|\partial^\alpha f| \le C(\rho_q/M)^{2(\gamma-1)}M^{-|\alpha|}$.
+With $|\partial^\alpha\mathcal{Q}| \le CM^{-|\alpha|}$, the product of $\mathcal{Q}$ and the sum
+satisfies the hypothesis on the $j$-th piece with $A_j \le C2^{-2j(\gamma-1)}$. That sums over $j$ for $\gamma \ge 2$, and the
+third term has $\ell^1$ norm at most $C\rho^2$, with no logarithm.
+
+% CHANGED (wave 3b, 2026-11-15): the lower bound of clause (4) is rewritten to the checked route.
+% The limit F(eta, s) of the expansion and the constant delta(q, gamma) obtained from it are
+% replaced by an elimination of the member's range between the two points (rho_q, 0), (2 rho_q, 0),
+% with the explicit constant c = (q^2 - 1)/(1000 5^(gamma - 1)).
+\emph{Clause (4), the lower bound.} Put $Q := q^2$, $b_q := 8/(3q^2)$,
+$c_\gamma := (Q - 1)/(1000\cdot5^{\gamma-1})$ and $K := Q/b_q^2$, and let
+$\rho \le \min\bigl(1, b_q, c_\gamma/K, 1/(2q), (Q - 1)/(4Q^2)\bigr)$. It is shown that every member of
+index $\gamma$, with $x := \rho'^2 > 0$, is at distance at least $c_\gamma\rho^2$ from $S_\gamma$ at one
+of the points $\Theta_j := (\rho_qj, 0)$, $j \in \{1, 2\}$, which lie in $\Pi$.
+
+As in clause (1), $|\widehat{S_\gamma}(\Theta) - m(\Theta/q)^\gamma| \le
+\max(a_\gamma(\Theta), a_\gamma(0))$ on $\Pi$. Each of the fewer than $q^2$ terms of $a_\gamma$ is
+at most $(\rho^2/b_q)^\gamma \le (\rho^2/b_q)^2$, as $\tilde D(\theta_r) \ge b_q$ by
+(\ref{eq:subsampling-alias-symbol-lower}), $\rho^2 \le b_q$ and $\gamma \ge 2$. So
+\[
+  |\widehat{S_\gamma}(\Theta) - m(\Theta/q)^\gamma| \le K\rho^4 \le c_\gamma\rho^2 \qquad (\Theta \in \Pi) .
+\]
+Suppose a member is at distance below $c_\gamma\rho^2$ from $S_\gamma$ at both points. Write
+$g_j := g(\rho j)$ and $G_j := g(\rho_qj)$, so that $m_j := m(\Theta_j/q) = \rho^2/(\rho^2 + g_j)$
+and the member's transfer at $\Theta_j$ is $\kappa_j^\gamma$ with $\kappa_j := x/(x + G_j)$. Then
+$|m_j^\gamma - \kappa_j^\gamma| \le 2c_\gamma\rho^2$. As $g_j \le \rho^2j^2$, $m_j \ge 1/(1 + j^2) \ge
+\tfrac15$, and $a^\gamma - b^\gamma = (a - b)\sum_{i<\gamma}a^ib^{\gamma-1-i}$ gives
+$|a^\gamma - b^\gamma| \ge |a - b|\,5^{1-\gamma}$ for $a \ge \tfrac15$ and $b \ge 0$. So
+\[
+  |m_j - \kappa_j| \le d := 2c_\gamma\,5^{\gamma-1}\rho^2 = \frac{(Q - 1)\rho^2}{500} \le \frac{1}{10} ,
+\]
+the last step by $Q\rho^2 \le 1$. Then $\kappa_j \ge \tfrac1{10}$, $m_j\kappa_j \ge \tfrac1{50}$,
+and the identity $m_j - \kappa_j = (G_j/x - g_j/\rho^2)\,m_j\kappa_j$ gives
+\[
+  \Bigl|\frac{G_j}{x} - \frac{g_j}{\rho^2}\Bigr| \le 50d = \frac{(Q - 1)\rho^2}{10} \qquad (j = 1, 2) .
+\]
+The range is eliminated between the two points:
+\[
+  g_2G_1 - g_1G_2 = \rho^2\Bigl[\Bigl(\frac{G_1}{x} - \frac{g_1}{\rho^2}\Bigr)G_2
+   - \Bigl(\frac{G_2}{x} - \frac{g_2}{\rho^2}\Bigr)G_1\Bigr]
+   \le \rho^2\cdot\frac{(Q - 1)\rho^2}{10}\,(4Q\rho^2 + Q\rho^2) = \frac{Q(Q - 1)\rho^6}{2} ,
+\]
+by $G_1 \le Q\rho^2$ and $G_2 \le 4Q\rho^2$. On the other hand the bounds on $g$ of clause (2), with
+$\alpha := \rho^2 \le 1$ and $Q\alpha \le 1$, are
+\[
+  g_1 \le \alpha - \frac{\alpha^2}{12} + \frac{\alpha^3}{360} , \quad
+  g_2 \ge 4\alpha - \frac{4\alpha^2}{3} , \quad
+  G_1 \ge Q\alpha - \frac{Q^2\alpha^2}{12} , \quad
+  G_2 \le 4Q\alpha - \frac{4Q^2\alpha^2}{3} + \frac{8Q^3\alpha^3}{45} ,
+\]
+and the product of the two lower bounds minus the product of the two upper bounds is
+\[
+  Q(Q - 1)\alpha^3 - Q^3\alpha^4 + \frac{37}{45}Q^3\alpha^4 - \frac{Q\alpha^4}{90}
+   + \Bigl(\frac{2Q^3}{135} + \frac{Q^2}{270}\Bigr)\alpha^5 - \frac{Q^3\alpha^6}{2025}
+   \ge Q(Q - 1)\alpha^3 - Q^3\alpha^4 ,
+\]
+as $Q\alpha^4 \le Q^3\alpha^4$ and $Q^3\alpha^6 \le Q^3\alpha^4$. So
+$g_2G_1 - g_1G_2 \ge Q(Q - 1)\alpha^3 - Q^3\alpha^4$. The two bounds give
+$Q - 1 \le 2Q^2\alpha$, against $4Q^2\alpha \le 4Q^2\rho \le Q - 1$ and $Q > 1$. So the sup
+distance is at least $c_\gamma\rho^2$ for every range, and half of it bounds the total variation from
+below.
+% CHANGED (the computation paper's writing session, 2026-11-16): the paragraph on the state of the
+% formalization and the price of what is left, which closed this proof since wave 3b, moved to the
+% node's status line: it is formalization status, not a step of the proof of record.
+\end{proof}
+
+% draft: the dyadic lemma inside Appendix B's proof of Proposition 6.7(3), line 1529, with its
+% two-sentence proof.
+% CHANGED: written as a separate lemma, the radius named epsilon (Lambda is the family of chapter 5
+% and a matrix in prop:separable-frame), the support placed inside the open square Pi so that the
+% integrations by parts have no boundary terms, and the proof written out with its constants.
+% CHANGED (blind review 2026-11-12, flag 16): the lattice index is k.
+\begin{lemma}[a dyadic bound for Fourier coefficients]
+\label{lem:dyadic-coefficient-bound}
+\lean{Pyramids.dyadic_coefficient_bound}\leanok
+Let $0 < \epsilon \le 6$, $A \ge 0$, and let $f \in C^3(\RR^2)$ be supported in
+$\{|\Theta| \le 2\epsilon\} \cap \{|\Theta| < 3\}$ with $|\partial^\alpha f| \le A\epsilon^{-|\alpha|}$
+for $|\alpha| \le 3$. Put $c_f(k) := (2\pi)^{-2}\int_\Pi f(\Theta)e^{-i\langle k,\Theta\rangle}d\Theta$
+for $k \in \ZZ^2$. Then $\sum_{k \in \ZZ^2}|c_f(k)| \le C_0A$ with $C_0$ an absolute constant.
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing: integration by parts along each axis and a telescoping sum.
+\textbf{Hypotheses} (the node's, each with what \texttt{dyadic\_coefficient\_bound} requires):
+$0 < \epsilon \le 6$: same; $A \ge 0$: same; $f \in C^3(\RR^2)$: same, complex-valued
+(\texttt{ContDiff} of order $3$ on $\RR^2 \to \CC$), which contains the real case; the support in
+$\{|\Theta| \le 2\epsilon\} \cap \{|\Theta| < 3\}$: same; $|\partial^\alpha f| \le
+A\epsilon^{-|\alpha|}$ for $|\alpha| \le 3$: same, required of the iterated derivatives along the
+coordinate directions in every order, which are the $\partial^\alpha$.)}
+\end{lemma}
+
+% CHANGED (wave 1b, 2026-11-13): the checked route. The integrations by parts run along a coordinate axis, after Fubini, instead of along k/|k|, and the sum over Z^2 is bounded through the larger coordinate and a telescoping sum instead of a comparison with an integral; the constant is C_0 = 120.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the closing sentence is the one plain form,
+% "The proof uses no cited fact.", where it read "in Lean core".
+\begin{proof}
+\leanok
+Put $b := \min(2\epsilon, 3)$, so that $b \le 2\epsilon$ and $b < \pi$. If $|\Theta_1| > b$ or
+$|\Theta_2| > b$, then $|\Theta| > 2\epsilon$ or $|\Theta| > 3$, so $f(\Theta) = 0$.
+
+First a bound on a line. A function $h$ on $[-\pi, \pi]$ that is bounded by $M$ and vanishes where
+$|x| > b$ has $|\int_{-\pi}^\pi h(x)\,dx| \le 2bM$. Let $g \in C^3(\RR)$ vanish where $|x| > b$,
+with $|g| \le M_0$ and $|g'''| \le M_3$, and let $k$ be an integer. Then
+$|\int_{-\pi}^\pi g(x)e^{-ikx}dx| \le 2bM_0$. If $k \ne 0$, the functions $g$, $g'$ and $g''$
+vanish on the open set $\{|x| > b\}$, which contains $\pm\pi$, and three integrations by parts,
+with $\frac{d}{dx}e^{-ikx} = -ike^{-ikx}$ and no boundary terms, give
+\[
+  \int_{-\pi}^\pi g(x)e^{-ikx}dx = (ik)^{-3}\int_{-\pi}^\pi g'''(x)e^{-ikx}dx , \qquad\text{so}\qquad
+  \Bigl|\int_{-\pi}^\pi g(x)e^{-ikx}dx\Bigr| \le \frac{2bM_3}{|k|^3} .
+\]
+
+By Fubini,
+$c_f(k) = (2\pi)^{-2}\int_{-\pi}^\pi e^{-ik_2\Theta_2}\bigl(\int_{-\pi}^\pi f(\Theta)
+e^{-ik_1\Theta_1}d\Theta_1\bigr)d\Theta_2$. The inner integral vanishes when $|\Theta_2| > b$. For
+fixed $\Theta_2$ the function $\Theta_1 \mapsto f(\Theta)$ is $C^3$, vanishes where
+$|\Theta_1| > b$, is bounded by $A$, and its third derivative $\partial_1^3f$ is bounded by
+$A\epsilon^{-3}$. The line bound for the inner integral and then for the outer one gives
+$|c_f(k)| \le (2\pi)^{-2}\cdot2b\cdot2bA$, and, if $k_1 \ne 0$,
+$|c_f(k)| \le (2\pi)^{-2}\cdot2b\cdot2bA\epsilon^{-3}|k_1|^{-3}$. As
+$(2\pi)^{-2}4b^2 \le 16\epsilon^2/36 \le \epsilon^2$, this is $|c_f(k)| \le A\epsilon^2$, and
+$|c_f(k)| \le A\epsilon^{-1}|k_1|^{-3}$ when $k_1 \ne 0$. Integrating first in $\Theta_2$ gives the
+same with $k_2$. With $m(0) := \epsilon^2$ and $m(n) := \min(\epsilon^2, \epsilon^{-1}|n|^{-3})$ for
+$n \ne 0$, therefore $|c_f(k)| \le Am(k_1)$ and $|c_f(k)| \le Am(k_2)$.
+
+Bound $|c_f(k)|$ by $Am(k_1)$ when $|k_2| \le |k_1|$ and by $Am(k_2)$ otherwise. For a fixed $n$
+there are $2|n| + 1$ integers of absolute value at most $|n|$, so
+$\sum_k|c_f(k)| \le 2A\sum_{n \in \ZZ}(2|n| + 1)m(n)$. Let $n \ge 1$ and $x := \epsilon n$. If
+$x \le 1$, then $nm(n) \le \epsilon x$ and $x(1 + x)^2 \le 4$. If $x \ge 1$, then
+$nm(n) \le \epsilon/x^2$ and $(1 + x)^2 \le 4x^2$. In both cases, as
+$1 + \epsilon(n - 1) \le 1 + x$,
+\[
+  n\,m(n) \le \frac{4\epsilon}{(1 + \epsilon(n - 1))(1 + \epsilon n)}
+   = 4\Bigl(\frac{1}{1 + \epsilon(n - 1)} - \frac{1}{1 + \epsilon n}\Bigr) ,
+\]
+and the sum over $n \ge 1$ telescopes to at most $4$. As $2n + 1 \le 3n$ for $n \ge 1$ and
+$m(-n) = m(n)$,
+$\sum_{n \in \ZZ}(2|n| + 1)m(n) \le \epsilon^2 + 2\cdot3\cdot4 \le 36 + 24 = 60$. Hence
+$\sum_k|c_f(k)| \le 120A$, the claim with $C_0 := 120$.
+
+The proof uses no cited fact.
+\end{proof}
+
+% draft: the comment after Proposition 6.7, line 1166. Prose: a reading of the proof's expansion,
+% and a computation and a measurement, labelled as such.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the first sentence, moved here from the
+% statement's clause (2).
+Clauses (1) and (2) together say that no coarse member, of any index and any range, is closer to
+$S$ than order $\rho^2$, and the members of index $1$ attain that order. The floor has a name. On the line $\tilde D(2\pi r/q) = 4\sin^2(\pi r/q)$, and
+\[
+  Y_0 = \sum_{r=1}^{q-1}\bigl(4\sin^2(\pi r/q)\bigr)^{-1} = (q^2-1)/12 .
+\]
+At the renormalized range the leading
+term of the expansion in the proof then vanishes identically: that is the exactness of
+Proposition~\ref{prop:helmholtz-subsampling}(1). In the plane the sum runs over $q^2 - 1$ alias
+points, $Y_0$ exceeds $(q^2-1)/12$, and the excess is the discrepancy. For the nine-point stencil,
+at the range with $\eta = (q^2-1)/12$ and for $|\Theta|$ small against $1$, the subsample is to
+order $\rho^2$ the coarse member with mass $\xi_q\rho^2$ moved to the origin. The five-point stencil
+adds an anisotropic term, which is why its $\xi_q$ has $/24$ where the nine-point's has $/12$. The
+logarithm in clause (3) is proved as an upper bound only. A computation of the leading term
+predicts $\mathrm{TV} \sim \tfrac{q^2-1}{12\pi}\rho^2\log(1/\rho)$ for the five-point stencil. The
+measured slope of $\mathrm{TV}/\rho^2$ against $\log(1/\rho)$ is $0.0845$ against the predicted
+$0.0796$ at $q = 2$, falling towards it.
+
+One subsample is one level. A pyramid composes them.
+
+% draft: the notation before Proposition 6.8, line 1168, written as a definition.
+% CHANGED: renamed lambda := q rho to rho_q; A_0 := delta_0 and the renormalization are written out;
+% the sampled level S_n is defined with its transfer by Poisson summation, which the proof uses.
+% CHANGED (blind review 2026-11-12, flag 19): the continuum transfer C_n is written \mathcal{C}_n,
+% apart from the constants C.
+% CHANGED (second blind review 2026-11-12, flags 3, 7): the sampled level S_n is renamed
+% \mathcal{S}_n (S_gamma is the subsample of def:subsampling-setting), and the annotation proves
+% that the samples are summable, which the renormalization and the Poisson form need.
+% CHANGED (fifth blind pass, 2026-11-15, flags 3, 4): the renormalization is shown defined, the
+% subsample having positive mass at the origin, which joins prop:discrete-helmholtz and
+% prop:nine-point-family to the uses; the annotation names the uniqueness of the transform and the
+% continuous representative that the reading of K_n as a mixture of Gaussians uses.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the argument that the renormalization is
+% defined (the weight 1 - p at the origin, the induction from A_0(0) = 1) moves out of the
+% definition to the paragraph after it; C_n is named as the transform of n consecutive octave steps
+% composed, the first of range t, where it read "the continuum level n", while a level elsewhere is
+% a knot kernel from scale 0. No claim changes.
+\begin{definition}[the computed and the continuum levels]
+\label{def:computed-pyramid-levels}
+\lean{Pyramids.computedLevel, Pyramids.continuumTransfer, Pyramids.continuumLevelKernel,
+Pyramids.sampledLevel}\leanok
+\uses{def:subsampling-setting, prop:discrete-helmholtz, prop:nine-point-family}
+In the setting of \ref{def:subsampling-setting}, with either stencil and $t > 0$, let
+$A_0 := \delta_0$ on $\ZZ^2$, and for $n \ge 1$ let $A_n$ be the renormalized subsample of
+$\kappa_t * A_{n-1}$: $n$ times over, convolve with the mask of ratio $\rho$ in the current grid's
+units, decimate by $q$, renormalize. $A_n$ is the array the algorithm produces at level $n$ from a
+unit impulse, read on $q^nh\ZZ^2$. For $n \ge 1$ and $\Theta \in \RR^2$ put
+\[
+  \mathcal{C}_n(\Theta) := \prod_{i=0}^{n-1}\Bigl(1 + \frac{|\Theta|^2}{\rho_q^2q^{2i}}\Bigr)^{-1} ,
+\]
+and $\mathcal{C}_0 := 1$. For $n \ge 1$ this is the transform of $n$ consecutive octave steps of
+the \Matern{} pyramid composed, the first of range $t$: the kernel with transform
+$\prod_{i<n}(1 + t^2q^{2i}|\omega|^2)^{-1}$, in the coarse variable $\Theta = q^nh\omega$. For
+$n \ge 2$ let $\mathcal{S}_n$ be that kernel sampled on $q^nh\ZZ^2$ and renormalized to mass one, a
+kernel on $\ZZ^2$. By Poisson summation its transfer is
+$\widehat{\mathcal{S}_n}(\Theta) = \sum_{k \in \ZZ^2}\mathcal{C}_n(\Theta + 2\pi k)\big/\sum_{k \in
+\ZZ^2}\mathcal{C}_n(2\pi k)$.
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C4): a sentence saying why Poisson
+% summation applies, which the definition stated without justification (the annotation gives the
+% checked route).
+Poisson summation applies, as for $n \ge 2$ the kernel is continuous, nonnegative and integrable,
+and the factors $i = 0, 1$ give $\mathcal{C}_n(\Theta) \le q^2\rho_q^4/|\Theta|^4$. So
+$\sum_k\mathcal{C}_n(\Theta + 2\pi k)$ converges absolutely and uniformly, to a continuous periodic
+function whose Fourier coefficients are, by integration term by term, the samples up to a constant
+factor. These are nonnegative, so they are summable by Fej\'er's theorem at $\Theta = 0$ and monotone
+convergence, and the periodization is the sum of its Fourier series.
+% CHANGED (wave 3b, 2026-11-15): the claims of the annotation are machine-checked
+% (sampledLevel_summable_poisson, tagged on prop:transfer-uniformly-close), and the annotation
+% follows the checked route: the kernel as a mixture of Gaussians and Jacobi's formula for each
+% Gaussian. The old route read the samples as Fourier coefficients of the periodization, their
+% positivity from the same mixture, and their summability from Fejer's theorem and monotone
+% convergence.
+\statusT\quad\emph{(A definition. For $n \ge 2$ its claims are proved as follows, and are
+machine-checked with Proposition~\ref{prop:transfer-uniformly-close}, whose proof reads them first.
+Write $K_n$ for the kernel of the $n$ steps and $L := q^nh$. Each factor is a Laplace
+transform, $(1 + b|\omega|^2)^{-1} = \int_0^\infty e^{-u}e^{-ub|\omega|^2}\,du$, so the transform of
+$K_n$ is $\mathbb{E}\,e^{-S|\omega|^2}$, where $S := \sum_{i<n}t^2q^{2i}U_i$ and
+$U_0, \dots, U_{n-1}$ are independent standard exponential variables. For $n \ge 2$,
+$\mathbb{E}[1/S] < \infty$: by the inequality of the arithmetic and geometric means,
+$1/S \le (nt^2)^{-1}\prod_iU_i^{-1/n}$, and $\mathbb{E}\,U_i^{-1/n} = \Gamma(1 - 1/n)$. So
+$M(x) := \mathbb{E}\bigl[(4\pi S)^{-1}e^{-|x|^2/(4S)}\bigr]$ is an integrable function, continuous by
+dominated convergence, and by Fubini's theorem its transform is
+$\mathbb{E}\,e^{-S|\omega|^2}$, that of $K_n$. By the uniqueness of the transform of an integrable
+function, $K_n = M$ almost everywhere, and $K_n$ is read as its continuous representative $M$, a
+mixture of Gaussians, whose samples are therefore defined and nonnegative. For
+one Gaussian, Jacobi's transformation formula in each coordinate gives, for $s > 0$,
+\[
+  \sum_{k \in \ZZ^2}e^{-L^2|k|^2/(4s)}e^{\sqrt{-1}\langle k,\Theta\rangle}
+  = \frac{4\pi s}{L^2}\sum_{j \in \ZZ^2}e^{-s|\Theta + 2\pi j|^2/L^2} .
+\]
+The periodization $P(\Theta) := \sum_j\mathcal{C}_n(\Theta + 2\pi j)$ converges at every $\Theta$:
+the factors $i = 0, 1$ give $\mathcal{C}_n(\Theta) \le \rho_q^4q^2/|\Theta|^4$, for $\Theta \in \Pi$
+each coordinate has $|\Theta_i + 2\pi j_i| \ge \pi|j_i|$, so that
+$|\Theta + 2\pi j| \ge \pi\max_i|j_i|$, and an integer translation moves any $\Theta$ into $\Pi$.
+Read in reverse order, the product is $\mathbb{E}\,e^{-S|\Theta + 2\pi j|^2/L^2} =
+\mathcal{C}_n(\Theta + 2\pi j)$. At $\Theta = 0$ every term is nonnegative, so by Tonelli's theorem,
+applied twice, the samples are summable with sum $L^{-2}P(0) \ge L^{-2}\mathcal{C}_n(0) = L^{-2}$.
+Both exchanges of sum and expectation are then justified at every $\Theta$, and
+$\sum_kK_n(Lk)e^{\sqrt{-1}\langle k,\Theta\rangle} = L^{-2}P(\Theta)$. Dividing by the mass gives the
+Poisson form. At $n = 1$ the continuum kernel is unbounded at the origin and has no sample there.)}
+\end{definition}
+
+% CHANGED (pass 6 of the computation paper, 2026-11-22): moved here from the definition.
+The renormalization in the definition of $A_n$ is defined, since the subsample has positive mass.
+Its value at the origin is at least $\kappa_t(0)A_{n-1}(0)$. Here $\kappa_t(0) > 0$, the weight
+$1 - p$ of the term $k = 0$ of the series that defines $\kappa_t$ in \ref{prop:discrete-helmholtz}
+and in \ref{prop:nine-point-family} being positive, and $A_{n-1}(0) > 0$ by induction from
+$A_0(0) = 1$.
+
+% draft: Proposition 6.8 (section 6.4), lines 1170-1172, with its proof from Appendix B, lines
+% 1537-1542. Refereed blind (records/pyramids/REFEREE-stencil.md, as STENCIL.md Prop. 4): true,
+% proved, uniform in n.
+% CHANGED: renamed lambda := q rho to rho_q, and C_n to \mathcal{C}_n (blind review, flag 19).
+% CHANGED (blind review 2026-11-12, flag 15): "uniformly in n" added to the O(rho^4) of the sample,
+% which the proof gives.
+% CHANGED (second blind review 2026-11-12, flag 2): the two sups of the second sentence are taken
+% over the fundamental domain Pi, which the proof uses; over R^2 the first is false, as the
+% transfers of A_n and S_n are periodic and C_n is not. The sampled level is \mathcal{S}_n (flag 7).
+\begin{proposition}[the transfer is uniformly close at every level]
+\label{prop:transfer-uniformly-close}
+% CHANGED (wave 3b, 2026-11-15): every declaration is machine-checked, so statement and proof are
+% marked proved; the status line names what the proof reads. The old status line named the alias
+% formula, Taylor bounds and Poisson summation, and said that the node was not formalized.
+\lean{Pyramids.sampledLevel_summable_poisson, Pyramids.transfer_uniformly_close,
+Pyramids.transfer_uniformly_close_sample, Pyramids.transfer_uniformly_close_sampled_levels}
+\leanok
+\uses{def:computed-pyramid-levels, def:subsampling-setting, prop:discrete-helmholtz, prop:nine-point-family}
+For either stencil and $q \ge 2$ there are $C$, $\rho_0 > 0$ such that for $\rho \le \rho_0$, every
+$n \ge 1$ and $\Theta \in \Pi$,
+\[
+  |\widehat{A_n}(\Theta) - \mathcal{C}_n(\Theta)| \le C\rho^2\min(1, |\Theta|^2/\rho_q^2) .
+\]
+For $n \ge 2$, $\sup_{\Theta \in \Pi}|\widehat{\mathcal{S}_n}(\Theta) - \mathcal{C}_n(\Theta)| =
+O(\rho^4)$ uniformly in $n$, so
+$\sup_{\Theta \in \Pi}|\widehat{A_n}(\Theta) - \widehat{\mathcal{S}_n}(\Theta)| \le C'\rho^2$
+uniformly in $n$.
+% CHANGED (2026-11-15, a strengthening): the declarations of the claims of
+% def:computed-pyramid-levels and of the sample bound no longer require q >= 2, which their proofs do
+% not read; the print keeps q >= 2 as the setting. The status line had no such sentence before.
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing beyond the nodes it uses: the alias formula, the bounds on the
+symbol, second differences, and Jacobi's transformation formula for Gaussians. Machine-checked, with the claims of
+Definition~\ref{def:computed-pyramid-levels}. Two declarations require less than the node: those of
+the claims of the definition and of the bound $O(\rho^4)$ hold for every integer $q \ge 1$; the
+print keeps $q \ge 2$ as the setting. \textbf{Not claimed}: the plateau in total
+variation, or the convergence of $A_n$ as $n \to \infty$. Both are measured.
+\textbf{Hypotheses} (the node's, each with what its declarations require): either stencil: same;
+$q \ge 2$ an integer: same in \texttt{transfer\_uniformly\_close} and
+\texttt{transfer\_uniformly\_close\_sampled\_levels}, weaker in
+\texttt{transfer\_uniformly\_close\_sample} and \texttt{sampledLevel\_summable\_poisson} ($q \ge 1$);
+$h > 0$ and $t > 0$, the setting's: same, required of every $h, t$; $\rho \le \rho_0$: same, as
+$h/t \le \rho_0$ with $C$ and $\rho_0$ chosen before $h$, $t$ and $n$, and absent from
+\texttt{sampledLevel\_summable\_poisson} (weaker); $n \ge 1$: same; $n \ge 2$:
+same; $\Theta \in \Pi$: same, and weaker in \texttt{sampledLevel\_summable\_poisson}, which holds at
+every $\Theta \in \RR^2$.)}
+\end{proposition}
+
+% CHANGED: rewritten beyond transcription in three places: the recursion for E_n is derived from
+% the alias formula; the bound N_n >= 1 - C rho^2 replaces the unstated positivity of a_n(0); the
+% contraction constant is named c_* (kappa is the stencil's kernel) and the case 1 <= s <= q is
+% written out.
+% CHANGED (blind review 2026-11-12, flags 15, 18, 19): the sample step written with numerator and
+% denominator; g_n renamed b_n (g is 2 - 2 cos x in this chapter).
+% CHANGED (second blind review 2026-11-12, flags 7, 15): the alias formula and the bound on T are
+% cited from lem:subsampling-alias and lem:subsampling-symbol-bounds, not from a proof; S_n is
+% \mathcal{S}_n.
+% CHANGED (wave 3b, 2026-11-15): the proof follows the machine-checked route. The Hessian of b_n at
+% the alias points, bounded through the second moment M_n of A_n by differentiating the alias sum,
+% is replaced by second differences: the invariant carried from level to level is the modulus
+% 1 - F_n(v) <= |v|^2/rho^2 on Pi, and the second difference of a probability transfer is bounded by
+% that modulus. The lower bound 8/(3q^2) of the symbol at the alias points, the evenness of a_n, the
+% realness of the transfers and the positivity of N_n are now proved. The contraction constant is
+% c_* := max(1/4, (1 + c_2')^{-1}) with c_2' := 8/(3 pi^2), and 1 - C_n <= 2w.
+% CHANGED (fifth blind pass, 2026-11-15, flags 1, 2, 5): the bound at the alias points cites the
+% labelled display of the proof of lem:subsampling-symbol-bounds(1), where it read "the lemma and
+% its proof", and the bound c_2 >= c_2' is said; m is "a function of", not "a polynomial in", the
+% cosines; the status line reads "Cites nothing beyond the nodes it uses".
+% CHANGED (the computation paper's writing session, 2026-11-16): wording tightened; every step, display and constant of the checked route kept.
+% The point u/q of "The modulus" is zeta (w is the weight min(1, |Theta|^2/rho_q^2) of the
+% preamble), and m = phi(D-tilde) is said where phi is defined.
+\begin{proof}
+\leanok
+\uses{def:computed-pyramid-levels, def:subsampling-setting, lem:subsampling-alias, lem:subsampling-symbol-bounds, prop:discrete-helmholtz, prop:nine-point-family}
+Write $|v|^2 := v_1^2 + v_2^2$, $\delta_vf(x) := f(x + v) - f(x)$ and
+$\delta_v^2f(x) := f(x + v) + f(x - v) - 2f(x)$. Put $w(\Theta) := \min(1, |\Theta|^2/\rho_q^2)$,
+$c := 8/(3q^2)$, $c_2' := 8/(3\pi^2)$ and $\theta_r(\Theta) := (\Theta + 2\pi r)/q$ for
+$r \in \{0, \dots, q-1\}^2$. By Lemma~\ref{lem:subsampling-symbol-bounds}(1),
+$\tilde D \ge c_2'|\theta|^2$ on $\Pi$ for either stencil, as $c_2 \ge c_2'$. By
+(\ref{eq:subsampling-alias-symbol-lower}) in its proof, $\tilde D(\theta_r(\Theta)) \ge c$ for
+$\Theta \in \Pi$ and $r \ne 0$, so $m \le \rho^2/c$ there.
+
+\emph{The recursion.} The mask $\kappa_t$ is a probability kernel with transfer $m$
+(\ref{prop:discrete-helmholtz}(1), \ref{prop:nine-point-family}(1)). Let $A_{n-1}$ be a probability
+kernel with a real transfer $F_{n-1}$, even and $2\pi$-periodic in each coordinate. Then
+$\kappa_t * A_{n-1}$ is a probability kernel with transfer $b_n := mF_{n-1}$, and $b_n(0) = 1$. Put
+$a_n(\Theta) := \sum_{r \ne 0}b_n(\theta_r(\Theta))$ and $N_n := 1 + a_n(0)$. By the alias formula
+(\ref{lem:subsampling-alias}) the subsample of $\kappa_t * A_{n-1}$ has mass $q^{-2}N_n$. So if
+$N_n > 0$, $A_n$ is a probability kernel with the real transfer
+\[
+  F_n(\Theta) = \bigl(b_n(\Theta/q) + a_n(\Theta)\bigr)/N_n .
+\]
+As $m$ is a function of $\cos\theta_1$ and $\cos\theta_2$, $b_n$ is even and $2\pi$-periodic. Read
+modulo $q$, $r \mapsto -r$ permutes the classes of $(\ZZ/q)^2$, so the full sum
+$\sum_rb_n(\theta_r(\Theta))$ is even in $\Theta$. So is $b_n(\Theta/q)$, hence so are $a_n$ and
+$F_n$. As the transfer of a kernel, $F_n$ is $2\pi$-periodic. On $\Pi$, $|b_n| \le m$ gives
+$|a_n| \le q^2\rho^2/c$ and $N_n \ge 1 - q^2\rho^2/c$.
+
+\emph{Differences of a probability transfer.} Let $A$ be a probability kernel with real transfer
+$F$. Then for all $x$ and $v$,
+\[
+  |\delta_v^2F(x)| \le 2\bigl(1 - F(v)\bigr) , \qquad |\delta_vF(x)|^2 \le 2\bigl(1 - F(v)\bigr) .
+\]
+The first holds as
+$\delta_v^2F(x) = \sum_kA(k)e^{\sqrt{-1}\langle k,x\rangle}(2\cos\langle k,v\rangle - 2)$ and
+$\sum_kA(k)(2 - 2\cos\langle k,v\rangle) = 2(1 - F(v))$. For the second,
+$|\delta_vF(x)| \le \sum_kA(k)z_k$ with $z_k := |e^{\sqrt{-1}\langle k,v\rangle} - 1|$, and
+$z_k^2 = 2 - 2\cos\langle k,v\rangle$. Jensen's inequality for the probability $A$,
+$(\sum_kA(k)z_k)^2 \le \sum_kA(k)z_k^2$, then gives it.
+
+\emph{Differences of $m$.} With $g(x) = 2 - 2\cos x$, $|g(y) - g(x)| \le 2|y - x|$ and
+$|\delta_b^2g(a)| = 4|\cos a|(1 - \cos b) \le 2b^2$. As $\tilde D$ is $g(\theta_1) + g(\theta_2)$ or
+$\tfrac23(g(\theta_1) + g(\theta_2)) + \tfrac16(g(\theta_1 + \theta_2) + g(\theta_1 - \theta_2))$,
+\[
+  |\delta_v\tilde D| \le 2(|v_1| + |v_2|) , \qquad |\delta_v^2\tilde D| \le 2|v|^2 .
+\]
+Put $\phi(P) := \rho^2/(\rho^2 + P)$, so that $m = \phi(\tilde D)$. For $P, M, Z \ge c$,
+$|\phi(P) - \phi(Z)| \le \rho^2|P - Z|/c^2$, and
+\[
+  \phi(P) + \phi(M) - 2\phi(Z) = -\rho^2\,\frac{(\rho^2 + Z)(P + M - 2Z) + 2(P - Z)(M - Z)}
+    {(\rho^2 + P)(\rho^2 + M)(\rho^2 + Z)} ,
+\]
+which is at most $\rho^2\bigl(|P + M - 2Z|/c^2 + 2|P - Z||M - Z|/c^3\bigr)$ in modulus.
+
+\emph{The modulus.} Let $\rho \le 1$, and suppose that $1 - F_{n-1}(v) \le |v|^2/\rho^2$ for
+$v \in \Pi$, as holds for $A_0 = \delta_0$. For $\Theta \in \Pi$ and $r \ne 0$ put
+$x := \theta_r(0)$ and $v := \Theta/q \in \Pi$. Then $x \pm v = \theta_r(\pm\Theta)$, and
+$\tilde D \ge c$ at these three points. In
+\[
+  \delta_v^2b_n(x) = m(x)\,\delta_v^2F_{n-1}(x) + F_{n-1}(x)\,\delta_v^2m(x) + \delta_vm(x)\,
+    \delta_vF_{n-1}(x) + \delta_{-v}m(x)\,\delta_{-v}F_{n-1}(x)
+\]
+the first term is at most $(\rho^2/c)(2|v|^2/\rho^2) = (2/c)|v|^2$. The second is at most
+$\rho^2(2/c^2 + 16/c^3)|v|^2$, since $(|v_1| + |v_2|)^2 \le 2|v|^2$. Each of the last two is at
+most $\rho(4/c^4 + 1)|v|^2$, by $2|yz| \le y^2/\rho^3 + \rho^3z^2$ with $|\delta_{\pm v}m| \le
+2\rho^2(|v_1| + |v_2|)/c^2$ and $|\delta_{\pm v}F_{n-1}|^2 \le 2|v|^2/\rho^2$ ($F_{n-1}$ is even). So
+$|\delta_v^2b_n(x)| \le C_c|v|^2$ with $C_c := 2/c + 2/c^2 + 16/c^3 + 8/c^4 + 2$. As $a_n$ is even,
+\[
+  a_n(\Theta) - a_n(0) = \tfrac12\bigl(a_n(\Theta) + a_n(-\Theta) - 2a_n(0)\bigr)
+    = \tfrac12\sum_{r \ne 0}\delta_{\Theta/q}^2b_n\bigl(\theta_r(0)\bigr) ,
+\]
+and $|a_n(\Theta) - a_n(0)| \le \tfrac12C_c|\Theta|^2$ on $\Pi$, there being $q^2 - 1$ classes
+$r \ne 0$. Now let $u \in \Pi$ and $\zeta := u/q \in \Pi$. Then $1 - m(\zeta) \le \tilde D(\zeta)/\rho^2 \le
+|\zeta|^2/\rho^2$ (\ref{lem:subsampling-symbol-bounds}(2)). With $0 \le m \le 1$ and
+$0 \le 1 - F_{n-1}(\zeta) \le |\zeta|^2/\rho^2$, this gives
+$1 - b_n(\zeta) = (1 - m(\zeta)) + m(\zeta)(1 - F_{n-1}(\zeta)) \le 2|u|^2/(q^2\rho^2) \le |u|^2/(2\rho^2)$. Hence
+\[
+  N_n\bigl(1 - F_n(u)\bigr) = 1 - b_n(\zeta) + a_n(0) - a_n(u) \le \bigl(\tfrac12 + \tfrac12C_c\rho^2\bigr)
+    |u|^2/\rho^2 ,
+\]
+and the modulus holds at level $n$ when $C_c\rho^2 \le 1/4$ and $N_n \ge 5/8$.
+
+\emph{The error.} Put $E_n := F_n - \mathcal{C}_n$ and $m_0(\theta) := \rho^2/(\rho^2 + |\theta|^2)$.
+The factor $i = 0$ of $\mathcal{C}_n$ is $(1 + |\Theta|^2/\rho_q^2)^{-1} = m_0(\Theta/q)$, so
+$\mathcal{C}_n(\Theta) = m_0(\Theta/q)\mathcal{C}_{n-1}(\Theta/q)$ and
+\[
+  N_nE_n(\Theta) = m(\Theta/q)E_{n-1}(\Theta/q) + (m - m_0)(\Theta/q)\mathcal{C}_{n-1}(\Theta/q)
+   + a_n(\Theta) - a_n(0) + a_n(0)(1 - \mathcal{C}_n(\Theta)) .
+\]
+Let $\Theta \in \Pi$ and $\theta := \Theta/q \in \Pi$. \emph{The source.}
+$(m - m_0)(\theta) = \rho^2T(\theta)/((\rho^2 + \tilde D(\theta))(\rho^2 + |\theta|^2))$ with
+$0 \le T = |\theta|^2 - \tilde D \le |\theta|^4/12$ (\ref{lem:subsampling-symbol-bounds}(2)), and
+$|\theta|^2 \le \tilde D(\theta)/c_2'$. So $0 \le (m - m_0)(\theta) \le
+\rho^2|\theta|^2/(12c_2'(\rho^2 + |\theta|^2)) \le \rho^2w(\Theta)/(12c_2')$, while
+$0 \le \mathcal{C}_{n-1} \le 1$. \emph{The alias terms.} $|a_n(\Theta) - a_n(0)|$ is at most both
+$\tfrac12C_c|\Theta|^2 = \tfrac12C_cq^2\rho^2|\Theta|^2/\rho_q^2$ and $2q^2\rho^2/c$, hence at most
+$(\tfrac12C_cq^2 + 2q^2/c)\rho^2w(\Theta)$. Further,
+$0 \le 1 - \mathcal{C}_n \le \sum_i|\Theta|^2/(\rho_q^2q^{2i}) \le \tfrac43|\Theta|^2/\rho_q^2$ and
+$1 - \mathcal{C}_n \le 1$. So $1 - \mathcal{C}_n \le 2w$ and $|a_n(0)|(1 - \mathcal{C}_n(\Theta)) \le
+(2q^2/c)\rho^2w(\Theta)$. \emph{The contraction.} With $X := |\Theta|^2/\rho_q^2 = |\theta|^2/\rho^2$,
+$m(\theta) \le \rho^2/(\rho^2 + c_2'|\theta|^2) = (1 + c_2'X)^{-1}$. For $X \le 1$,
+$w(\theta) = X/q^2 \le w(\Theta)/4$ and $m \le 1$. For $X > 1$, $w(\Theta) = 1$, $w(\theta) \le 1$
+and $m(\theta) \le (1 + c_2')^{-1}$. So $m(\theta)w(\theta) \le c_*w(\Theta)$ with
+$c_* := \max(1/4, (1 + c_2')^{-1}) < 1$.
+
+So if $|E_{n-1}| \le L\rho^2w$ on $\Pi$, then $N_n|E_n| \le (c_*L + C_4)\rho^2w$ on $\Pi$, with
+$C_4 := 1/(12c_2') + \tfrac12C_cq^2 + 4q^2/c$. Choose $\rho_0 \le 1$ with
+$q^2\rho_0^2/c \le (1 - c_*)/2$ and $C_c\rho_0^2 \le 1/4$, and let $\rho \le \rho_0$. Then
+$N_n \ge (1 + c_*)/2 \ge 5/8$ at every level at which the induction holds, and
+$L := C_4/((1 + c_*)/2 - c_*)$ satisfies $c_*L + C_4 = \tfrac12(1 + c_*)L \le N_nL$. By induction
+from $A_0 = \delta_0$, where $F_0 = 1 = \mathcal{C}_0$, every $A_n$ is a probability kernel whose
+transfer is real and even, satisfies the modulus bound, and has $|E_n| \le L\rho^2w$ on $\Pi$. This
+is the first statement, with $C := L$.
+
+\emph{The sample.} For $n \ge 2$ the factors $i = 0, 1$ of $\mathcal{C}_n$ give
+$\mathcal{C}_n(\Theta) \le q^2\rho_q^4/|\Theta|^4$. For $\Theta \in \Pi$ and
+$k \ne 0$ every coordinate has $|\Theta_i + 2\pi k_i| \ge \pi|k_i|$, so
+$|\Theta + 2\pi k| \ge \pi\|k\|_\infty$. Then $R(\Theta) := \sum_{k \ne 0}\mathcal{C}_n(\Theta + 2\pi k)
+\le q^2\rho_q^4\pi^{-4}\sum_{k \ne 0}\|k\|_\infty^{-4} = O(\rho^4)$, uniformly in $n$ and
+$\Theta \in \Pi$. As $\mathcal{C}_n(0) = 1$, the Poisson form of
+Definition~\ref{def:computed-pyramid-levels} reads
+$\widehat{\mathcal{S}_n} = (\mathcal{C}_n + R)/(1 + R(0))$: numerator $\mathcal{C}_n + O(\rho^4)$,
+denominator $1 + O(\rho^4)$. Hence $|\widehat{\mathcal{S}_n} - \mathcal{C}_n| =
+|R - R(0)\mathcal{C}_n|/(1 + R(0)) \le R + R(0) = O(\rho^4)$, uniformly in $n$. The last claim
+follows from the first by the triangle inequality, as $w \le 1$ and $\rho^4 \le \rho^2$ for
+$\rho \le 1$.
+\end{proof}
+
+% CHANGED (review round 1 of the computation paper, 2026-11-28, A R5): new. The bound on the alias
+% sum from level 2 on, argued in prose after the proposition until now (in the paper, the paragraph
+% "Why the errors do not add up", batch 1), is stated and proved, with the lower bound at level 1
+% that "a_1 is only of order rho^2" asserted (WRITING.md section 3).
+\begin{lemma}[the alias sum from level $2$ on]
+\label{lem:alias-sum-levels}
+\lean{Pyramids.transfer_uniformly_close_alias, Pyramids.alias_sum_le, Pyramids.alias_sum_one_ge}
+\leanok
+\uses{prop:transfer-uniformly-close, def:computed-pyramid-levels, def:subsampling-setting, lem:subsampling-alias, lem:subsampling-symbol-bounds}
+In the setting of Definition~\ref{def:computed-pyramid-levels}, with either stencil and $q \ge 2$,
+put $\theta_r(\Theta) := (\Theta + 2\pi r)/q$ for $r \in \{0, \dots, q-1\}^2$. For $n \ge 1$ the
+\emph{alias sum} of level $n$ is
+\[
+  a_n(\Theta) := \sum_{r \ne 0}\widehat{\kappa_t * A_{n-1}}\bigl(\theta_r(\Theta)\bigr)
+  = \sum_{r \ne 0}m\bigl(\theta_r(\Theta)\bigr)\,\widehat{A_{n-1}}\bigl(\theta_r(\Theta)\bigr) ,
+\]
+the part of the transfer of the subsample of $\kappa_t * A_{n-1}$ that the frequencies folded onto
+$\Theta$ contribute (Lemma~\ref{lem:subsampling-alias}). Let $C \ge 0$ and $\rho_0 > 0$ be constants
+for which the first bound of Proposition~\ref{prop:transfer-uniformly-close} holds. Then for
+$\rho \le \rho_0$, every $n \ge 2$ and $\Theta \in \Pi$,
+\[
+  |a_n(\Theta)| \le (q^2 - 1)\,\frac{3q^2}{8}\Bigl(\frac{q^4}{\pi^2} + C\Bigr)\rho^4 .
+\]
+At level $1$ the sum is of order $\rho^2$: for every $\rho > 0$ and $\Theta \in \RR^2$,
+$a_1(\Theta) \ge (q^2 - 1)\rho^2/(\rho^2 + 8)$.
+\statusT\quad\emph{(Cites nothing beyond the nodes it uses: the first bound of
+Proposition~\ref{prop:transfer-uniformly-close}, the lower bound on $\tilde D$ at the alias points
+from the proof of Lemma~\ref{lem:subsampling-symbol-bounds}, and the periodicity of a transfer.
+Machine-checked. \textbf{Hypotheses} (the node's, each with what its declarations require): either
+stencil: same; $q \ge 2$ an integer: same, and weaker in \texttt{alias\_sum\_one\_ge}
+($q \ge 1$); $h > 0$, $t > 0$: same; $C \ge 0$ and $\rho_0$ any constants of the first bound: same
+in \texttt{alias\_sum\_le}, where $\rho_0$ need not be positive, and
+\texttt{transfer\_uniformly\_close\_alias} gives such constants with $C, \rho_0 > 0$ and both bounds
+of the lemma; $\rho \le \rho_0$, $n \ge 2$, $\Theta \in \Pi$: same, as $h/t \le \rho_0$; at level
+$1$, $\rho > 0$ and $\Theta \in \RR^2$: same. The alias sum is written in the declarations as the
+sum over $r \ne 0$ of the transform of $\kappa_t * A_{n-1}$ at $\theta_r(\Theta)$, the first form of
+its display.)}
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $\rho \le \rho_0$, $n \ge 2$, $\Theta \in \Pi$, and let $r \ne 0$; write $\theta_r$ for
+$\theta_r(\Theta)$. Both $\kappa_t$ and $A_{n-1}$ are summable, so the transfer of
+$\kappa_t * A_{n-1}$ is $m\widehat{A_{n-1}}$, which gives the second form of $a_n$.
+
+\emph{The mask.} By (\ref{eq:subsampling-alias-symbol-lower}) in the proof of
+Lemma~\ref{lem:subsampling-symbol-bounds}, $\tilde D(\theta_r) \ge 8/(3q^2)$, so
+$m(\theta_r) \le \rho^2\cdot 3q^2/8$.
+
+\emph{The previous level.} Every coordinate of $\theta_r$ lies in $[-\pi/q, 2\pi - \pi/q]$, and a
+coordinate $j$ with $r_j \ge 1$ lies in $[\pi/q, 2\pi - \pi/q]$. Subtracting $2\pi$ from the
+coordinates above $\pi$ gives a point $\tilde\theta_r \in \Pi$, congruent to $\theta_r$ modulo
+$2\pi\ZZ^2$, whose $j$-th coordinate has modulus at least $\pi/q$, so
+$|\tilde\theta_r| \ge \pi/q$. The transfer of a kernel on $\ZZ^2$ is $2\pi$-periodic in each
+coordinate, so $\widehat{A_{n-1}}(\theta_r) = \widehat{A_{n-1}}(\tilde\theta_r)$. As $n - 1 \ge 1$,
+the factor $i = 0$ of $\mathcal{C}_{n-1}$ is present, and the others are at most $1$, so
+\[
+  \mathcal{C}_{n-1}(\tilde\theta_r) \le \Bigl(1 + \frac{|\tilde\theta_r|^2}{\rho_q^2}\Bigr)^{-1}
+  \le \frac{\rho_q^2}{|\tilde\theta_r|^2} \le \frac{q^4\rho^2}{\pi^2} .
+\]
+The first bound of Proposition~\ref{prop:transfer-uniformly-close} at level $n - 1 \ge 1$, with
+$\min(1, \cdot) \le 1$, gives
+$|\widehat{A_{n-1}}(\tilde\theta_r) - \mathcal{C}_{n-1}(\tilde\theta_r)| \le C\rho^2$. So
+$|\widehat{A_{n-1}}(\theta_r)| \le (q^4/\pi^2 + C)\rho^2$.
+
+\emph{The sum.} The term of $r$ is at most $\tfrac{3q^2}{8}(q^4/\pi^2 + C)\rho^4$, and there are
+$q^2 - 1$ classes $r \ne 0$. This is the bound for $n \ge 2$.
+
+\emph{Level $1$.} $A_0 = \delta_0$ has transfer $1$, so $a_1(\Theta) = \sum_{r \ne 0}m(\theta_r)$. With
+$g(x) = 2 - 2\cos x \le 4$, the five-point symbol $g(\theta_1) + g(\theta_2)$ is at most $8$, and
+the nine-point symbol
+$\tfrac23(g(\theta_1) + g(\theta_2)) + \tfrac16(g(\theta_1 + \theta_2) + g(\theta_1 - \theta_2))$ at
+most $\tfrac{20}{3}$. So $m \ge \rho^2/(\rho^2 + 8)$ everywhere, and the $q^2 - 1$ terms give the
+lower bound.
+
+The proof uses no cited fact.
+\end{proof}
+
+% draft: the comment after Proposition 6.8, Table 6.1 and its comments, Table 6.2 and its comment,
+% lines 1174-1198. Prose: measurements, and a first-order computation of the plateau that is not
+% proved.
+% CHANGED (review round 1 of the computation paper, 2026-11-28, A R5): the argument for the alias
+% sum is Lemma lem:alias-sum-levels, cited here; the sentence that sketched it is cut.
+The proof also says where the error comes from. From level 2 on, aliasing enters only at order
+$\rho^4$, against order $\rho^2$ at level $1$ (Lemma~\ref{lem:alias-sum-levels}): after one mask the
+high frequencies are damped twice. A new error of order $\rho^2$ enters each later level only through
+the stencil's $h^2$ term, $m - m_0$, and the old errors contract by a factor below one per level.
+So the error settles to a plateau. Proposition~\ref{prop:transfer-uniformly-close} proves its bound
+in the sup norm. The plateau in total variation, and the convergence of $A_n$, are measured and not
+proved. Table~\ref{tab:pyramid-plateau} gives it.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llllll}
+$\rho$ & line, three-point & line, sampled & five-point & nine-point & full Mehrstellen \\
+\hline
+1 & 4.06 & 6.43 & 9.53 & 13.2 & 4.10 \\
+0.5 & 0.653 & 0.961 & 0.878 & 1.01 & 0.142 \\
+0.25 & 0.116 & 0.201 & 0.146 & 0.165 & 0.0033 \\
+0.1 & 0.0180 & 0.0318 & 0.0228 & 0.0261 & 0.00007 \\
+\end{tabular}
+\caption{Total variation $\mathrm{TV}(A_n, \mathcal{S}_n)$ in percent, $q = 2$, at level 8 in the plane and
+level 6 on the line, where the error has settled. The sum includes the origin. At $n \ge 2$ the
+continuum level is finite there, so its sample at the origin is used as it is. ``Line,
+three-point'' is the line's resolvent at the same $\rho$, the plane's like for like. ``Line,
+sampled'' is the sampled Laplace mask of Proposition~\ref{prop:sampled-laplace-exact}.}
+\label{tab:pyramid-plateau}
+\end{table}
+
+The five-point plateau is about $0.023\rho^2$ and the nine-point's about $0.026\rho^2$. A
+first-order computation of the constant, which is not proved, gives $0.0228$ and $0.0261$, and
+$0.0178$ for the three-point line. On that computation the nine-point and the three-point line
+have the same source, an isotropic $h^2$ term, and differ only because the same symbol has a
+larger $L^1$ norm in the plane. So, on that computation, the plane's excess over the line comes
+from the dimension, with the stencil error the same. The full Mehrstellen scheme
+(Proposition~\ref{prop:full-mehrstellen}) removes the $h^2$ term, and its plateau falls to what is
+consistent with $O(\rho^4)$.
+
+The plateau is reached late. For the five-point stencil at $\rho \le 0.5$ it holds to within $15\%$
+of level 8 only from level 5 on. Level 1 is a different case. The continuum level-1 kernel in the
+plane, with $t$ the octave range, is $(2\pi t^2)^{-1}K_0(|x|/t)$, unbounded at the origin, and has
+no sample there. Against the average of $K_0$ over the coarse cell, level 1 is the largest level
+for both stencils, $35$ times the five-point plateau at $\rho = 0.1$. With both laws conditioned off
+the origin it is $4.6$ times the plateau. The ranking of the two stencils at level 1 reverses with
+that choice: the nine-point stencil is worse with the cell average at every $\rho$ and better
+conditioned off the origin by a factor of $2.9$ to $5.0$.
+
+What the nine-point stencil improves is the anisotropy. Table~\ref{tab:axis-diagonal} gives, at
+level 8, the largest difference over all $|\Theta|$ in the zone between the transfer of $A_8$ on
+the axis and on the diagonal at equal $|\Theta|$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lllll}
+$\rho$ & 1 & 0.5 & 0.25 & 0.1 \\
+\hline
+five-point & $7.44\cdot10^{-2}$ & $1.37\cdot10^{-2}$ & $7.77\cdot10^{-4}$ & $1.24\cdot10^{-4}$ \\
+nine-point & $4.82\cdot10^{-2}$ & $1.09\cdot10^{-2}$ & $3.57\cdot10^{-4}$ & $3.81\cdot10^{-7}$ \\
+\end{tabular}
+\caption{Axis against diagonal, level 8.}
+\label{tab:axis-diagonal}
+\end{table}
+
+The nine-point stencil gains a factor between $1.3$ and $2.2$ at $\rho \ge 0.25$ and a factor of
+$300$ at $\rho = 0.1$. The fall from $\rho = 0.25$ to $0.1$ is far steeper than the order $\rho^4$
+of Proposition~\ref{prop:nine-point-family-kernel} predicts, and it rests on that one point. No smaller
+$\rho$ was run.
+
+% draft: Remark 6.9 (the choice of stencil), lines 1200-1215, with Table 6.3. Prose: each entry
+% names the node that proves it, or says that it is measured or computed.
+\textbf{The choice of stencil.} Table~\ref{tab:stencils} compares the three stencils. Each entry
+names the statement that proves it, or says that it is measured. The missing principle of the
+full Mehrstellen scheme is proved with a computer-assisted step, the exact computation of two
+Fourier coefficients (Proposition~\ref{prop:full-mehrstellen}(3)).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{3.7cm}p{3.2cm}p{3.4cm}p{3.7cm}}
+ & five-point & nine-point & full Mehrstellen \\
+\hline
+exact positive cascade on one grid & all $t$ (\ref{prop:discrete-helmholtz}) & all $t$
+ (\ref{prop:nine-point-family}) & $t \ge h/\sqrt8$, sharp (\ref{prop:positivity-threshold}) \\
+implicit-Euler principle (\ref{prop:grid-implicit-euler-principle}) & $\mathcal{N}_4$ and
+ $\mathcal{N}_8$ & $\mathcal{N}_8$ only & none, computer-assisted
+ (\ref{prop:full-mehrstellen-no-principle}) \\
+accuracy against $(1 + t^2|\omega|^2)^{-1}$ & $O(\rho^2)$ (\ref{prop:discrete-helmholtz}(3)) &
+ $O(\rho^2)$ (\ref{prop:nine-point-family-rotation}) & $O(\rho^4)$
+ (\ref{prop:full-mehrstellen}(2)) \\
+rotation covariance at fixed frequency & $O(\rho^2)$ (\ref{prop:discrete-helmholtz}(3)) &
+ $O(\rho^4)$ (\ref{prop:nine-point-family-rotation}, \ref{prop:nine-point-family-kernel}) &
+ $O(\rho^4)$, constant $\times 3.5$ (\ref{prop:full-mehrstellen}(2)) \\
+subsample against nearest member, TV, index 1 & $O(\rho^2\log(1/\rho))$
+ (\ref{prop:subsampling-discrepancy}) & $O(\rho^2)$ (\ref{prop:subsampling-discrepancy}) &
+ $\rho^2$, measured \\
+pyramid plateau, TV, at $\rho = 0.1$ & $0.0228\rho^2$, measured & $0.0261\rho^2$, measured &
+ $O(\rho^4)$, measured \\
+points per solve & 5 & 9 & 9, and 5 on the right side \\
+cost per level by transform division & one symbol & one symbol & one symbol \\
+\end{tabular}
+\caption{The three stencils.}
+\label{tab:stencils}
+\end{table}
+
+The paper's default is the five-point stencil. It alone has the principle on the axis neighbours,
+which is the grid form of the stage lemma's principle (Proposition~\ref{prop:stage-lemma}(2)), and
+its cascade is positive at every range. The nine-point stencil is the option when isotropy matters.
+Its gain is large at $\rho = 0.1$, a factor below $2.2$ at $\rho \ge 0.25$, and it loses in total
+variation against the sampled \Matern{} levels. The full Mehrstellen scheme is the choice when
+closeness to the \Matern{} pyramid is the goal: its plateau falls to order $\rho^4$. It gives up
+positivity below $t = h/\sqrt8$ and the principle at every range. By transform division the three
+cost the same, since the stencil enters the symbol only. Their costs by a sparse direct solver or
+by multigrid were not measured.
+
+\section{The other corners}
+\label{sec:computation-corners}
+
+% draft: section 6.5, lines 1219-1227. Prose: the Gaussian, stable and Student-t corners cite
+% released statements and measure nothing.
+The cone has other corners than the \Matern{} family, and each has its own computation in the
+plane.
+
+\emph{The Gaussian} is separable (Proposition~\ref{prop:separable-frame}(2)), so a step is $d$
+passes of any one-dimensional method. Which recursive Gaussians on the line are scale spaces is
+\prog{V-cone v0.1}{Rem.~7.4}. On a grid the sampled Gaussian family is not a hemigroup, its
+increments failing positivity at small scales. That is measured, not proved, in the paragraph
+after Proposition~\ref{prop:sampled-laplace-exact} (Section~\ref{subsec:sampled-laplace}).
+
+\emph{The stable and Student-t corners} have no realization by first-order sections on the line,
+and they are not limits of families that have one \prog{V-cone v0.1}{Prop.~7.8(5), Rem.~7.10}. Their
+transfers in the plane are explicit functions of $|\omega|$
+\prog{iso v0.1}{Prop.~3.12(3)--(4), pp.~16--17}, so a step is a multiplication in the transform
+domain, at the cost of the transform division of Section~\ref{sec:computation-solvers}. On a torus
+that computes the periodized kernel. Whether its samples, and the increments between them, are
+positive, and how much it aliases, is not established here, and none of it was measured.
+
+\emph{The Cin rays} are different. A Cin ray is an extreme ray of the cone of exponents other than
+the Gaussian one, with exponent $\Cin(\tau\omega)$ on the line, the exponent being the function $F$
+with transform $e^{-F}$. It is a pure jump family: by the \Levy{}--Khintchine formula each jump
+length $v$ of its \Levy{} measure contributes $1 - \cos(v\omega)$ per unit mass. The isotropic Cin
+ray in the plane puts the jumps of each length uniformly on circles, and a jump length $v$
+contributes $1 - J_0(v|\omega|)$, the circle average of $1 - \cos$.
+Proposition~\ref{prop:extreme-rays-random-walks} computes a Cin ray on the line as a cascade of
+random walks on refining lattices, and no lattice carries a circle. The natural replacement is a
+ring of $N$ equally spaced directions $\psi_0 + 2\pi j/N$, $j = 0, \dots, N - 1$. Take $N$ even,
+since the jumps of a symmetric walk come in pairs $\pm$. At $\omega \ne 0$ the ring's exponent is
+$P_N(v|\omega|, \psi_0 - \arg\omega)$, with $P_N$ as below, the offset absorbing the direction of
+$\omega$ and the orientation of the ring. How fast does the ring approach the circle?
+
+% draft: Proposition 6.10 (section 6.5), lines 1229-1236. Refereed blind
+% (records/pyramids/REFEREE-draft-sections-5-7.md, item 3): correct; findings 1 and 2 landed in the
+% draft (|z|, N >= 2, z != 0).
+% CHANGED: the definitions of P_N and E_N, which the draft gives in the prose before the
+% statement, are written into it, with the offset phi_0 standing for the ring's orientation minus
+% arg omega (the referee's finding 3: the draft's display had both).
+\begin{proposition}[the ring quadrature]
+\label{prop:ring-quadrature}
+\lean{Pyramids.ring_quadrature_1, Pyramids.ring_quadrature_2, Pyramids.ring_quadrature_3}\leanok
+Let $N \ge 2$ be an even integer and $\varphi_0 \in \RR$. For $z \in \RR$ put
+\[
+  P_N(z, \varphi_0) := 1 - \frac1N\sum_{j=0}^{N-1}\cos\bigl(z\cos(\varphi_0 + 2\pi j/N)\bigr) , \qquad
+  E_N(z, \varphi_0) := P_N(z, \varphi_0) - \bigl(1 - J_0(z)\bigr) ,
+\]
+with $J_n$ the Bessel function of the first kind of order $n$.
+\begin{enumerate}
+\item $E_N(z,\varphi_0) = -2\sum_{n \ge 1}(-1)^{nN/2}J_{nN}(z)\cos(nN\varphi_0)$.
+\item With $x := (|z|/2)^N/N!$, $|E_N(z, \varphi_0)| \le 2x/(1-x)$ whenever $x < 1$. In particular,
+for every $R > 0$ and every even $N \ge eR$,
+\[
+  \sup_{|z| \le R,\ \varphi_0 \in \RR}|E_N(z,\varphi_0)| \le 4\Bigl(\frac{eR}{2N}\Bigr)^N .
+\]
+\item At fixed $z \ne 0$, as $N \to \infty$ through the even integers,
+$\sup_{\varphi_0}|E_N(z, \varphi_0)| = 2|J_N(z)|(1 + o(1))$ and
+$2|J_N(z)| \sim 2(z/2)^N/N!$: faster than every power of $N$ and every geometric rate.
+\end{enumerate}
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing: $J_n$ is its power series, and the two classical facts the
+argument uses, the Jacobi--Anger expansion on the ring and the bound $|J_n(x)| \le (|x|/2)^n/n!$
+from Poisson's integral, are proved from it. \textbf{Hypotheses} (the node's, each with what its
+declarations require): $N \ge 2$ even: same in \texttt{ring\_quadrature\_1} and \texttt{\_2}, and in
+\texttt{\_3} read as $N = 2m$ with $m \to \infty$; $\varphi_0 \in \RR$ and $z \in \RR$: same; (2)
+$x < 1$: same; $R > 0$, $N \ge eR$ and $|z| \le R$: same; (3) $z \ne 0$: same.)}
+\end{proposition}
+
+% CHANGED: rewritten beyond transcription in small steps the draft leaves to the reader: the mean
+% over the ring as a sum of roots of unity, (nN)! >= (N!)^n and N! >= (N/e)^N, and in (3) both
+% sides of the sup.
+% CHANGED (wave 1b, 2026-11-13): the checked route. J_n is its power series; the Jacobi-Anger expansion on the ring is derived from the product of two exponential series, and Poisson's integral and the bound on J_n from a recursion for the integrals of cos^{2k} sin^{2n}; (2) adds |E_N| <= 2; (3) bounds J_N against its leading term explicitly.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the closing sentence is the one plain form,
+% "The proof uses no cited fact.", where it read "in Lean core".
+\begin{proof}
+\leanok
+Throughout, $J_n(z) = \sum_{k \ge 0}(-1)^k(z/2)^{2k+n}/(k!\,(n+k)!)$, a series that converges
+absolutely for every real $z$, and $\varphi_j := \varphi_0 + 2\pi j/N$.
+
+(1) Since $iz\cos\varphi = \tfrac{iz}2e^{i\varphi} + \tfrac{iz}2e^{-i\varphi}$, the product of two
+absolutely convergent exponential series gives
+\[
+  e^{iz\cos\varphi} = \sum_{a, b \ge 0}\frac{(iz/2)^{a+b}}{a!\,b!}e^{i(a-b)\varphi} ,
+\]
+absolutely convergent over the pairs $(a, b)$. The mean of $e^{id\varphi_j}$ over
+$j = 0, \dots, N-1$ is $e^{id\varphi_0}$ times a geometric sum of $N$-th roots of unity, so it is
+$e^{id\varphi_0}$ if $N$ divides $d$ and $0$ otherwise. Average over the ring and group the pairs by
+$d := a - b$. The pairs with a given $d$ are $(b + |d|, b)$ or $(b, b + |d|)$, $b \ge 0$, and as
+$(iz/2)^{2b+|d|} = i^{|d|}(-1)^b(z/2)^{2b+|d|}$ they contribute $i^{|d|}J_{|d|}(z)$. Hence
+\[
+  \frac1N\sum_je^{iz\cos\varphi_j} = \sum_{d \in \ZZ,\ N \mid d}i^{|d|}J_{|d|}(z)e^{id\varphi_0} .
+\]
+Pairing $d$ with $-d$ and taking real parts, with $i^{nN} = (-1)^{nN/2}$ for even $N$,
+\[
+  \frac1N\sum_j\cos(z\cos\varphi_j) = J_0(z) + 2\sum_{n \ge 1}(-1)^{nN/2}J_{nN}(z)\cos(nN\varphi_0) .
+\]
+And $E_N = J_0(z) - {}$that mean, which is the stated sum.
+
+(2) First Poisson's integral. Fix $n$ and put
+$I_k := \int_0^\pi\cos^{2k}\theta\sin^{2n}\theta\,d\theta$. One integration by parts, with
+$u = \cos^{2k+1}\theta$ and $v = \sin^{2n+1}\theta/(2n+1)$, and $\sin^2 = 1 - \cos^2$, gives
+$(2n + 2k + 2)I_{k+1} = (2k + 1)I_k$, so $I_k = I_0(2k)!\,n!/(4^kk!\,(n+k)!)$. Integrating the
+series of $\cos(z\cos\theta)$ term by term, which its absolute convergence, uniform in $\theta$,
+permits,
+\[
+  \Bigl(\frac z2\Bigr)^n\int_0^\pi\cos(z\cos\theta)\sin^{2n}\theta\,d\theta = I_0\,n!\,J_n(z) .
+\]
+The integral is at most $I_0 > 0$ in absolute value, as $|\cos| \le 1$, so
+$|J_n(x)| \le (|x|/2)^n/n!$ for real $x$ and $n \ge 0$. As $(nN)!/(N!)^n$ is a multinomial
+coefficient, $(nN)! \ge (N!)^n$, and each term of (1) is at most
+$2(|z|/2)^{nN}/(N!)^n = 2x^n$; the geometric sum gives $2x/(1-x)$. Next $N^N/N! \le e^N$, from the
+exponential series, so $N! \ge (N/e)^N$ and $x \le r^N$ with $r := e|z|/(2N)$. For $|z| \le R$ and
+$N \ge eR$, $r \le \tfrac12$. Then $x \le 2^{-N} \le \tfrac14$, as $N \ge 2$, and
+$2x/(1-x) \le \tfrac83x \le 4r^N \le 4(eR/2N)^N$. Finally $|E_N| \le 2$ everywhere, as
+$|J_0| \le 1$ and the mean of the cosines lies in $[-1, 1]$; this bounds the supremum in (3).
+
+(3) Put $x_N := (|z|/2)^N/N!$, positive at fixed $z \ne 0$ and tending to $0$. Splitting off the
+term $k = 0$ of the series of $J_N$, and using $(N + k)! \ge N!\,(N + 1)$ for $k \ge 1$,
+\[
+  \Bigl|J_N(z) - \frac{(z/2)^N}{N!}\Bigr| \le \frac{x_Ne^{z^2/4}}{N + 1} .
+\]
+For even $N$, $(z/2)^N/N! = x_N$, so $|J_N(z)| \sim x_N$, which is $2|J_N(z)| \sim 2(z/2)^N/N!$,
+and $x_N/2 \le |J_N(z)| \le (1 + e^{z^2/4})x_N$ for large $N$. By (2) the terms $n \ge 2$ of (1)
+total at most $\sum_{n \ge 2}2x_N^n = 2x_N^2/(1-x_N) \le 4x_N^2$ once $x_N \le \tfrac12$, uniformly
+in $\varphi_0$. The first term is $-2(-1)^{N/2}J_N(z)\cos(N\varphi_0)$, at most $2|J_N(z)|$ in
+absolute value and equal to it at $\varphi_0 = 0$. So $\sup_{\varphi_0}|E_N|$ differs from
+$2|J_N(z)|$ by at most $4x_N^2 \le 8x_N|J_N(z)|$, which is $o(|J_N(z)|)$:
+$\sup_{\varphi_0}|E_N| = 2|J_N(z)|(1 + o(1))$. Finally
+$2|J_N(z)| \le 2(1 + e^{z^2/4})x_N$, with $N^kx_N = N^k2^{-N}\cdot|z|^N/N! \to 0$ and
+$x_N/r^N = (|z|/2r)^N/N! \to 0$ for every $k$ and every $r > 0$.
+
+The proof uses no cited fact.
+\end{proof}
+
+% draft: the comment after Proposition 6.10, line 1238, up to the kernel bound. Prose: Landau's
+% bound is a numerical comparison, and the ring sizes are measured.
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C7/D2): two claims of this
+% paragraph were false. "Uniformly in omega the error decays only like N^{-1/3}" is true of the
+% leading term 2|J_N| only: at fixed N the error comes arbitrarily close to 1 at large z (the proof
+% of prop:ring-threshold(2)). And "the ratio tends to e if the needed N/R tends to 1" rested on a
+% guess that prop:ring-threshold refutes: at a fixed tolerance the least N is O(R^{3/4}).
+% CHANGED (review round 3 of the computation paper, 2026-11-28, A13): O(R^{2/3}), as sharpened.
+So on a bounded band of frequencies the ring is rotation covariant to every order in $1/N$, and
+faster. Uniformly over all frequencies, Landau's bound $|J_\nu(x)| < 0.674885\ldots\,\nu^{-1/3}$ for
+all $\nu > 0$ and real $x$ [\sscite{landau2000bessel}, (43), p.~208] bounds the leading term
+$2|J_N|$ of the error by a multiple of $N^{-1/3}$. Measured, $\sup_z2|J_N(z)|$ is $0.80$, $0.42$,
+$0.27$ at $N = 4$, $32$, $128$, within $6\%$ of $2\cdot0.6749\,N^{-1/3}$. The error itself does not
+tend to $0$ uniformly over all frequencies: at every fixed $N$ it comes arbitrarily close to $1$ at
+large $|z|$ (the proof of Proposition~\ref{prop:ring-threshold}(2)). On a band the threshold
+matters. Measured, the least even $N$ with $\sup_{|z| \le R}|E_N| \le 10^{-8}$ is $16$, $34$ and $92$
+at $R = 4$, $16$ and $64$. The certified threshold $N \ge eR$ is $1.9$ times the measured one at
+$R = 64$, and it is far from sharp for large $R$: at a fixed tolerance the least $N$ is
+$O(R^{2/3})$, so $N/R \to 0$ (Proposition~\ref{prop:ring-threshold}). For the kernels the error
+adds over the levels.
+
+% draft: the kernel bound after Proposition 6.10, lines 1238-1239 ("For the kernels the error adds
+% over the levels ... (N >= e tau |omega|)"). An argued inequality, so a node.
+% CHANGED: written as a statement with its proof; the two kernels are written by their transforms,
+% the plane's isotropic counterpart of the q-Cin kernel of Proposition 2.24 and its ring version, one
+% ring orientation for all levels; the pointwise form of Proposition 6.10(2) is applied at R = z_i
+% (the referee's finding 4); the label is new.
+\begin{theorem}[the ring's error over a cascade]
+\label{cor:ring-cascade-error}
+\lean{Pyramids.ring_cascade_error}\leanok
+\uses{prop:ring-quadrature}
+Let $q \ge 2$ be an integer, $\ell = \log q$, $\tau > 0$, $N \ge 2$ even and $\psi_0 \in \RR$. For
+$\omega \in \RR^2 \setminus \{0\}$ put $z_i := \tau q^{-i}|\omega|$, $i \ge 0$, and
+$\varphi_0 := \psi_0 - \arg\omega$. If $N \ge e\tau|\omega|$, then
+\[
+  \Bigl|\prod_{i \ge 0}e^{-\ell P_N(z_i, \varphi_0)} - \prod_{i \ge 0}e^{-\ell(1 - J_0(z_i))}\Bigr|
+   \le \frac{4\ell}{1 - q^{-N}}\Bigl(\frac{e\tau|\omega|}{2N}\Bigr)^N .
+\]
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing beyond $|J_0| \le 1$ and \ref{prop:ring-quadrature}.
+Machine-checked, Lean core, no ledger entry. \textbf{Hypotheses} (the node's, each with what
+\texttt{ring\_cascade\_error} requires): $q \ge 2$ an integer: same; $\tau > 0$: same; $N \ge 2$ even:
+same; $\psi_0 \in \RR$: same; $\omega \in \RR^2 \setminus \{0\}$: same; $N \ge e\tau|\omega|$:
+same. The convergence of the two products is not assumed: the declaration proves it.)}
+\end{theorem}
+
+% CHANGED (wave 1f, 2026-11-13): the checked route. The convergence of the second product is read from the first and from the summed bound on E_N, which leaves out the bound 1 - J_0(z) <= z^2/4 from Poisson's integral; the inequality for e^{-a} - e^{-b} is proved in one line.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the closing sentence is the one plain form,
+% "The proof uses no cited fact.", where it read "in Lean core".
+\begin{proof}
+\uses{prop:ring-quadrature}
+\leanok
+Put $c := e\tau|\omega|/(2N)$. $P_N \ge 0$, as a mean of $1 - \cos$, and $1 - J_0 \ge 0$, as
+$|J_0| \le 1$ (\ref{prop:ring-quadrature}, the bound $|J_n(x)| \le (|x|/2)^n/n!$ at $n = 0$). From
+$1 - \cos y \le y^2/2$ and $|\cos| \le 1$, $P_N(z, \varphi_0) \le z^2/2$, so
+$\sum_i\ell P_N(z_i, \varphi_0)$ converges, as $z_i^2 = \tau^2|\omega|^2q^{-2i}$. Since
+$z_i \le z_0 = \tau|\omega|$, the hypothesis gives $N \ge ez_i$ for every $i$, and
+\ref{prop:ring-quadrature}(2) at $R = z_i > 0$ gives
+$|E_N(z_i,\varphi_0)| \le 4(ez_i/2N)^N = 4c^Nq^{-iN}$. So $\sum_iE_N(z_i, \varphi_0)$ converges
+absolutely, and with it $\sum_i\ell(1 - J_0(z_i)) = \sum_i\ell P_N(z_i, \varphi_0) -
+\ell\sum_iE_N(z_i, \varphi_0)$. Hence both products converge, to $e^{-A}$ and $e^{-B}$ with
+$A := \ell\sum_iP_N(z_i,\varphi_0) \ge 0$ and $B := \ell\sum_i(1 - J_0(z_i)) \ge 0$.
+
+For $0 \le a \le b$, $0 \le e^{-a} - e^{-b} = e^{-a}(1 - e^{-(b-a)}) \le 1 - e^{-(b-a)} \le b - a$, so
+$|e^{-a} - e^{-b}| \le |a - b|$ for all $a, b \ge 0$. The left side of the statement is therefore at
+most
+\[
+  |A - B| = \ell\Bigl|\sum_{i \ge 0}E_N(z_i, \varphi_0)\Bigr|
+   \le \ell\sum_{i \ge 0}4c^Nq^{-iN} = \frac{4\ell}{1 - q^{-N}}\,c^N .
+\]
+The proof uses no cited fact.
+\end{proof}
+
+% draft: the reading of the two products in the sentence before the kernel bound, line 1238.
+% CHANGED (blind review 2026-11-12, flag 8): moved out of the statement, which asserted it without
+% proof; it is a reading of the two functions, not a claim of the node.
+The two products are read as follows. The second has the form of the $q$-Cin kernel of
+Proposition~\ref{prop:extreme-rays-random-walks}, with $1 - \cos$ replaced by its circle average:
+the jumps of length $\tau q^{-i}$ are spread uniformly on circles. The first is its ring version,
+with the jumps on the $N$ directions of the ring.
+
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C7/D2): new. It answers the paper's
+% open problem 2 ("at a fixed error tolerance, is the sharp threshold N = R + o(R)?") in the
+% negative, by the review's argument (checked): the least N is O(R^{3/4}) at a fixed tolerance, and
+% unbounded. Proved on paper only, by decision D2: it reads Landau's bound on J_nu, which Mathlib
+% does not have, and is kept out of the trust base. Landau's statement and page are those the
+% citation audit of pass 7 read from the held copy (records/pyramids/citation-audit-computation,
+% K111: p. 208, eq. (43), |J_nu(x)| < b nu^{-1/3}, b = 0.674885..., for all nu > 0 and real x).
+% CHANGED (review round 3 of the computation paper, 2026-11-28, A13): sharpened, a strengthening.
+% Summing Landau's bound over the terms with nN < eR, by sum_{n <= M} n^{-1/3} <= (3/2) M^{2/3},
+% gives a first term 3b(eR)^{2/3}/N in (1), so N_eps(R) = O(R^{2/3}) in (2) and in (3). The old
+% bounds are kept beside the new in a minimum: neither dominates, and the old one is better in eps.
+% The citation keeps the form [\sscite{key}, locator] of every node (the theory paper prints \sscite
+% as \citenum, A22).
+\begin{proposition}[the ring threshold at a fixed tolerance]
+\label{prop:ring-threshold}
+\uses{prop:ring-quadrature, cor:ring-cascade-error}
+\notready
+Let $b = 0.674885\ldots$ be Landau's constant, so that $|J_\nu(x)| < b\,\nu^{-1/3}$ for every
+$\nu > 0$ and every real $x$ [\sscite{landau2000bessel}, (43), p.~208], and let $E_N$ be as in
+Proposition~\ref{prop:ring-quadrature}.
+\begin{enumerate}
+\item For every even $N \ge 2$ and every $R > 0$,
+\[
+  \sup_{|z| \le R,\ \varphi_0 \in \RR}|E_N(z, \varphi_0)|
+  \le \min\Bigl\{\frac{3b(eR)^{2/3}}{N},\ \frac{2beR}{N^{4/3}}\Bigr\} + \tfrac83\,2^{-eR} .
+\]
+\item For $\varepsilon > 0$ and $R > 0$ let $N_\varepsilon(R)$ be the least even $N \ge 2$ with
+$\sup_{|z| \le R,\,\varphi_0 \in \RR}|E_N(z, \varphi_0)| \le \varepsilon$, which exists by
+Proposition~\ref{prop:ring-quadrature}(2). If $2^{-eR} \le 3\varepsilon/16$, then
+\[
+  N_\varepsilon(R) \le \min\Bigl\{\frac{6b(eR)^{2/3}}{\varepsilon},\
+  \Bigl(\frac{4beR}{\varepsilon}\Bigr)^{3/4}\Bigr\} + 2 .
+\]
+So at every fixed $\varepsilon > 0$, $N_\varepsilon(R) \le 6be^{2/3}R^{2/3}/\varepsilon + 2$ for all
+large $R$, hence $N_\varepsilon(R) = O(R^{2/3})$ and $N_\varepsilon(R)/R \to 0$ as $R \to \infty$. If
+$\varepsilon < 1$, then $N_\varepsilon(R) \to \infty$ as $R \to \infty$.
+\item \emph{(Over a cascade.)} In the setting of Theorem~\ref{cor:ring-cascade-error}, but without
+its hypothesis $N \ge e\tau|\omega|$, let $R > 0$ and $\tau|\omega| \le R$. Then both products of
+that theorem converge, and
+\[
+  \begin{aligned}
+  &\Bigl|\prod_{i \ge 0}e^{-\ell P_N(z_i, \varphi_0)} - \prod_{i \ge 0}e^{-\ell(1 - J_0(z_i))}\Bigr| \\
+  &\qquad \le 2\ell\Bigl(b\min\Bigl\{\frac{3(eR)^{2/3}}{2(1 - q^{-2/3})N},\
+   \frac{q}{q - 1}\,\frac{eR}{N^{4/3}}\Bigr\} + 2^{-N}\bigl(4 + 2\log_q^+(eR/N)\bigr)\Bigr) .
+  \end{aligned}
+\]
+So at every fixed $\varepsilon > 0$ the least even $N$ for which the ring's transfer is within
+$\varepsilon$ of the circle's at every $\omega \ne 0$ with $\tau|\omega| \le R$ is $O(R^{2/3})$ as
+$R \to \infty$, with a constant depending on $q$ and $\varepsilon$.
+\end{enumerate}
+% CHANGED (review round 3 of the computation paper, 2026-11-28, A13): the growth rate O(R^{2/3}),
+% the two entries of each minimum compared, and the bound of (2) at the measured tolerance.
+\statusT\quad\emph{(Cites Landau's bound on the Bessel functions, a theorem of the literature with
+no ledger entry, and Proposition~\ref{prop:ring-quadrature}, Theorem~\ref{cor:ring-cascade-error},
+Dirichlet's pigeonhole argument and the Riemann--Lebesgue lemma. \textbf{Proved on paper only}, by
+decision D2 of the computation paper's review round 2: Landau's bound is not in the proof checker's
+library, and admitting it as an axiom would add a cited fact to the trust base, so there is no
+declaration. Neither entry of a minimum dominates the other: in (1) the first is the smaller exactly
+when $N < \tfrac{8}{27}eR$, and in (2) exactly when $eR > 6^{12}4^{-9}b^3\varepsilon^{-3} \approx
+2.55\cdot10^3\,\varepsilon^{-3}$, so the second has the better dependence on $\varepsilon$.
+\textbf{Not claimed}: the true growth rate of $N_\varepsilon(R)$, which (2) places between unbounded
+and $O(R^{2/3})$, and any bound for the regime $\varepsilon \to 0$ with $R$. The measured thresholds
+$16$, $34$, $92$ at $R = 4$, $16$, $64$ and tolerance $10^{-8}$ are far below the bound of (2),
+which at that tolerance applies from $R \approx 10.7$ on and is about $3.6\cdot10^7$ at $R = 16$,
+by its second entry: the asymptotic regime starts at large $N$. \textbf{Hypotheses}: (1) $N \ge 2$
+even, $R > 0$; (2) $\varepsilon > 0$, $R > 0$ with $2^{-eR} \le 3\varepsilon/16$ for the bound,
+$\varepsilon < 1$ for the last sentence; (3) those of Theorem~\ref{cor:ring-cascade-error} except
+$N \ge e\tau|\omega|$, and $\tau|\omega| \le R$.)}
+\end{proposition}
+
+% CHANGED (review round 3 of the computation paper, 2026-11-28, A13, A14): Landau's bound summed
+% over n in (1) and in (3), both choices of N in (2), and delta chosen in (0, 1/4) with
+% cos(2 pi delta) > eps in the proof that N_eps(R) is unbounded.
+\begin{proof}
+\uses{prop:ring-quadrature, cor:ring-cascade-error}
+Two facts from the proof of Proposition~\ref{prop:ring-quadrature} are used throughout: by its
+clause (1), $|E_N(z, \varphi_0)| \le 2\sum_{n \ge 1}|J_{nN}(z)|$, and by its proof,
+$|J_m(x)| \le (|x|/2)^m/m! \le (e|x|/(2m))^m$ for $m \ge 1$, as $m! \ge (m/e)^m$. A third is
+elementary: for real $M > 0$,
+\[
+  \sum_{1 \le n < M}n^{-1/3} \le \min\bigl\{M,\ \tfrac32M^{2/3}\bigr\} ,
+\]
+since there are fewer than $M$ terms, each at most $1$, and $n^{-1/3} \le \int_{n-1}^nx^{-1/3}\,dx$,
+so that the sum is at most $\int_0^Mx^{-1/3}\,dx = \tfrac32M^{2/3}$.
+
+(1) Let $|z| \le R$ and $M := eR/N$. The $n \ge 1$ with $nN < eR$ are those with $n < M$, and for
+each, $|J_{nN}(z)| \le b(nN)^{-1/3}$ by Landau's bound. So these terms total at most
+$bN^{-1/3}\min\{M, \tfrac32M^{2/3}\}$. For $nN \ge eR \ge e|z|$,
+$|J_{nN}(z)| \le (e|z|/(2nN))^{nN} \le 2^{-nN}$. The least such $nN$ is at least $eR$, so these terms
+total at most $2^{-eR}/(1 - 2^{-N}) \le \tfrac43\,2^{-eR}$. Hence, uniformly in $\varphi_0$,
+\[
+  |E_N(z, \varphi_0)| \le 2bN^{-1/3}\min\bigl\{M,\ \tfrac32M^{2/3}\bigr\} + \tfrac83\,2^{-eR} ,
+\]
+and $2bN^{-1/3}\cdot\tfrac32M^{2/3} = 3b(eR)^{2/3}/N$ and $2bN^{-1/3}M = 2beR/N^{4/3}$.
+
+(2) Let $2^{-eR} \le 3\varepsilon/16$, so that $\tfrac83\,2^{-eR} \le \varepsilon/2$. Let $X$ be
+$6b(eR)^{2/3}/\varepsilon$ or $(4beR/\varepsilon)^{3/4}$, and let $N$ be the least even integer with
+$N \ge 2$ and $N \ge X$. Then $N \le X + 2$. If $X = 6b(eR)^{2/3}/\varepsilon$, then
+$3b(eR)^{2/3}/N \le \varepsilon/2$, and if $X = (4beR/\varepsilon)^{3/4}$, then
+$2beR/N^{4/3} \le \varepsilon/2$. In both cases (1) bounds the supremum by $\varepsilon$, so
+$N_\varepsilon(R) \le N \le X + 2$. The condition on $R$ holds for all large $R$, and
+$6b(eR)^{2/3}/\varepsilon = 6be^{2/3}R^{2/3}/\varepsilon$, which gives $O(R^{2/3})$, and with it
+$N_\varepsilon(R)/R \to 0$.
+
+For the last sentence, let $\varepsilon < 1$, fix an even $N \ge 2$ and put
+$c_j := \cos(2\pi j/N)$, the ring at $\varphi_0 = 0$. Choose $\delta \in (0, 1/4)$ with
+$\cos(2\pi\delta) > \varepsilon$, which is possible as $\cos(2\pi\delta) \to 1$ when $\delta \to 0$,
+and let $K \ge 1$. Among the $L + 1$ points
+$(lKc_j)_{j < N}$, $l = 0, \dots, L$, read modulo $1$ in the torus $(\RR/\ZZ)^N$, with
+$L + 1 > \lceil 1/\delta\rceil^N$, two, at $l' > l''$, lie in a common cube of side $\delta$, so
+$k := (l' - l'')K \ge K$ has every $kc_j$ within $\delta$ of an integer. At $z := 2\pi k$ every
+$zc_j$ is within $2\pi\delta < \pi/2$ of a multiple of $2\pi$, so $\cos(zc_j) \ge \cos(2\pi\delta)$. By
+Poisson's integral at $n = 0$ in the proof of Proposition~\ref{prop:ring-quadrature},
+$J_0(z) = \pi^{-1}\int_0^\pi\cos(z\cos\theta)\,d\theta = \pi^{-1}\int_{-1}^1\cos(zu)(1 - u^2)^{-1/2}\,du$,
+which tends to $0$ as $z \to \infty$ by the Riemann--Lebesgue lemma. So
+$|E_N(z, 0)| = \bigl|J_0(z) - \tfrac1N\sum_j\cos(zc_j)\bigr| \ge \cos(2\pi\delta) - |J_0(z)|$ at
+arbitrarily large $z$, and as $\cos(2\pi\delta) > \varepsilon$, there is $R_N$ such that
+$\sup_{|z| \le R}|E_N(z, 0)| > \varepsilon$ for every $R \ge R_N$. Given $N_1$, every
+$R \ge \max\{R_N : N \le N_1 \text{ even}\}$ has $N_\varepsilon(R) > N_1$.
+
+(3) As in the proof of Theorem~\ref{cor:ring-cascade-error}, $0 \le P_N(z, \varphi_0) \le z^2/2$, so
+$\sum_i\ell P_N(z_i, \varphi_0)$ converges, and once $\sum_i|E_N(z_i, \varphi_0)|$ is shown finite,
+both products converge and their difference is at most $\ell\sum_i|E_N(z_i, \varphi_0)|$, by the same
+inequality $|e^{-a} - e^{-b}| \le |a - b|$ for $a, b \ge 0$. Here $z_i \le Rq^{-i}$, and
+$\sum_i|E_N(z_i, \varphi_0)| \le 2\sum_i\sum_{n \ge 1}|J_{nN}(z_i)|$. Split the pairs $(i, n)$. At
+level $i$ those with $nN < ez_i$ are the $n < M_i := ez_i/N \le eRq^{-i}/N$, and by Landau's bound,
+as in (1), their terms total at most $bN^{-1/3}\min\{M_i, \tfrac32M_i^{2/3}\}$. Summed over the
+levels, with $\sum_iq^{-i} = q/(q - 1)$ and $\sum_iq^{-2i/3} = 1/(1 - q^{-2/3})$, and as a sum of
+minima is at most the minimum of the sums, these pairs total at most
+\[
+  b\min\Bigl\{\frac{3(eR)^{2/3}}{2(1 - q^{-2/3})N},\ \frac{q}{q - 1}\,\frac{eR}{N^{4/3}}\Bigr\} .
+\]
+For those with $nN \ge ez_i$ put
+$x := ez_i/(nN) \le 1$. Then $|J_{nN}(z_i)| \le 2^{-nN}x^{nN} \le 2^{-nN}\min\bigl(1, (ez_i/N)^N\bigr)$,
+as $x^{nN} \le x^N$ and $x \le ez_i/N$. Summed over $n \ge 1$ this is at most
+$\tfrac43\,2^{-N}\min\bigl(1, (ez_i/N)^N\bigr)$. The levels with $ez_i \ge N$ have $q^i \le eR/N$, so
+there are at most $1 + \log_q^+(eR/N)$ of them, and the levels with $ez_i < N$ give a geometric sum
+of ratio $q^{-N}$ whose first term is below $1$, at most $1/(1 - q^{-N}) \le \tfrac43$. So these pairs
+total at most $\tfrac43\,2^{-N}\bigl(\tfrac73 + \log_q^+(eR/N)\bigr) \le 2^{-N}\bigl(4 + 2\log_q^+(eR/N)\bigr)$.
+Adding the two parts and multiplying by $2\ell$ gives the bound. For the last sentence, let $N$ be
+the least even integer at least $6\ell b(eR)^{2/3}/((1 - q^{-2/3})\varepsilon)$, so that the first
+term, by the first entry of its minimum, is at most $\varepsilon/2$. The second is at most
+$\varepsilon/2$ for all large $R$, since $N$ grows like $R^{2/3}$ and $2^{-N}\log R \to 0$.
+\end{proof}
+
+% CHANGED (review round 2 of the computation paper, 2026-11-28, C7/D2): the reading of the new
+% proposition, prose.
+% CHANGED (review round 3 of the computation paper, 2026-11-28, A13): O(R^{2/3}), as sharpened.
+At a fixed tolerance, then, the ring needs far fewer than $R$ directions on a band of radius $R$, for
+large $R$, but more than any fixed number. The condition $N \ge eR$ of
+Proposition~\ref{prop:ring-quadrature}(2) buys something else: an error that decays faster than
+every geometric rate in $N$. How $N_\varepsilon(R)$ actually grows, unbounded and $O(R^{2/3})$ by
+Proposition~\ref{prop:ring-threshold}(2), is not settled here.
+
+% draft: the paragraph after the kernel bound, line 1240. Prose: computed ring sizes.
+On $h\ZZ^2$, with the band $|\omega| \le \pi/h$, a jump $v$ needs about $N \ge \pi v/h$ directions:
+one ring point per Nyquist wavelength. At accuracy $10^{-6}$ the finest level ($v = h$) needs $12$
+directions and a jump of $128h$ needs $442$. The number of directions grows geometrically up the
+ladder, and the cascade's total count of shifts is at most $q/(q-1)$ times the coarsest level's.
+
+The ring does not sit on the grid, and it cannot.
+
+% draft: Lemma 6.11 (section 6.5), lines 1244-1246. Refereed blind
+% (records/pyramids/REFEREE-draft-sections-5-7.md, item 3): correct.
+% CHANGED: "N >= 3" made explicit (the referee's finding; a polygon has at least three vertices).
+\begin{lemma}[no regular ring on the square lattice]
+\label{lem:no-regular-ring}
+\lean{Pyramids.no_regular_ring}\leanok
+A regular $N$-gon in the plane, $N \ge 3$, with centre and all vertices in $\ZZ^2$ has $N = 4$.
+% CHANGED (fidelity review, 2026-11-15, R26/R50/R69): the status line lists the declarations' hypotheses beside the node's (LINKAGE rule 6).
+\statusT\quad\emph{(Cites nothing beyond Niven's theorem on the rational values of the cosine and
+the sine at rational multiples of $\pi$, which the machine-checked proof reads from its library.
+\textbf{Hypotheses} (the node's, each with what \texttt{no\_regular\_ring} requires): $N \ge 3$: same;
+a regular $N$-gon with centre and vertices in $\ZZ^2$: same, read in $\CC$ with $\ZZ^2 = \ZZ[i]$ as
+the centre $c$ and the vertices $c + w e^{2\pi ij/N}$, $j < N$, with $w \ne 0$, the form of every
+regular $N$-gon.)}
+\end{lemma}
+
+% CHANGED: rewritten beyond transcription in two steps the draft leaves to the reader: why
+% phi(N) <= 2 leaves N in {3, 4, 6}, and why sqrt(-3) is not in Q(i).
+% CHANGED (blind review 2026-11-12, flag 1): the case split missed N = 12; it now bounds the 2-part
+% and the 3-part of N, so that N divides 12, and excludes 12 by phi(12) = 4.
+% CHANGED (wave 1b, 2026-11-13): the checked route. The rationality of the cosine and the sine of 2 pi/N and Niven's theorem replace the degree of the cyclotomic field and the case analysis of Euler's function.
+% CHANGED (pass 6 of the computation paper, 2026-11-22): the closing sentence is the one plain form,
+% "The proof uses no cited fact.", where it read "in Lean core".
+\begin{proof}
+\leanok
+Identify $\ZZ^2$ with the Gaussian integers $\ZZ[i]$. Number the vertices around the polygon from
+one of them. They are $c + w\zeta^j$, $j = 0, \dots, N-1$, with $c$ the centre,
+$\zeta = e^{2\pi i/N}$ (after a reflection if the numbering runs clockwise, which keeps
+$\ZZ[i]$), and $w \ne 0$. Since $c$, $c + w$ and $c + w\zeta$ lie in $\ZZ[i]$, so do $w$ and
+$w\zeta$, and $\zeta = (w\zeta)\bar w/|w|^2$ has rational real and imaginary parts. So, with
+$\theta := 2\pi/N$, both $\cos\theta$ and $\sin\theta$ are rational. By Niven's theorem, a rational
+multiple of $\pi$ in $[0, \pi]$ whose cosine is rational is one of $0, \pi/3, \pi/2, 2\pi/3, \pi$,
+and a rational value of the sine at a rational multiple of $\pi$ is one of $0, \pm\tfrac12, \pm1$.
+As $N \ge 3$, $0 < \theta \le 2\pi/3$, so $\theta$ is $\pi/3$, $\pi/2$ or $2\pi/3$. At $\pi/3$ and
+$2\pi/3$ the sine is $\sqrt3/2$, whose square $\tfrac34$ is none of $0, \tfrac14, 1$, so it is not
+one of these values. Hence $\theta = \pi/2$ and $N = 4$.
+
+The proof uses no cited fact. Niven's theorem is read from Mathlib.
+\end{proof}
+
+% draft: the paragraph after Lemma 6.11, line 1248. Prose: measured.
+The ring of $N = 4$ is the frame version, exact on the lattice and not isotropic. Any other ring
+must be moved onto the lattice by interpolation. With bilinear interpolation, whose weights are
+nonnegative, the interpolated ring is a symmetric Markov kernel on $h\ZZ^2$, and its cascade is
+again a product of lattice random walks, exact for itself in sense (i). What it loses is the
+exponent. The interpolated family's exponent differs from the ring's by $0.10$ to $0.18$ on the
+Nyquist disc, up to $24\%$ of the exponent at $v = h$, and this bias does not shrink as $N$ grows:
+bilinear interpolation of a shift by a fraction $\alpha$ damps frequency $\theta$ by about
+$\alpha(1-\alpha)\theta^2/2$. Its orientation spread is measured, at most $1.7\%$ of the mean
+exponent at $h|\omega| = 0.8$, against $7\cdot10^{-16}$ for the exact ring, and no order in
+$h|\omega|$ is claimed for it.
+
+\section{What a level costs}
+\label{sec:computation-cost}
+
+% draft: section 6.6, lines 1250-1268, with Table 6.4. Prose: counts and timings.
+Table~\ref{tab:level-cost} counts operations per input sample of one level and times one level on
+an $n_{\mathrm{px}} \times n_{\mathrm{px}}$ array at $s = 2h$. The counts are what a compiled
+implementation of each method would be bound by. The timings are those of the reference
+implementation in NumPy and SciPy, on one laptop (an Intel i7-10510U, Windows 11), best of three or
+five runs, and should be read to a factor of about two. A transform is counted as
+$(5/2)n\log_2n$ flops per real transform of $n$ points, two transforms and the symbol. The sparse
+solver is counted as the nonzeros of $L + U$ per back-substitution, so its factorization, the
+larger cost, is in the timing and not in the count. The Gaussian's taps are a sampled kernel with
+$\sigma^2 = 2\gamma s^2$, the variance of the \Matern{} step, truncated at $4\sigma$. The binomial
+row is the classical pyramid's mask, for comparison.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lllll}
+family & $\gamma$ & multiply--adds (count) & ns, $n_{\mathrm{px}} = 512$ &
+ ns, $n_{\mathrm{px}} = 1024$ \\
+\hline
+binomial $[1,4,6,4,1]/16$ & -- & 3.8 & 11 & 13 \\
+Gaussian, $4\sigma$ taps, $L = 25$ & 1 & 18.8 & 23 & 24 \\
+frame \Matern{}, recursive & 1 & 9.0 ($6\gamma$ off the torus) & 45 & 48 \\
+Helmholtz, transform & 1 & 81.5 & 31 & 35 \\
+Helmholtz, sparse LU & 1 & 175.3 & 42383 & -- \\
+Gaussian, $4\sigma$ taps, $L = 33$ & 2 & 24.8 & 27 & 29 \\
+frame \Matern{}, recursive & 2 & 18.0 & 84 & 97 \\
+Helmholtz, transform & 2 & 81.5 & 52 & 56 \\
+Helmholtz, sparse LU & 2 & 350.6 & 49205 & -- \\
+\end{tabular}
+\caption{One level, per input sample. The count is in multiply--adds, except the transform row,
+counted in flops. The transform and sparse rows are counted at $n_{\mathrm{px}} = 256$, where their
+counts depend on $n_{\mathrm{px}}$.}
+\label{tab:level-cost}
+\end{table}
+
+The counts rank the methods binomial, frame, Gaussian, transform, sparse. The timings of this code
+rank them differently, because a first-order filter is one library call per section and the
+transform a compiled routine. The transform does not pay for $\gamma$. Of the methods measured it
+is the cheapest exact way to compute the discrete Helmholtz cascade, by two to three orders of
+magnitude over the sparse direct solver at these sizes. Four levels of the cascade on one grid, ranges $s, 2s, 4s, 8s$, take
+$28$~ms by transform and $78$~ms by the frame recursion at $n_{\mathrm{px}} = 512$, against $57$~s
+by the sparse solver. A whole pyramid costs $4/3$ of its first level. Multigrid and the Gaussian by
+recursive real-pole filters are not implemented, so no figure is given for them.
+
+\section{A numerical run}
+\label{sec:computation-run}
+
+% draft: section 6.7, lines 1270-1289, with Table 6.5. Prose: a numerical run.
+The price of the plane was measured on the transfers in Section~\ref{sec:price-measured}. On inputs, Table~\ref{tab:numerical-run}
+compares each decimated pyramid with the cascade on one grid. That reference applies, on the
+finest grid, the family's own kernels of ranges $s, 2s, 4s$ ($\gamma = 1$) and samples the result on
+the coarse grid of the level. At level 1 the two are the same computation, and the distance is zero
+to rounding. From level 2 the distance is what decimating between levels costs: sampling does not
+commute with convolution, the mechanism of Proposition~\ref{prop:sampled-laplace-exact}(2), and for
+the Helmholtz pyramid the subsampling discrepancy of
+Proposition~\ref{prop:subsampling-discrepancy} adds to it. The two are not separated here. The
+inputs are a disc of radius $0.3n_{\mathrm{px}}$ with its edge blurred over one sample, a grating of
+period 8 samples at $30^\circ$, unit white noise, and three photographs of textures released under
+CC0 on Wikimedia Commons (leaves, a brick facade and a stone facade, with the record of sources and
+licences deposited with the code), all $512 \times 512$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lllll}
+input & frame, level 2 & level 3 & Helmholtz, level 2 & level 3 \\
+\hline
+disc & 0.09 & 0.18 & 0.05 & 0.07 \\
+grating & 0.10 & 0.01 & 0.18 & 0.04 \\
+white noise & 10.28 & 10.47 & 12.21 & 10.92 \\
+leaves & 0.12 & 0.18 & 0.08 & 0.09 \\
+brick & 0.14 & 0.13 & 0.12 & 0.08 \\
+facade & 0.10 & 0.13 & 0.07 & 0.07 \\
+\end{tabular}
+\caption{Relative $L^2$ distance between level $k$ of the decimated pyramid and of the cascade on
+one grid, in percent, at $\rho = 0.5$ (the other ranges are deposited).}
+\label{tab:numerical-run}
+\end{table}
+
+White noise sees the whole transfer and gives the largest distances. The photographs, whose power
+lies at low frequency, give $0.07$--$0.18\%$ at this ratio and $0.3$--$0.8\%$ at $\rho = 1$. For the
+frame family the distance at level 3 is within about $2\%$ of level 2 on noise at $\rho \le 0.5$,
+which is the error of the mechanism of Proposition~\ref{prop:sampled-laplace-exact}(2), roughly
+constant over the levels as measured, not as proved. The two
+families are mostly within a factor of $1.5$ of each other, and neither is better on every input.
+
+The anisotropy is visible on a signal. One undecimated frame step at $s = 2h$ passes a grating
+along the axis $11\%$ more strongly than one at $37^\circ$ of the same wave number, at the edge of the
+passband ($0.519$ against $0.468$), and $71\%$ more at twice that wave number ($0.223$ against
+$0.131$). The Helmholtz step's differences are $0.5\%$ and $3\%$. The implementation reproduces the
+transfer formulas to the five digits printed.
+
+One command, \texttt{uv run scripts/reproduce.py}, prints the two tables and draws the figure of
+Section~\ref{sec:price-measured}. It also prints Tables~\ref{tab:level-cost}
+and~\ref{tab:numerical-run} of this chapter, the gratings, the fill and the cascade timings.
+Tables~\ref{tab:pyramid-plateau}
+and~\ref{tab:axis-diagonal}, the subsampling slopes and the computation behind the full
+Mehrstellen scheme's missing principle are printed by \texttt{scripts/stencil\_subsampling.py},
+\texttt{stencil\_pyramid\_levels.py} and \texttt{stencil\_nine\_point.py}, and the ring numbers of
+Section~\ref{sec:computation-corners} by \texttt{scripts/ring\_quadrature.py}. The code, its tests
+and the images are deposited with the paper. No claim is made about recognition or about the
+statistics of natural images.

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Spatial scale space from hemigroup axioms: computing image pyramids in the plane"
+version: "0.1"
+date-released: 2026-11-29
+authors:
+  - family-names: Fagerström
+    given-names: Daniel
+    orcid: "https://orcid.org/0009-0001-0165-1978"
+doi: "10.5281/zenodo.24646749"
+repository-code: "https://github.com/danielfagerstrom/spatial-hemigroup-pyramids-computation"
+license: CC-BY-4.0

@@ -1,0 +1,372 @@
+[
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 124,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026cone",
+  "locator": "",
+  "context": "A user may want other kernels than the \\Matern{} one. On the line the families of scale space form a cone whose extreme members are named families: the Gaussian, the stable, the Student-t and the Cin families \\cite{fagerstrom2026cone}. Section~\\ref{sec:computation-corners} says how each is computed in the plane. The Cin family is the new case. It does not diffuse but moves mass by jumps of every length up to a cut-off, and in the plane in every direction. A computation spreads the jumps of each length over a ring of $N$ directions. On a band of frequencies the ring's error falls faster than any geometric rate in $N$, once $N$ is large against the band (Proposition~\\ref{prop:ring-quadrature}, Theorem~\\ref{cor:ring-cascade-error}). On the grid the ring has to be interpolated, since no regular ring other than a square of four directions sits on the lattice (Lemma~\\ref{lem:no-regular-ring}). Measured, the error of the interpolation does not shrink as $N$ grows.",
+  "id": "K008"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 183,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026spatial",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K017"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 183,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026cone",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K018"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 184,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026selection",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K019"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 185,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026isotropic",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K020"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 185,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026affine",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K021"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 232,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026affine",
+  "locator": "",
+  "context": "The development reads two released Lean packages: ScaleSpaceCore (v0.5.0), the library the author's earlier papers share, and AffineHemigroup (v0.1), the development of the affine paper \\cite{fagerstrom2026affine}. The development's own source is deposited with the paper. A cited fact is named by the theorem that states it in the theory paper, where its source and page are given.",
+  "id": "K022"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 68,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~7.2, pp.~60--61",
+  "context": "The recursion is what makes the \\Matern{} pyramid cheap on the line. Whether some form of it survives in the plane depends on what it computes, so that comes first. On the line every increment of the \\Matern{} family of integer index $\\gamma$ is a rational filter. For the increment from range $t_k$ to range $t_{k+1} > t_k$ the transfer $\\bigl((1 + t_k^2\\omega^2)/(1 + t_{k+1}^2\\omega^2)\\bigr)^\\gamma$ splits into $\\gamma$ causal and $\\gamma$ anticausal first-order sections, each a convex combination of the identity and a one-sided exponential average, run forward and backward along the signal \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. It costs $4\\gamma$ multiply--adds per sample and knot \\prog{V-cone v0.1}{Rem.~7.11}. That account is for signals on the line, and its grid counterpart is the sampled Laplace family of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}. The octave step of the pyramid, with transfer $(1 + t^2\\omega^2)^{-1}$, is one forward and one backward pass by Proposition~\\ref{prop:recursion-helmholtz}(1). That proposition, restated in Section~\\ref{sec:theory-line}, says what the two passes are. They are the two first-order factors of the Helmholtz operator, and on the grid the two bidiagonal factors of a tridiagonal one.",
+  "id": "K066"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 69,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Rem.~7.11",
+  "context": "The recursion is what makes the \\Matern{} pyramid cheap on the line. Whether some form of it survives in the plane depends on what it computes, so that comes first. On the line every increment of the \\Matern{} family of integer index $\\gamma$ is a rational filter. For the increment from range $t_k$ to range $t_{k+1} > t_k$ the transfer $\\bigl((1 + t_k^2\\omega^2)/(1 + t_{k+1}^2\\omega^2)\\bigr)^\\gamma$ splits into $\\gamma$ causal and $\\gamma$ anticausal first-order sections, each a convex combination of the identity and a one-sided exponential average, run forward and backward along the signal \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. It costs $4\\gamma$ multiply--adds per sample and knot \\prog{V-cone v0.1}{Rem.~7.11}. That account is for signals on the line, and its grid counterpart is the sampled Laplace family of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}. The octave step of the pyramid, with transfer $(1 + t^2\\omega^2)^{-1}$, is one forward and one backward pass by Proposition~\\ref{prop:recursion-helmholtz}(1). That proposition, restated in Section~\\ref{sec:theory-line}, says what the two passes are. They are the two first-order factors of the Helmholtz operator, and on the grid the two bidiagonal factors of a tridiagonal one.",
+  "id": "K067"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 312,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "The next proposition carries the two lemmas from one law to families: the frame families, and the affine orbits of isotropic laws \\prog{affine v0.1}{Prop.~4.4, p.~38}. A \\emph{frame family} \\prog{affine v0.1}{Prop.~F.1, p.~93} is given by $d$ cascades $(\\nu^{(i)}_{s,s'})$ of probability laws on the line and a matrix $A \\in \\GL(d)$. Its increment from $s = (s_i)$ to $s' = (s'_i)$ is the image under $A$ of a product law. Its \\emph{cascade hypothesis} is that each factor satisfies $\\nu^{(i)}_{s,s''} = \\nu^{(i)}_{s',s''} * \\nu^{(i)}_{s,s'}$ for $s \\le s' \\le s''$, with $\\nu^{(i)}_{s,s} = \\delta_0$. With Gaussian factors it is the \\emph{Gaussian frame family} \\prog{affine v0.1}{Prop.~F.1(2), p.~93}. This paper uses $A = hI$ on the grid and the isotropic laws themselves.",
+  "id": "K089"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 313,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1, p.~93",
+  "context": "The next proposition carries the two lemmas from one law to families: the frame families, and the affine orbits of isotropic laws \\prog{affine v0.1}{Prop.~4.4, p.~38}. A \\emph{frame family} \\prog{affine v0.1}{Prop.~F.1, p.~93} is given by $d$ cascades $(\\nu^{(i)}_{s,s'})$ of probability laws on the line and a matrix $A \\in \\GL(d)$. Its increment from $s = (s_i)$ to $s' = (s'_i)$ is the image under $A$ of a product law. Its \\emph{cascade hypothesis} is that each factor satisfies $\\nu^{(i)}_{s,s''} = \\nu^{(i)}_{s',s''} * \\nu^{(i)}_{s,s'}$ for $s \\le s' \\le s''$, with $\\nu^{(i)}_{s,s} = \\delta_0$. With Gaussian factors it is the \\emph{Gaussian frame family} \\prog{affine v0.1}{Prop.~F.1(2), p.~93}. This paper uses $A = hI$ on the grid and the isotropic laws themselves.",
+  "id": "K090"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 318,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1(2), p.~93",
+  "context": "The next proposition carries the two lemmas from one law to families: the frame families, and the affine orbits of isotropic laws \\prog{affine v0.1}{Prop.~4.4, p.~38}. A \\emph{frame family} \\prog{affine v0.1}{Prop.~F.1, p.~93} is given by $d$ cascades $(\\nu^{(i)}_{s,s'})$ of probability laws on the line and a matrix $A \\in \\GL(d)$. Its increment from $s = (s_i)$ to $s' = (s'_i)$ is the image under $A$ of a product law. Its \\emph{cascade hypothesis} is that each factor satisfies $\\nu^{(i)}_{s,s''} = \\nu^{(i)}_{s',s''} * \\nu^{(i)}_{s,s'}$ for $s \\le s' \\le s''$, with $\\nu^{(i)}_{s,s} = \\delta_0$. With Gaussian factors it is the \\emph{Gaussian frame family} \\prog{affine v0.1}{Prop.~F.1(2), p.~93}. This paper uses $A = hI$ on the grid and the isotropic laws themselves.",
+  "id": "K091"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 327,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1, p.~93",
+  "context": "\\begin{proposition}[what stays separable] \\label{prop:separable-frame} For cascades $(\\nu^{(i)}_{s,s'})_{0 \\le s \\le s'}$, $i = 1, \\dots, d$, of probability measures on $\\RR$ and $A \\in \\GL(d)$, write $\\mu^\\otimes_{s,s'} := \\nu^{(1)}_{s_1,s'_1} \\otimes \\dots \\otimes \\nu^{(d)}_{s_d,s'_d}$ and $\\mu_{A;s,s'} := A_*\\mu^\\otimes_{s,s'}$ for $s \\le s'$ in $[0,\\infty)^d$, the frame family of \\prog{affine v0.1}{Prop.~F.1, p.~93}. \\begin{enumerate} \\item \\emph{(\\Matern{} frame families.)} Let integers $\\gamma_i \\ge 0$, the factors $\\nu^{(i)}_{s,s'}$ be the \\Matern{} increments of index $\\gamma_i$ on the line (Proposition~\\ref{prop:recursion-helmholtz}(1), with $\\nu^{(i)}_{0,s} = L_s^{*\\gamma_i}$), and $A \\in \\GL(d)$. Then for $f \\in L^1(\\RR^d)$, $\\mu_{A;s,s'} * f = D_A\\bigl[\\mu^\\otimes_{s,s'} * (D_A^{-1}f)\\bigr]$ with $D_Af := |\\det A|^{-1}f(A^{-1}\\,\\cdot)$, and convolution with $\\mu^\\otimes_{s,s'}$ is the composition of $d$ one-dimensional convolutions, the $i$-th along the $i$-th axis, each of them, for $0 < s_i < s'_i$, $\\gamma_i$ convex combinations of the identity with a forward--backward pair (for $s_i = 0$ the factor is $L_{s'_i}^{*\\gamma_i}$, and for $s_i = s'_i$ it is $",
+  "id": "K092"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 338,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1",
+  "context": "emph{(\\Matern{} frame families.)} Let integers $\\gamma_i \\ge 0$, the factors $\\nu^{(i)}_{s,s'}$ be the \\Matern{} increments of index $\\gamma_i$ on the line (Proposition~\\ref{prop:recursion-helmholtz}(1), with $\\nu^{(i)}_{0,s} = L_s^{*\\gamma_i}$), and $A \\in \\GL(d)$. Then for $f \\in L^1(\\RR^d)$, $\\mu_{A;s,s'} * f = D_A\\bigl[\\mu^\\otimes_{s,s'} * (D_A^{-1}f)\\bigr]$ with $D_Af := |\\det A|^{-1}f(A^{-1}\\,\\cdot)$, and convolution with $\\mu^\\otimes_{s,s'}$ is the composition of $d$ one-dimensional convolutions, the $i$-th along the $i$-th axis, each of them, for $0 < s_i < s'_i$, $\\gamma_i$ convex combinations of the identity with a forward--backward pair (for $s_i = 0$ the factor is $L_{s'_i}^{*\\gamma_i}$, and for $s_i = s'_i$ it is $\\delta_0$). These increments satisfy the cascade hypothesis of \\prog{affine v0.1}{Prop.~F.1}, including at $s = 0$: their transforms $((1 + s^2\\omega^2)/(1 + s'^2\\omega^2))^{\\gamma_i}$ telescope. \\item \\emph{(The Gaussian.)} For $b > 0$ and $\\Sigma \\in \\PD(d)$ written $\\Sigma = Q\\diag(\\sigma_1^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\m",
+  "id": "K093"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 344,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1(2)",
+  "context": "ition of $d$ one-dimensional convolutions, the $i$-th along the $i$-th axis, each of them, for $0 < s_i < s'_i$, $\\gamma_i$ convex combinations of the identity with a forward--backward pair (for $s_i = 0$ the factor is $L_{s'_i}^{*\\gamma_i}$, and for $s_i = s'_i$ it is $\\delta_0$). These increments satisfy the cascade hypothesis of \\prog{affine v0.1}{Prop.~F.1}, including at $s = 0$: their transforms $((1 + s^2\\omega^2)/(1 + s'^2\\omega^2))^{\\gamma_i}$ telescope. \\item \\emph{(The Gaussian.)} For $b > 0$ and $\\Sigma \\in \\PD(d)$ written $\\Sigma = Q\\diag(\\sigma_1^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\mu_I$ on $\\RR^d$ (such a $\\Psi$ is continuous, nonnegative and zero at $0$, the hypotheses of \\prog{affine v0.1}{Prop.~4.4, p.~38}), and for $\\Sigma \\in \\PD(d)$ let $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, the affine orbit of $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}. If for some $\\Sigma \\in \\PD(d)$ and some $A \\in \\GL(d)$ the law $\\mu_\\Sigma$ is the image under $A$ of a product of probability measures on $\\RR$, then $\\mu_I$ is the centred Gaussian of covariance",
+  "id": "K094"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 349,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "+ s'^2\\omega^2))^{\\gamma_i}$ telescope. \\item \\emph{(The Gaussian.)} For $b > 0$ and $\\Sigma \\in \\PD(d)$ written $\\Sigma = Q\\diag(\\sigma_1^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\mu_I$ on $\\RR^d$ (such a $\\Psi$ is continuous, nonnegative and zero at $0$, the hypotheses of \\prog{affine v0.1}{Prop.~4.4, p.~38}), and for $\\Sigma \\in \\PD(d)$ let $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, the affine orbit of $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}. If for some $\\Sigma \\in \\PD(d)$ and some $A \\in \\GL(d)$ the law $\\mu_\\Sigma$ is the image under $A$ of a product of probability measures on $\\RR$, then $\\mu_I$ is the centred Gaussian of covariance $2bI$ for some $b \\ge 0$; and if $b > 0$, the matrix $A^{-1}\\Sigma A^{-\\tp}$ is diagonal, that is $A = \\Sigma^{1/2}QD$ with $Q \\in \\Orth(d)$ and $D$ diagonal. Conversely, when $\\mu_I$ is such a Gaussian, $\\mu_\\Sigma$ is the image under every such $A$ of a product law. \\end{enumerate} \\end{proposition}",
+  "id": "K095"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 351,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\mu_I$ on $\\RR^d$ (such a $\\Psi$ is continuous, nonnegative and zero at $0$, the hypotheses of \\prog{affine v0.1}{Prop.~4.4, p.~38}), and for $\\Sigma \\in \\PD(d)$ let $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, the affine orbit of $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}. If for some $\\Sigma \\in \\PD(d)$ and some $A \\in \\GL(d)$ the law $\\mu_\\Sigma$ is the image under $A$ of a product of probability measures on $\\RR$, then $\\mu_I$ is the centred Gaussian of covariance $2bI$ for some $b \\ge 0$; and if $b > 0$, the matrix $A^{-1}\\Sigma A^{-\\tp}$ is diagonal, that is $A = \\Sigma^{1/2}QD$ with $Q \\in \\Orth(d)$ and $D$ diagonal. Conversely, when $\\mu_I$ is such a Gaussian, $\\mu_\\Sigma$ is the image under every such $A$ of a product law. \\end{enumerate} \\end{proposition}",
+  "id": "K096"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 412,
+  "zone": "proof:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1(2)",
+  "context": "\\emph{Clause (2).} The factor $\\nu^{(i)}_{0,\\sigma_i}$ is the centred Gaussian of variance $2b\\sigma_i^2$, with transform $e^{-b\\sigma_i^2x^2}$. So the transform of $\\mu_{Q;0,\\sigma} = Q_*\\mu^\\otimes_{0,\\sigma}$ at $\\omega$ is \\[ \\prod_i\\exp[-b\\sigma_i^2(Q^{\\tp}\\omega)_i^2] = \\exp[-b\\langle Q^{\\tp}\\omega,\\diag(\\sigma^2)Q^{\\tp}\\omega\\rangle] = e^{-b\\langle\\omega,\\Sigma\\omega\\rangle} , \\] the transform of the centred Gaussian of covariance $2b\\Sigma$, and a law is determined by its transform. This is the computation of \\prog{affine v0.1}{Prop.~F.1(2)}.",
+  "id": "K097"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1400,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026spatial",
+  "locator": "Thm.~7.3, p.~37",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K101"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1411,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026spatial",
+  "locator": "Lem.~7.6",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K102"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1411,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Lem.~2.7, p.~12",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K103"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1412,
+  "zone": "prose",
+  "macro": "progpaper",
+  "key": "fagerstrom2026cone",
+  "locator": "",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K104"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1421,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Rem.~7.4",
+  "context": "\\emph{The Gaussian} is separable (Proposition~\\ref{prop:separable-frame}(2)), so a step is $d$ passes of any one-dimensional method. Which recursive Gaussians on the line are scale spaces is settled in \\prog{V-cone v0.1}{Rem.~7.4}. On a grid the sampled Gaussian family is measured, not proved, to fail the hemigroup property, its increments failing positivity at small scales (in the theory paper, after Proposition~\\thnum{prop:sampled-laplace-exact}).",
+  "id": "K105"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1426,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~7.8(5), Rem.~7.10",
+  "context": "\\emph{The stable and Student-t corners} have no realization by first-order sections on the line, and they are not limits of families that have one \\prog{V-cone v0.1}{Prop.~7.8(5), Rem.~7.10}. Their transfers in the plane are explicit functions of $|\\omega|$ \\prog{iso v0.1}{Prop.~3.12(3)--(4), pp.~16--17}, so a step is a multiplication in the transform domain, at the cost of the transform division of Section~\\ref{sec:computation-solvers}. On a torus that computes the periodized kernel. Whether its samples, and the increments between them, are positive, and how much it aliases, is not established here, and none of it was measured.",
+  "id": "K106"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1428,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026isotropic",
+  "locator": "Prop.~3.12(3)--(4), pp.~16--17",
+  "context": "\\emph{The stable and Student-t corners} have no realization by first-order sections on the line, and they are not limits of families that have one \\prog{V-cone v0.1}{Prop.~7.8(5), Rem.~7.10}. Their transfers in the plane are explicit functions of $|\\omega|$ \\prog{iso v0.1}{Prop.~3.12(3)--(4), pp.~16--17}, so a step is a multiplication in the transform domain, at the cost of the transform division of Section~\\ref{sec:computation-solvers}. On a torus that computes the periodized kernel. Whether its samples, and the increments between them, are positive, and how much it aliases, is not established here, and none of it was measured.",
+  "id": "K107"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1437,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~3.3, pp.~15--16",
+  "context": "\\emph{The Cin rays} are different. The Cin ray of step $\\tau > 0$ is a pure-jump family. It has no Gaussian part, and its kernels jump by every length up to $\\tau$, with the \\Levy{} density $1/(2|v|)$ on $0 < |v| < \\tau$. It is a corner because its exponent spans an extreme ray of the cone: every admissible exponent is a unique superposition of the Gaussian ray and the Cin rays \\prog{V-cone v0.1}{Prop.~3.3, pp.~15--16}. Its profile is $k = \\mathbf{1}_{(0,\\tau)}$, and its exponent is $\\Cin(\\tau\\omega)$, with $\\Cin(z) := \\int_0^z(1 - \\cos v)\\,dv/v$ the entire cosine integral \\prog{V-cone v0.1}{Lemma~3.1(1), p.~13}. By the \\Levy{}--Khintchine formula each jump length $v$ of its \\Levy{} measure contributes $1 - \\cos(v\\omega)$ per unit mass. The isotropic Cin ray in the plane puts the jumps of each length uniformly on circles, and a jump length $v$ contributes $1 - J_0(v|\\omega|)$, the circle average of $1 - \\cos$.",
+  "id": "K108"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1439,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Lemma~3.1(1), p.~13",
+  "context": "\\emph{The Cin rays} are different. The Cin ray of step $\\tau > 0$ is a pure-jump family. It has no Gaussian part, and its kernels jump by every length up to $\\tau$, with the \\Levy{} density $1/(2|v|)$ on $0 < |v| < \\tau$. It is a corner because its exponent spans an extreme ray of the cone: every admissible exponent is a unique superposition of the Gaussian ray and the Cin rays \\prog{V-cone v0.1}{Prop.~3.3, pp.~15--16}. Its profile is $k = \\mathbf{1}_{(0,\\tau)}$, and its exponent is $\\Cin(\\tau\\omega)$, with $\\Cin(z) := \\int_0^z(1 - \\cos v)\\,dv/v$ the entire cosine integral \\prog{V-cone v0.1}{Lemma~3.1(1), p.~13}. By the \\Levy{}--Khintchine formula each jump length $v$ of its \\Levy{} measure contributes $1 - \\cos(v\\omega)$ per unit mass. The isotropic Cin ray in the plane puts the jumps of each length uniformly on circles, and a jump length $v$ contributes $1 - J_0(v|\\omega|)$, the circle average of $1 - \\cos$.",
+  "id": "K109"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 58,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4), p.~38",
+  "context": "The identities of the next subsection are proved for the isotropic \\Matern{} kernel. A pyramid need not be isotropic, and two other kinds of kernel occur in this paper. The \\Matern{} kernel of any shape $\\Sigma$, the affine orbit of \\prog{affine v0.1}{Prop.~4.4(4), p.~38}, is the image of an isotropic law under a linear map. A frame family of Proposition~\\ref{prop:separable-frame}(1) with a matrix $A$ that is not diagonal is the image of an axis-aligned law. Before the identities, then, one needs to know what a linear map does to the jet of a level. The next lemma answers this for any probability law and an integrable signal. When the level is of class $C^2$, its jet transforms as a tensor, through the inverse transpose of the map.",
+  "id": "K118"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 77,
+  "zone": "statement:lem:affine-jet",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "Let $\\mu$ be a probability measure on $\\RR^d$, $f \\in L^1(\\RR^d)$ and $u := \\mu * f$. Then $(A_*\\mu) * D_Af = D_Au$. If $u$ is of class $C^2$, then so is $D_Au$, and \\[ \\nabla(D_Au)(x) = |\\det A|^{-1}A^{-\\tp}\\,\\nabla u(A^{-1}x) , \\qquad \\nabla^2(D_Au)(x) = |\\det A|^{-1}A^{-\\tp}\\,\\nabla^2u(A^{-1}x)\\,A^{-1} . \\] In particular, for the affine orbit $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, $\\Sigma \\in \\PD(d)$, of an isotropic law $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}, with $\\Sigma^{1/2}$ the positive square root, $\\mu_\\Sigma * f = D_{\\Sigma^{1/2}}\\bigl[\\mu_I * D_{\\Sigma^{1/2}}^{-1}f\\bigr]$. \\end{lemma}",
+  "id": "K119"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 128,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4),\np.~38",
+  "context": "One octave of the \\Matern{} pyramid is the \\Matern{} kernel of index $1$, the law $L_{ct}$ with transform $(1 + c^2t^2|\\omega|^2)^{-1}$, whose density is written $G_{ct}$ below (Theorem~\\ref{thm:matern-pyramid}(1); the kernel itself is \\prog{affine v0.1}{Prop.~4.4(4), p.~38}). The step is one implicit heat step, so its Laplacian is exactly a multiple of the level difference. This subsection derives the rest of the second-order jet from that identity. It runs as follows. \\begin{itemize} \\item The Riesz transform, whose second-order products turn the Laplacian into the second derivatives. \\item The second-order jet of one step (Proposition~\\ref{prop:matern-hessian}). \\item The same jet read on two consecutive levels of a pyramid (Theorem~\\ref{cor:hessian-from-level-difference}). \\item What the identities do not give: how rough the Hessian read from a level difference is, for one step and for finitely many steps from a raw image. \\end{itemize}",
+  "id": "K120"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 200,
+  "zone": "statement:prop:matern-hessian@51755b2ff2d3+4f27480a777b, prop:matern-hessian-riesz@b316b8ed64ca+33fb35deb7f0",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4), p.~38",
+  "context": "\\begin{proposition}[the second-order jet of an image under the \\Matern{} law of index $1$] \\label{prop:matern-hessian}\\label{prop:matern-hessian-riesz} Let $d \\ge 1$ and $t > 0$, and let $G_t$ be the density of the \\Matern{} law of index $1$ at $\\Sigma = t^2I$, $\\widehat{G_t}(\\omega) = (1 + t^2|\\omega|^2)^{-1}$ \\prog{affine v0.1}{Prop.~4.4(4), p.~38}, with $\\widehat f(\\omega) = \\int e^{i\\langle\\omega,x\\rangle}f(x)\\,dx$ extended to $L^2(\\RR^d)$ by Plancherel. For $i, j \\le d$ let $R_iR_j$ be the operator on $L^2(\\RR^d)$ with multiplier $-\\omega_i\\omega_j/|\\omega|^2$, the product of the Riesz transforms $R_i$ and $R_j$, whose multipliers are $\\sqrt{-1}\\,\\omega_i/|\\omega|$ and $\\sqrt{-1}\\,\\omega_j/|\\omega|$ (the other sign convention gives the same product). Let $f \\in L^2(\\RR^d)$ and $u := G_t * f$. \\begin{enumerate} \\item \\emph{(The gradient is a convolution of $f$ with an integrable kernel.)} For each $k$ the distributional derivative $\\partial_kG_t$ is a function in $L^1(\\RR^d)$, with $\\|\\partial_kG_t\\|_1 \\le 1/t$, and the weak derivative of $u$ is $\\partial_ku = (\\partial_kG_t) * f$. \\item \\emp",
+  "id": "K131"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 241,
+  "zone": "proof:prop:matern-hessian",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4), p.~38",
+  "context": "\\begin{proof} \\emph{The kernel.} Let $p_s(x) := (2\\pi s)^{-d/2}e^{-|x|^2/2s}$ for $s > 0$, and $G^\\circ_t(x) := \\int_0^\\infty e^{-v}p_{2vt^2}(x)\\,dv$. By Tonelli $G^\\circ_t \\ge 0$ and $\\int G^\\circ_t = \\int_0^\\infty e^{-v}dv = 1$. By Fubini and $\\widehat{p_s}(\\omega) = e^{-s|\\omega|^2/2}$, \\[ \\widehat{G^\\circ_t}(\\omega) = \\int_0^\\infty e^{-v}e^{-vt^2|\\omega|^2}\\,dv = (1 + t^2|\\omega|^2)^{-1} . \\] The finite measures $G_t\\,dx$ and $G^\\circ_t\\,dx$ therefore have the same transform, hence are equal, and $G_t = G^\\circ_t$ almost everywhere. Every clause is unchanged when $G_t$ is changed on a null set, so from here on $G_t = G^\\circ_t$. (This is the law of $t\\sqrt{2V}\\,Z$ of \\prog{affine v0.1}{Prop.~4.4(4), p.~38}, with $V$ exponential of mean $1$. Only its transform is used.)",
+  "id": "K132"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 790,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~7.2, pp.~60--61",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the eve",
+  "id": "K134"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 792,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Def.~5.1",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences.",
+  "id": "K135"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 795,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Prop.~5.6(1), p.~60",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences. The same appendix closes with the line case of Proposition~\\ref{prop:grid-jet}(3). In the plane the first finding carries over for the $(2d+1)$-point resolvent, as Proposition~\\ref{prop:grid-jet}(1). For the isotropic step the readout has no counterpart. In $d",
+  "id": "K136"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 797,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Prop.~5.7, pp.~61--62",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences. The same appendix closes with the line case of Proposition~\\ref{prop:grid-jet}(3). In the plane the first finding carries over for the $(2d+1)$-point resolvent, as Proposition~\\ref{prop:grid-jet}(1). For the isotropic step the readout has no counterpart. In $d \\ge 2$ the Helmholtz operator has no first-order differential factors with constant coefficients (Lemma~\\ref{lem:no-first-order-factorization",
+  "id": "K137"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 798,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Example~5.9, pp.~63--65, and App.~B",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences. The same appendix closes with the line case of Proposition~\\ref{prop:grid-jet}(3). In the plane the first finding carries over for the $(2d+1)$-point resolvent, as Proposition~\\ref{prop:grid-jet}(1). For the isotropic step the readout has no counterpart. In $d \\ge 2$ the Helmholtz operator has no first-order differential factors with constant coefficients (Lemma~\\ref{lem:no-first-order-factorization}), and a $(2d+1)$-point level is one solve with no sections to read.",
+  "id": "K138"
+ }
+]

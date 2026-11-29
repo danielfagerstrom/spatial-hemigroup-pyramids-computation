@@ -1,0 +1,959 @@
+% Section 5: blueprint chapter 8 (08-jet.tex). Statements and proofs transcribed verbatim under
+% their markers; the leads and the connecting prose are this paper's own. The blueprint splits
+% clauses (2)-(4) of prop:matern-hessian off as prop:matern-hessian-riesz, whose proof of record is
+% a pointer into the other's; the paper prints the statement once, under one marker naming both.
+
+\section{The jet of a pyramid}
+\label{ch:jet}
+
+A pyramid is computed to be read, and feature detectors read more than its values. They read the
+derivatives of each level, the gradient for edges and the Hessian for blobs and ridges. Together
+these form the \emph{$N$-jet} of Koenderink and van Doorn: the partial derivatives up to order $N$
+of the smoothed image at the scale of the level \cite[pp.~369--370]{koenderink1987representation}. This
+section uses them without normalization by the scale.
+
+In a Gaussian scale space each component of the jet costs one more filter, a derivative of the
+Gaussian applied to the image. A pyramid stores less. It stores its levels, and in the Laplacian
+pyramid of Burt and Adelson the differences of consecutive levels \cite{burt1983laplacian}, each
+level minus the next one expanded back to its grid. The levels are the records $\mu_t * f$ of
+Section~\ref{sec:theory-matern} at the knots, and the identities below hold between the records at
+any two scales $t$ and $qt$. For the \Matern{} pyramid one component of the jet costs one
+subtraction. The difference of two consecutive records, taken on the finer grid before decimation,
+is a multiple of the Laplacian of the coarser one
+(Proposition~\thnum{prop:laplacian-pyramid} of \theorypaper{}). That difference is formed during the
+step.
+
+This section asks which other components of the jet are \emph{identities} of the \Matern{}
+pyramid. Here an identity is an exact expression of a component in the levels and their
+differences, through a fixed operator that adds no smoothing: a constant factor, as for the
+Laplacian, or a bounded operator of order $0$, such as the second-order Riesz transforms below.
+The gradient, read through a convolution with an integrable kernel, is not of this kind. A detector
+that reads a component through an identity needs no extra smoothing filter, and it reads the
+component with no error. An approximation, as the difference of two Gaussian levels is for the
+Laplacian, carries its error into whatever the detector computes.
+
+The section treats orders $1$ and $2$ at index $1$, on the continuum and on the grid. The
+identities relate the output of one octave step of the pyramid of
+Theorem~\ref{thm:matern-pyramid} to its input, so the order they reach is what one step gives.
+One step of index $1$ maps $L^2$ into $H^2$ and in general no further. So the derivatives of order
+$3$ and more of its output need not be in $L^2$. Where $i$ and $j$ index the axes, the imaginary
+unit is written $\sqrt{-1}$. The section runs as follows.
+\begin{itemize}
+\item Section~\ref{sec:jet-frame} says what a linear change of frame does to the jet of a level,
+for any law (Lemma~\ref{lem:affine-jet}). For the \Matern{} kernel it reduces every shape to the
+isotropic one.
+\item Section~\ref{sec:jet-matern} gives the second-order jet of one continuum \Matern{} step
+(Proposition~\ref{prop:matern-hessian}) and reads it on a pyramid
+(Theorem~\ref{cor:hessian-from-level-difference}). Its Hessian is an identity in the level
+difference, through the second-order Riesz transform. The identities do not smooth: in the Sobolev
+scale the Hessian tensor of the output of a step is no smoother than its input.
+\item Section~\ref{sec:jet-grid} treats the grid, for the discrete Helmholtz family of
+Proposition~\ref{prop:discrete-helmholtz} with the $(2d+1)$-point stencil, five points in the
+plane. The Laplacian identity and the diagonal of the Hessian carry over. A Hessian whose mixed
+entries are products of operators that square to the second differences needs a square root of the
+second difference, and no such real root is summable (Proposition~\ref{prop:grid-jet}). The
+central mixed difference is still a bounded operator of the level difference.
+\end{itemize}
+
+\subsection{The jet under a change of frame}
+\label{sec:jet-frame}
+
+The identities of the next subsection are proved for the isotropic \Matern{} kernel. A pyramid
+need not be isotropic, and two other kinds of kernel occur in this paper. The \Matern{} kernel of
+any shape $\Sigma$, the affine orbit of \prog{affine v0.1}{Prop.~4.4(4), p.~38}, is the image of an
+isotropic law under a linear map. A frame family of Proposition~\ref{prop:separable-frame}(1) with
+a matrix $A$ that is not diagonal is the image of an axis-aligned law. Before the identities, then,
+one needs to know what a linear map does to the jet of a level. The next lemma answers this for
+any probability law and an integrable signal. When the level is of class $C^2$, its jet transforms
+as a tensor, through the inverse transpose of the map.
+
+% shared with blueprint lem:affine-jet
+\begin{lemma}[the jet under the affine group]
+\label{lem:affine-jet}
+For $A \in \GL(d)$ write $D_Af := |\det A|^{-1}f(A^{-1}\,\cdot)$.
+
+Let $\mu$ be a probability measure on $\RR^d$, $f \in L^1(\RR^d)$ and $u := \mu * f$. Then
+$(A_*\mu) * D_Af = D_Au$. If $u$ is of class $C^2$, then so is $D_Au$, and
+\[
+  \nabla(D_Au)(x) = |\det A|^{-1}A^{-\tp}\,\nabla u(A^{-1}x) , \qquad
+  \nabla^2(D_Au)(x) = |\det A|^{-1}A^{-\tp}\,\nabla^2u(A^{-1}x)\,A^{-1} .
+\]
+In particular, for the affine orbit $\mu_\Sigma := (\Sigma^{1/2})_*\mu_I$, $\Sigma \in \PD(d)$, of an
+isotropic law $\mu_I$ \prog{affine v0.1}{Prop.~4.4, p.~38}, with $\Sigma^{1/2}$ the positive square
+root, $\mu_\Sigma * f = D_{\Sigma^{1/2}}\bigl[\mu_I *
+D_{\Sigma^{1/2}}^{-1}f\bigr]$.
+\end{lemma}
+
+% proof of lem:affine-jet
+\begin{proof}
+The image measure $A_*\mu$ satisfies $\int g\,d(A_*\mu) = \int g(Az)\,\mu(dz)$ for every
+measurable $g \ge 0$, and for every $g$ for which either side converges absolutely. Apply it to
+$g := D_Af(x - \cdot)$. At every $x$ where either side converges absolutely, so does the other, and
+\[
+  \bigl((A_*\mu) * D_Af\bigr)(x) = \int D_Af(x - Az)\,\mu(dz)
+   = |\det A|^{-1}\int f(A^{-1}x - z)\,\mu(dz) = D_Au(x) ,
+\]
+the factor $|\det A|^{-1}$ coming from the definition of $D_A$.
+The orbit identity is the same computation with $A = \Sigma^{1/2}$ and $f$ replaced by
+$D_{\Sigma^{1/2}}^{-1}f$, since $\mu_\Sigma = (\Sigma^{1/2})_*\mu_I$.
+
+If $u$ is of class $C^2$, then $D_Au = |\det A|^{-1}\,u \circ A^{-1}$ is the composite of $u$ with a
+linear map, hence of class $C^2$, with differential $|\det A|^{-1}Du(A^{-1}x)A^{-1}$. Its gradient
+is the vector $v$ with
+\[
+  \langle v, w\rangle = |\det A|^{-1}\langle\nabla u(A^{-1}x), A^{-1}w\rangle
+  \qquad \text{for every } w,
+\]
+that is $v = |\det A|^{-1}A^{-\tp}\nabla u(A^{-1}x)$. Its second differential is
+$|\det A|^{-1}D^2u(A^{-1}x)[A^{-1}\cdot, A^{-1}\cdot]$. The matrix of this form in the standard
+basis has the entries
+\[
+  |\det A|^{-1}\sum_{a,b}(A^{-1})_{ai}(A^{-1})_{bj}\,\partial_a\partial_bu(A^{-1}x) ,
+\]
+which are the entries of $|\det A|^{-1}A^{-\tp}\nabla^2u(A^{-1}x)A^{-1}$. The proof uses no cited
+fact.
+\end{proof}
+
+By the orbit identity the image at shape $\Sigma$ is the isotropic image of the transported signal,
+transported back, and the tensor law transforms its jet. For the \Matern{} kernel the lemma
+therefore reduces every shape to the isotropic one. Take a signal smooth
+enough that the level is of class $C^2$ (a Schwartz signal, say). The gradient and Hessian of its
+\Matern{} image at shape $\Sigma$ are those of Proposition~\ref{prop:matern-hessian} at the
+isotropic shape for the transported signal, transformed by $\Sigma^{1/2}$. The transformation keeps
+the split into trace and traceless part only when $\Sigma$ is a multiple of $I$. At shape $\Sigma$
+the Laplacian identity becomes one for $\nabla\cdot\Sigma\nabla$. For a frame level with a general
+$A$ the lemma reduces the jet to that of the axis-aligned product law, a product of one-dimensional
+\Matern{} laws, whose jet is not treated here.
+
+\subsection{The second-order jet of the \Matern{} step}
+\label{sec:jet-matern}
+
+One octave of the \Matern{} pyramid is the \Matern{} kernel of index $1$, the law $L_{ct}$
+with transform $(1 + c^2t^2|\omega|^2)^{-1}$, whose density is written $G_{ct}$ below
+(Theorem~\ref{thm:matern-pyramid}(1); the kernel itself is \prog{affine v0.1}{Prop.~4.4(4),
+p.~38}). The step is one implicit heat step, so its Laplacian is exactly a multiple of the level
+difference. This subsection derives the rest of the second-order jet from that identity. It runs
+as follows.
+\begin{itemize}
+\item The Riesz transform, whose second-order products turn the Laplacian into the second
+derivatives.
+\item The second-order jet of one step (Proposition~\ref{prop:matern-hessian}).
+\item The same jet read on two consecutive levels of a pyramid
+(Theorem~\ref{cor:hessian-from-level-difference}).
+\item What the identities do not give: how rough the Hessian read from a level difference is, for
+one step and for finitely many steps from a raw image.
+\end{itemize}
+
+The \emph{Riesz transform} is the $d$-dimensional analogue of the Hilbert transform. In plain words,
+its $i$-th component $R_i$ is the first derivative $\partial_i$ with its order taken away: up to
+sign, $R_i = \partial_i(-\Delta)^{-1/2}$. It keeps the direction of a derivative and does not lower
+the smoothness of a function in the Sobolev scale. Each $R_i$ maps $H^s$ to itself, and the vector
+$(R_1f, \dots, R_df)$ is in $H^s$ exactly when $f$ is.
+
+The Riesz transform is defined in Stein's book \cite[Ch.~III \S 1, (5),
+p.~57, and (8), p.~58]{stein1970singular} and by Unser and Van De Ville \cite[\S II-B, p.~638]{unser2010wavelet}.
+As an operator, $R_i$ is the Fourier multiplier $\sqrt{-1}\,\omega_i/|\omega|$ on $L^2(\RR^d)$.
+The second source writes $-j\omega_i/|\omega|$, under the transform with $e^{-j\langle\omega,x\rangle}$. The kernel is the same. In space $R_i$ is
+the principal-value convolution with the odd kernel
+\[
+  \frac{\Gamma\bigl(\tfrac{d+1}{2}\bigr)}{\pi^{(d+1)/2}}\,\frac{x_i}{|x|^{d+1}} .
+\]
+At $d = 1$ this is the Hilbert kernel $1/(\pi x)$ \cite[p.~638]{unser2010wavelet}. The kernel
+decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a
+finite measure, whose transform would be continuous. Of its properties below, the invariance is
+background, and the regularity and the second-order products are used.
+\begin{itemize}
+\item \emph{Invariance.} It commutes with translations and dilations, and under a rotation of the
+image the vector turns with it \cite[Property~1, p.~639]{unser2010wavelet}. Up to a constant
+factor it is the only tuple of bounded operators on $L^2$ that commutes with translations and
+dilations and turns with every orthogonal map of the image, reflections included
+\cite[Ch.~III, Prop.~2, p.~58]{stein1970singular}. In the plane the reflections are needed:
+the tuple $(-R_2, R_1)$ also turns with every rotation. This is why it suits an isotropic scale
+space.
+\item \emph{Regularity.} It maps each Sobolev space $H^s$ to itself \cite[Property~5, p.~640]{unser2010wavelet}. It is bounded on $L^p$ for $1 < p < \infty$, and the cases $p = 1$ and
+$p = \infty$ fail, so a bounded image can have an unbounded Riesz transform
+\cite[(5), p.~638]{unser2010wavelet}.
+\item \emph{Second order.} The products $R_iR_j$ have the multipliers $-\omega_i\omega_j/|\omega|^2$.
+They turn a Laplacian into a Hessian, $\partial_i\partial_j = -R_iR_j\Delta$, and
+$\sum_iR_i^2 = -I$.
+\end{itemize}
+In image analysis the Riesz transform gives the \emph{monogenic signal}, the analytic signal of the
+plane, with the Riesz transform in place of the Hilbert transform \cite[p.~3136, and \S IV-B, pp.~3139--3140]{felsberg2001monogenic}. Felsberg and Sommer build on it the monogenic scale space, over the
+Poisson kernel rather than the Gaussian \cite[pp.~5--6]{felsberg2004monogenic}. Unser and Van
+De Ville build steerable wavelets and pyramids from it \cite[pp.~636--637]{unser2010wavelet}.
+In those works the Riesz transform is chosen as a design. Here it comes from the step. The relation
+$\partial_i\partial_j = -R_iR_j\Delta$ holds for every function in $H^2$. What index $1$ supplies is
+that the Laplacian of the output is a multiple of the level difference, so the Hessian of the output is a
+second-order Riesz transform of the step's own level difference.
+
+Read formally, the Hessian identity is one line. A step of range $t$ solves
+$(1 - t^2\Delta)u = f$, so $\Delta u = t^{-2}(u - f)$, and $\partial_i\partial_j = -R_iR_j\Delta$
+turns this into $\partial_i\partial_ju = t^{-2}R_iR_j(f - u)$. The next proposition makes the
+identity exact for every input $f \in L^2$, in clause (2). It also settles the other components a
+detector reads. The gradient is a convolution of $f$ with an integrable kernel (clause (1)). The
+traceless part of the Hessian is $t^{-2}(f - u)$ under an operator whose multiplier is homogeneous
+of degree $0$, with mean $0$ over the unit sphere (clause (3)). For $d \ge 2$ it is no convolution
+of $f$ with a finite measure (clause (4)).
+
+% Clauses (2)-(4) are also the blueprint's prop:matern-hessian-riesz, printed once here; its label
+% is set below so that the references to it resolve to this statement.
+% shared with blueprint prop:matern-hessian@840550666665+009578ac5811, prop:matern-hessian-riesz@b316b8ed64ca+33fb35deb7f0
+\begin{proposition}[the second-order jet of an image under the \Matern{} law of index $1$]
+\label{prop:matern-hessian}\label{prop:matern-hessian-riesz}
+Let $d \ge 1$ and $t > 0$, and let $G_t$ be the density of the \Matern{} law of index $1$ at
+$\Sigma = t^2I$, $\widehat{G_t}(\omega) = (1 + t^2|\omega|^2)^{-1}$
+\prog{affine v0.1}{Prop.~4.4(4), p.~38}, with
+$\widehat f(\omega) = \int e^{\sqrt{-1}\langle\omega,x\rangle}f(x)\,dx$ extended to $L^2(\RR^d)$ by Plancherel.
+For $i, j \le d$ let $R_iR_j$ be the operator on $L^2(\RR^d)$ with multiplier
+$-\omega_i\omega_j/|\omega|^2$, the product of the Riesz transforms $R_i$ and $R_j$, whose
+multipliers are $\sqrt{-1}\,\omega_i/|\omega|$ and $\sqrt{-1}\,\omega_j/|\omega|$ (the other sign
+convention gives the same product). Let $f \in L^2(\RR^d)$ and $u := G_t * f$.
+\begin{enumerate}
+\item \emph{(The gradient is a convolution of $f$ with an integrable kernel.)} For each $k$ the distributional derivative
+$\partial_kG_t$ is a function in $L^1(\RR^d)$, with $\|\partial_kG_t\|_1 \le 1/t$, and the weak
+derivative of $u$ is $\partial_ku = (\partial_kG_t) * f$.
+\item \emph{(The Hessian is a Riesz transform.)} $u$ is in the Sobolev space $H^2(\RR^d)$, and for all
+$i, j$
+\[
+  \partial_i\partial_ju = t^{-2}\,R_iR_j(f - u) .
+\]
+Its trace is $\Delta u = t^{-2}(u - f)$.
+\item \emph{(The traceless part.)} With $\delta_{ij}$ the Kronecker symbol,
+\[
+  \partial_i\partial_ju - \frac{\delta_{ij}}{d}\,\Delta u
+   = t^{-2}\Bigl(R_iR_j + \frac{\delta_{ij}}{d}\Bigr)(f - u) ,
+\]
+and the multiplier $\sigma_{ij}(\omega) := -\omega_i\omega_j/|\omega|^2 + \delta_{ij}/d$ of
+$R_iR_j + \delta_{ij}/d$ is homogeneous of degree $0$, with mean $0$ over the unit sphere.
+\item \emph{(The traceless part is no convolution of $f$ with a finite measure.)} Let $d \ge 2$. For no $i, j$ is there a finite
+complex Borel measure $\kappa$ on $\RR^d$ with
+$\partial_i\partial_ju - \tfrac{\delta_{ij}}{d}\Delta u = \kappa * f$ for every $f \in L^2(\RR^d)$;
+whereas the trace is $\Delta u = t^{-2}(G_t - \delta_0) * f$.
+\end{enumerate}
+\end{proposition}
+
+% proof of prop:matern-hessian
+\begin{proof}
+\emph{The kernel.} Let $p_s(x) := (2\pi s)^{-d/2}e^{-|x|^2/2s}$ for $s > 0$, and
+$G^\circ_t(x) := \int_0^\infty e^{-v}p_{2vt^2}(x)\,dv$. By Tonelli $G^\circ_t \ge 0$ and
+$\int G^\circ_t = \int_0^\infty e^{-v}dv = 1$. By Fubini and $\widehat{p_s}(\omega) = e^{-s|\omega|^2/2}$,
+\[
+  \widehat{G^\circ_t}(\omega) = \int_0^\infty e^{-v}e^{-vt^2|\omega|^2}\,dv = (1 + t^2|\omega|^2)^{-1} .
+\]
+The finite measures $G_t\,dx$ and $G^\circ_t\,dx$ therefore have the same transform, hence are equal,
+and $G_t = G^\circ_t$ almost everywhere. Every clause is unchanged when $G_t$ is changed on a null
+set, so from here on $G_t = G^\circ_t$. (This is the law of $t\sqrt{2V}\,Z$ of
+\prog{affine v0.1}{Prop.~4.4(4), p.~38}, with $V$ exponential of mean $1$. Only its transform is
+used.)
+
+\emph{Clause (1).} $\partial_kp_s(x) = -(x_k/s)\,p_s(x)$. The $k$-th coordinate of a Gaussian vector of
+law $p_s(x)\,dx$ is a centred Gaussian of variance $s$. Its first absolute moment gives
+\[
+  \int|\partial_kp_s| = s^{-1}\int|x_k|\,p_s(x)\,dx
+   = \frac{2}{s\sqrt{2\pi s}}\int_0^\infty y\,e^{-y^2/2s}\,dy = \Bigl(\frac{2}{\pi s}\Bigr)^{1/2} .
+\]
+At $s = 2vt^2$ this is
+$(\pi v)^{-1/2}t^{-1}$, and $\int_0^\infty e^{-v}(\pi v)^{-1/2}dv = \pi^{-1/2}\Gamma(\tfrac12) = 1$. By
+Tonelli the function $(x, v) \mapsto e^{-v}\partial_kp_{2vt^2}(x)$ is integrable on
+$\RR^d \times (0, \infty)$. So
+\[
+  H_k(x) := \int_0^\infty e^{-v}\partial_kp_{2vt^2}(x)\,dv
+\]
+defines a function in $L^1(\RR^d)$, and
+$\|H_k\|_1 \le \int\!\!\int e^{-v}|\partial_kp_{2vt^2}(x)|\,dx\,dv = 1/t$.
+Let $\phi$ be smooth with compact support. For each $s > 0$, integration by parts gives
+$\int p_s\,\partial_k\phi = -\int\partial_kp_s\,\phi$, since $p_s$ and $\partial_kp_s$ are integrable
+and $\phi$, $\partial_k\phi$ are bounded. Multiply by $e^{-v}$ at $s = 2vt^2$ and integrate in $v$.
+Both double integrals converge absolutely, $\phi$ and $\partial_k\phi$ being bounded, so Fubini on
+both sides gives $\int G_t\,\partial_k\phi = -\int H_k\,\phi$: the distributional derivative
+$\partial_kG_t$ is $H_k$.
+
+Let $f \in L^2$ and $\phi$ smooth with compact support. The function
+\[
+  \beta(y) := \int|G_t(x - y)|\,|\partial_k\phi(x)|\,dx
+\]
+is bounded by $\|G_t\|_1\sup|\partial_k\phi|$ and integrable, with
+$\int\beta = \|G_t\|_1\|\partial_k\phi\|_1$ by Tonelli. So $\beta \in L^2$, and
+$|f|\,\beta \le |f|^2 + \beta^2$ is integrable. By Tonelli the double integral
+\[
+  \int\!\!\int|G_t(x - y)|\,|f(y)|\,|\partial_k\phi(x)|\,dy\,dx = \int|f|\,\beta
+\]
+is finite, so Fubini and the substitution $x = z + y$ give
+\[
+  \int u\,\partial_k\phi = \int f(y)\int G_t(z)\,\partial_k\phi(z + y)\,dz\,dy
+   = -\int f(y)\int H_k(z)\,\phi(z + y)\,dz\,dy = -\int(H_k * f)\,\phi ,
+\]
+the middle step being $\partial_kG_t = H_k$ tested against the translate $\phi(\cdot + y)$, and the
+last the same computation for $H_k \in L^1$ in place of $G_t$. The same argument with the indicator
+of a compact set in place of $\partial_k\phi$, for $G_t$ and for $H_k$, shows that $u$ and $H_k * f$
+are locally integrable. So the weak derivative of $u$ is $\partial_ku = H_k * f$.
+
+\emph{The transform on $L^2$, read against Schwartz functions.} For $W \in L^2$ and $\psi$ a
+Schwartz function, $\int\widehat\psi\,W = \int\psi\,\widehat W$. This is the multiplication formula.
+For Schwartz $W$ it is Fubini, and both sides are continuous in $W \in L^2$ by the Cauchy--Schwarz
+inequality and Plancherel, Schwartz functions being dense in $L^2$. These pairings determine
+$\widehat W$ in $L^2$. Two locally integrable functions with the same integrals against every smooth
+function with compact support are equal almost everywhere.
+
+\emph{Weak derivatives from the transform.} If $W \in L^2$ and $-\sqrt{-1}\,\omega_k\widehat W \in L^2$,
+the function $W_k \in L^2$ with the transform $-\sqrt{-1}\,\omega_k\widehat W$ is the weak derivative
+$\partial_kW$. For $\phi$ smooth with compact support, let $\chi$ be the Schwartz function with
+$\widehat\chi = \phi$. Then $\sqrt{-1}\,\omega_k\chi$ has the transform $\partial_k\phi$, and the
+multiplication formula gives
+$\int W\,\partial_k\phi = \int\sqrt{-1}\,\omega_k\chi\,\widehat W = -\int\chi\,\widehat{W_k}
+= -\int W_k\,\phi$.
+
+\emph{Clause (2).} Let $f \in L^2$. For a Schwartz function $\psi$, $\widehat\psi$ is integrable and
+bounded, so the Fubini argument of clause (1), with $\widehat\psi$ in place of $\partial_k\phi$, and
+then Fubini once more in $(z, \omega)$, give
+\[
+  \int\widehat\psi\,u = \int f(y)\int G_t(z)\,\widehat\psi(z + y)\,dz\,dy
+   = \int f(y)\,\widehat{\widehat{G_t}\psi}(y)\,dy = \int\widehat{G_t}\,\psi\,\widehat f ,
+\]
+the last step by the multiplication formula, $\widehat{G_t}\psi$ being a Schwartz function. Let
+$W \in L^2$ have the transform $\widehat{G_t}\widehat f$, which is in $L^2$ since
+$0 < \widehat{G_t} \le 1$. Then $\int\widehat\psi\,W = \int\psi\,\widehat{G_t}\widehat f$ as well. So
+$u - W$ has integral $0$ against every Schwartz function, every Schwartz function being a transform.
+As $u$ is locally integrable (clause (1)), $u = W$ almost everywhere: $u \in L^2$ and
+$\widehat u = \widehat{G_t}\widehat f$. Since $|\omega_k|\,\widehat{G_t}(\omega) \le 1/(2t)$ and
+$|\omega_i\omega_j|\,\widehat{G_t}(\omega) \le t^{-2}$, the rule applied once and twice gives weak
+derivatives of $u$ of order $1$ and $2$ in $L^2$. So $u \in H^2$, and the weak derivative
+$\partial_i\partial_ju$ so obtained has the transform
+$(-\sqrt{-1}\,\omega_i)(-\sqrt{-1}\,\omega_j)\widehat u = -\omega_i\omega_j\widehat{G_t}\widehat f$. Weak
+derivatives in $L^2$ are unique almost everywhere, since they have the same integrals against every
+smooth function with compact support. So every $\partial_i\partial_ju \in L^2$ has this transform. For
+$\omega \ne 0$,
+\[
+  -\frac{\omega_i\omega_j}{1 + t^2|\omega|^2}
+   = -\frac{\omega_i\omega_j}{|\omega|^2}\cdot t^{-2}\,\frac{t^2|\omega|^2}{1 + t^2|\omega|^2}
+   = -\frac{\omega_i\omega_j}{|\omega|^2}\cdot t^{-2}\bigl(1 - \widehat{G_t}(\omega)\bigr) ,
+\]
+and $(1 - \widehat{G_t})\widehat f$ is the transform of $f - u$. So the two sides of the identity have
+equal transforms. Summing over $i = j$, $\sum_i\omega_i^2/|\omega|^2 = 1$ gives
+$\Delta u = -t^{-2}(f - u)$.
+
+\emph{Clause (3).} Subtract $\delta_{ij}/d$ times the trace from clause (2). $\sigma_{ij}$ is homogeneous
+of degree $0$. Over the unit sphere, $\omega_i\omega_j$ has mean $0$ for $i \ne j$, by the reflection
+$\omega_i \mapsto -\omega_i$. And $\omega_i^2$ has mean $1/d$, since the $d$ means are equal by the
+permutations of the coordinates and add up to $1$.
+
+\emph{Clause (4).} The trace: $\Delta u = t^{-2}(u - f) = t^{-2}(G_t - \delta_0) * f$. Suppose
+$\kappa$ is a finite complex measure with $\partial_i\partial_ju - \tfrac{\delta_{ij}}{d}\Delta u = \kappa * f$
+for every $f \in L^2$. Here $(\kappa * f)(x) := \int f(x-y)\,\kappa(dy)$. By Minkowski's integral
+inequality the function $x \mapsto \int|f(x - y)|\,|\kappa|(dy)$ has $L^2$ norm at most
+$|\kappa|(\RR^d)\,\|f\|_2$, so the integral converges absolutely for almost every $x$. By Tonelli it
+does not depend on the representative of $f$ for almost every $x$. Write
+$\widehat\kappa(\omega) := \int e^{\sqrt{-1}\langle\omega,x\rangle}\kappa(dx)$, which is continuous
+and bounded by the total variation of $\kappa$. By clause (3) the left-hand side has the transform
+$m\widehat f$, with $m(\omega) := t^{-2}\sigma_{ij}(\omega)(1 - \widehat{G_t}(\omega))$ and
+$|m| \le 2t^{-2}$. Let $f$ be a Schwartz function. The right-hand side equals the left-hand side,
+so it is in $L^2$, and its pairings with Schwartz functions determine its transform. For a Schwartz
+function $\psi$, Fubini, the multiplication formula for the translate $f(\cdot - y)$, whose
+transform is $e^{\sqrt{-1}\langle\omega,y\rangle}\widehat f(\omega)$, and Fubini again give
+\[
+  \int\widehat\psi\,(\kappa * f) = \int\!\!\int\widehat\psi(x)\,f(x - y)\,dx\,\kappa(dy)
+   = \int\!\!\int\psi(\omega)\,e^{\sqrt{-1}\langle\omega,y\rangle}\widehat f(\omega)\,d\omega\,\kappa(dy)
+   = \int\psi\,\widehat\kappa\,\widehat f .
+\]
+So $\kappa * f$ has the transform $\widehat\kappa\widehat f$. Taking for $f$ the Schwartz function
+whose transform is a smooth bump function positive on the ball $|\omega| < n$ gives
+$\widehat\kappa = m$ almost everywhere on that ball, and, $n$ being arbitrary, almost everywhere.
+Let $\phi$ be smooth with compact support. For $\lambda > 0$ the dilation $\omega \mapsto \lambda\omega$
+preserves null sets, so by Fubini
+\[
+  \begin{aligned}
+  \int m(\lambda\omega)\,\phi(\omega)\,d\omega
+   &= \int\widehat\kappa(\lambda\omega)\,\phi(\omega)\,d\omega
+   = \int\widehat\phi(\lambda x)\,\kappa(dx) \\
+   &\to \widehat\phi(0)\,\kappa(\{0\}) = \kappa(\{0\})\int\phi
+  \qquad (\lambda \to \infty) ,
+  \end{aligned}
+\]
+by dominated convergence against $|\kappa|$, since $\widehat\phi$ is a Schwartz function, bounded and
+tending to $0$ at infinity. For $\omega \ne 0$,
+$m(\lambda\omega) = t^{-2}\sigma_{ij}(\omega)(1 - (1 + t^2\lambda^2|\omega|^2)^{-1})$, which tends to
+$t^{-2}\sigma_{ij}(\omega)$. So the left-hand side tends to $t^{-2}\int\sigma_{ij}\phi$, by dominated
+convergence against $2t^{-2}|\phi|$. Hence $\int(t^{-2}\sigma_{ij} - \kappa(\{0\}))\phi = 0$ for every
+such $\phi$, and the bounded function $t^{-2}\sigma_{ij} - \kappa(\{0\})$ vanishes almost everywhere. It
+therefore vanishes at every point where it is continuous. Indeed, around a point where it does not
+vanish, a ball would be a set of positive measure on which it does not vanish. It is continuous
+on $\RR^d \setminus \{0\}$, so $\sigma_{ij}$ would be constant there, equal to $t^2\kappa(\{0\})$.
+But $\sigma_{ij}$ is not constant on $\RR^d \setminus \{0\}$. For $i = j$,
+$\sigma_{ii}(e_i) = 1/d - 1$ and $\sigma_{ii}(e_k) = 1/d$ for $k \ne i$. For $i \ne j$,
+$\sigma_{ij}(e_i) = 0$ and $\sigma_{ij}((e_i + e_j)/\sqrt2) = -\tfrac12$. Both need $d \ge 2$.
+
+The proof uses no cited fact.
+\end{proof}
+
+Clause (4) rests on the Hessian's multiplier at high frequency, and there index $1$ differs from
+the integer indices $\gamma \ge 2$. At such a $\gamma$ the multiplier
+$-\omega_i\omega_j(1 + t^2|\omega|^2)^{-\gamma}$ tends to $0$ at infinity. At index $1$ it differs
+from the nonconstant function $-t^{-2}\omega_i\omega_j/|\omega|^2$ of degree $0$ by a term tending
+to $0$. The other indices are not treated here.
+
+On a pyramid the input of a step is a record and its output is the record one octave later. The
+next theorem restates the proposition in these terms, with the level difference
+$b := u_0 - u_1$, taken before decimation, in place of $f - u$. The notation changes with it. In
+the proposition $t$ is the range of the step. On the pyramid the step from scale $t$ to scale $qt$
+has the range $ct$, so the theorem writes $ct$ where the proposition writes $t$. The paragraphs on
+roughness below write $r$ for a range.
+
+% shared with blueprint cor:hessian-from-level-difference
+\begin{theorem}[the Hessian of a level from its level difference]
+\label{cor:hessian-from-level-difference}
+Let $d \ge 1$ and $c, t > 0$, let $u_0 \in L^2(\RR^d)$, $u_1 := G_{ct} * u_0$ the image one octave
+step later, with $G_{ct}$ the density of Proposition~\ref{prop:matern-hessian} at the range $ct$, and
+$b := u_0 - u_1$ the level difference. Then $u_1 \in H^2(\RR^d)$, $\partial_ku_1 = (\partial_kG_{ct}) * u_0$
+with $\|\partial_kG_{ct}\|_1 \le (ct)^{-1}$, and
+\[
+  \Delta u_1 = -(ct)^{-2}\,b, \qquad \partial_i\partial_ju_1 = (ct)^{-2}\,R_iR_j\,b, \qquad
+  \partial_i\partial_ju_1 - \frac{\delta_{ij}}{d}\Delta u_1
+   = (ct)^{-2}\Bigl(R_iR_j + \frac{\delta_{ij}}{d}\Bigr)b.
+\]
+\end{theorem}
+
+% proof of cor:hessian-from-level-difference
+\begin{proof}
+Apply Proposition~\ref{prop:matern-hessian} with the range $ct > 0$ in place of $t$ and
+$f := u_0 \in L^2(\RR^d)$, so that $u = u_1$ and $f - u = b$. Clause (1) gives the weak derivative
+$\partial_ku_1 = (\partial_kG_{ct}) * u_0$ and the bound $\|\partial_kG_{ct}\|_1 \le (ct)^{-1}$. Clause (2),
+which is Proposition~\ref{prop:matern-hessian-riesz}(2), gives $u_1 \in H^2(\RR^d)$,
+$\partial_i\partial_ju_1 = (ct)^{-2}R_iR_j(u_0 - u_1) = (ct)^{-2}R_iR_jb$ and
+$\Delta u_1 = (ct)^{-2}(u_1 - u_0) = -(ct)^{-2}b$. Clause (3) gives the traceless identity, with
+$f - u = b$ on its right-hand side.
+\end{proof}
+
+The theorem applies to every record of the \Matern{} pyramid with an integrable input, with $u_0$
+the record at a scale $t > 0$ and $u_1$ the record at $qt$, and so to every pair of consecutive
+levels. For an input $f \in L^1(\RR^d)$ a record $\mu_t * f$, $t > 0$, is in $L^1$ by Young's
+inequality. It is also bounded and smooth, since its kernel has a $C^\infty$ density with all
+derivatives bounded (Theorem~\ref{thm:matern-pyramid}(1)). So the record is in
+$L^1 \cap L^\infty \subset L^2$. The theorem's identities hold almost everywhere. Both sides of the
+first are continuous, so it holds at every point. In the other two the left-hand side is
+continuous, and the right-hand side, an element of $L^2$, is read through that continuous
+representative.
+
+The first identity is the Laplacian identity of Proposition~\thnum{prop:laplacian-pyramid} of \theorypaper{}. The
+second completes it to the Hessian. Multiplied by $(ct)^2$ it reads
+$(ct)^2\partial_i\partial_ju_1 = R_iR_j\,b$. So on the continuum the Hessian of a level, times the
+square of the step's range, is the second-order Riesz transform $R_iR_j$ of the level difference
+taken before decimation. On the grid only part of this carries over (Section~\ref{sec:jet-grid}).
+The value and the gradient are the components that are no bounded operator of the difference. The
+difference determines $u_0$, since $1 - \widehat{G_{ct}}$ vanishes only at $0$. Against $b$, though,
+the value's multiplier is $1/((ct)^2|\omega|^2)$ and the gradient's is
+$-\sqrt{-1}\,\omega_k/((ct)^2|\omega|^2)$, and both are unbounded at $0$.
+
+\paragraph{What the identities do not give.}
+A detector that reads the Hessian from a level difference needs to know how smooth what it reads
+is. Theorem~\ref{cor:hessian-from-level-difference} is an identity, and an identity does not smooth.
+What follows is about one step applied to an input $u_0 \in L^2(\RR^d)$, and about finitely many
+steps started at a raw image. A level of the pyramid of
+Theorem~\ref{thm:matern-pyramid}(1) carries infinitely many steps and is smooth. At index $1$ the
+Hessian is the top-order component of the jet. Its multiplier differs from the degree-$0$ function
+$-(ct)^{-2}\omega_i\omega_j/|\omega|^2$ by a term tending to $0$ at infinity (the comment after
+Proposition~\ref{prop:matern-hessian}). So above the frequency $1/(ct)$ the step passes the content
+of $u_0$ into $\partial_i\partial_ju_1$ with no decay in frequency, through a bounded multiplier
+that tends to a function of degree $0$. The trace shows it in the Sobolev scale: for $s \ge 0$,
+$\Delta u_1$ is in $H^s$ exactly when $u_0$ is. Indeed $\Delta u_1 = -(ct)^{-2}b$, and
+$b = u_0 - u_1$ has the multiplier $1 - \widehat{G_{ct}}$ against $u_0$, which is at least $1/2$
+above the frequency $1/(ct)$ and tends to $1$.
+
+The lack of smoothing shows as roughness of the derivatives when $u_0$ is a raw image $f$. It is
+measured here by the variance of the derivatives against white noise, and by their growth at the
+corners of a square. White noise $\mathcal{W}$ of unit intensity is not in $L^2$, so neither
+Proposition~\ref{prop:matern-hessian} nor Theorem~\ref{cor:hessian-from-level-difference} applies
+to it. The computation uses only the multiplier of $\partial^\alpha$ composed with the step. Write
+$r > 0$ for the step's range and $u := G_r * f$ for its output. For a multi-index $\alpha$ of order
+$k$,
+\[
+  \mathbb{E}\,\bigl|\partial^\alpha(G_r * \mathcal{W})(x)\bigr|^2
+   = (2\pi)^{-d}\int_{\RR^d}\frac{\omega^{2\alpha}}{(1 + r^2|\omega|^2)^2}\,d\omega,
+\]
+which is finite exactly when $2k + d < 4$. In the plane only the value has finite variance. Cut
+off at the frequency $\Omega$, the gradient's integral grows like $\log\Omega$ and the Hessian's
+like $\Omega^2$. The gradient's kernel $\partial_kG_r$ is integrable, which bounds the gradient of a
+bounded image. Near $0$ it is of order $|x|^{1-d}$, so for $d \ge 2$ it is not square-integrable.
+A finite variance against white noise needs exactly that.
+
+For the indicator $f$ of a square in the plane the Laplacian $\Delta u = r^{-2}(u - f)$ stays
+bounded. But $\partial_1\partial_2f$ is a sum of point masses $\pm\delta_{x_c}$ at the corners
+$x_c$, so $\partial_1\partial_2u = \sum_c\pm G_r(\cdot - x_c)$. Since
+$G_r(x) = (2\pi r^2)^{-1}K_0(|x|/r)$ in the plane, with $K_0(z) \sim \log(1/z)$ as $z \to 0$
+(Section~\ref{sec:computation-decimation}), $\partial_1\partial_2u$ grows like
+$\pm(2\pi r^2)^{-1}\log(1/|x - x_c|)$ at each corner.
+
+Both computations are checked numerically by the discrete Fourier transform on a periodic square
+of side $8$, by \texttt{records/pyramids/check-hessian-roughness.py}, deposited with the code. For
+white noise at $r = 1$, on $128$ to $2048$ points per side, the variance is the exact sum of the
+spectrum over every frequency of the grid, so the cutoff is the grid's square cell, its Nyquist
+frequencies included, and no noise is sampled. The variance of the value converges as the grid is
+refined. That of a first derivative grows by about $0.055$ per doubling
+of the grid, and that of the mixed derivative by a factor of $4$. After two steps, of ranges $1/2$
+and $1$, the variance of the mixed derivative converges. For the square, $\partial_1\partial_2u$
+sampled one grid step inside the corner $(1, 1)$, on $256$ to $4096$ points per side, grows by
+$0.1104$ per doubling of the grid from $1024$ points on at $r = 1$, against $(\log 2)/(2\pi) \approx 0.1103$. At $r = 2$ it grows by $0.0276$, against
+$(\log 2)/(8\pi) \approx 0.0276$. Figure~\ref{fig:jet-corner} draws the square at $r = 1/2$.
+
+% Figure fig:jet-corner is drawn by `uv run scripts/make_figures_computation.py`.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{jet-corner.png}
+\caption{One \Matern{} step of index $1$ and range $r = 1/2$ applied to the indicator $f$ of the
+square $[-1, 1]^2$, computed by the discrete Fourier transform on a periodic square of side $8$.
+From the left: the output $u$; its Laplacian $r^{-2}(u - f)$, bounded and discontinuous across the
+edges of the square; its mixed derivative $\partial_1\partial_2u$, with a peak of alternating sign at
+each corner; and $\partial_1\partial_2u$ on the diagonal inside the corner $(1, 1)$ against the
+distance to the corner, on grids of $n = 256$ to $2048$ points per side. Each refinement extends the
+growth along the dashed line of slope $(2\pi r^2)^{-1}$ in $\log(1/|x - x_c|)$, offset to meet the
+finest curve at $64$ grid steps from the corner. The three images are on $n = 512$ points per side,
+shown on $[-2, 2]^2$.}
+\label{fig:jet-corner}
+\end{figure}
+
+A computed pyramid starts at the raw image and applies finitely many steps, each to the output of
+the last. Against the raw image the Hessian gains decay in frequency with each step. Against the
+output of the step before, it gains none. Let $u_0 := f$ and $u_k := G_{r_k} * u_{k-1}$ for ranges
+$r_1 < r_2 < \dots$, the cascade truncated at the raw image. Against $f$ the Hessian of $u_n$ has
+the multiplier $-\omega_i\omega_j\prod_{k \le n}(1 + r_k^2|\omega|^2)^{-1}$, of order
+$|\omega|^{2-2n}$ at infinity, and its white-noise variance is finite once $n > 1 + d/4$. In the
+plane that is from the second step on. The last step still adds no decay in frequency above
+$1/r_n$. Against $u_{n-1}$ the Hessian of $u_n$ has the multiplier
+$-\omega_i\omega_j(1 + r_n^2|\omega|^2)^{-1}$. It is bounded and differs from a function of degree
+$0$ by a term tending to $0$ at infinity. This is how the white-noise case is read. For an input $f \in L^2$ every $u_k$ is in $L^2$,
+and Theorem~\ref{cor:hessian-from-level-difference} gives
+$\partial_i\partial_ju_n = r_n^{-2}R_iR_j(u_{n-1} - u_n)$. So in the Sobolev scale the Hessian of
+$u_n$, as a tensor, is as smooth as $u_{n-1}$, the output before it, and no smoother. One entry
+alone can be smoother: for an input whose transform vanishes outside the strip $|\omega_2| \le 1$,
+$\partial_1\partial_2u_n$ is smoother by one Sobolev order, as its multiplier against $u_{n-1}$ there is at most
+$r_n^{-2}/|\omega|$. A grid that resolves such an
+output need not resolve its Hessian. How much finer it must be is not computed here. A Hessian that
+the step itself smooths needs a multiplier tending to $0$, that is an index $\gamma > 1$, which is
+not treated here.
+
+\subsection{On the grid}
+\label{sec:jet-grid}
+
+A computed pyramid reads its jet on the grid of each level. There the discrete Helmholtz family of
+Proposition~\ref{prop:discrete-helmholtz} takes the place of $G_t$, here with the $(2d+1)$-point
+stencil, five points in the plane. Its Laplacian identity holds, and so does the diagonal of the
+Hessian, with a grid twin of the Riesz transform. The mixed components are where the grid differs,
+and no statement below gives them from the level difference. What the proposition settles is the
+question beneath them. On the continuum $\partial_i\partial_j$ is the product of two first-order
+operators whose squares are the diagonal ones. A grid Hessian of the same form would have mixed
+entries $S_iS_j$, with $S_i^2 = \delta_i^2$ the second difference along axis $i$. Does such a
+square root $S_i$ exist, and how local can it be? The next proposition answers in steps.
+\begin{itemize}
+\item The Laplacian identity, and the diagonal of the Hessian through a twin of $-R_i^2$, which for
+$d \ge 2$ is convolution with no summable kernel (clauses (1) and (2)).
+\item No real summable kernel is a square root of $\delta_i^2$ (clause (3)).
+\item A real square root exists. Its kernel is carried by the $i$-th axis, square-summable and not
+summable, and it decays like $1/|m|$. It is the half-sample difference (clause (4)).
+\item No real square root of $\delta_i^2$ that is square-summable and carried by its axis decays at
+a rate $o(1/|m|)$ (clause (5)).
+\end{itemize}
+
+Every operator below acts on $\ell^2(\ZZ^d)$ and is defined by its multiplier, a bounded function
+on $[-\pi, \pi]^d$. The symbols $D_h$ and $D_{h,i}$ are functions of the frequency, not dilations.
+
+% shared with blueprint prop:grid-jet
+\begin{proposition}[the second-order jet on the grid]
+\label{prop:grid-jet}
+Let $d \ge 1$, $h, t > 0$, let $\kappa_t$ be the $(2d+1)$-point resolvent of
+Proposition~\ref{prop:discrete-helmholtz}, $f \in \ell^2(\ZZ^d)$ and $u := \kappa_t * f$. A kernel
+$s$ on $\ZZ^d$ has the transform $\widehat s(\vartheta) := \sum_ns(n)e^{\sqrt{-1}\langle n,\vartheta\rangle}$. Write
+$\delta_i^2u(n) := h^{-2}\bigl(u(n + e_i) - 2u(n) + u(n - e_i)\bigr)$ for the second difference along
+axis $i$, with symbol $-D_{h,i}(\vartheta) := -h^{-2}g(\vartheta_i)$, $g(x) := 2 - 2\cos x$, so that
+$\Delta_h = \sum_i\delta_i^2$ and $D_h = \sum_iD_{h,i}$.
+\begin{enumerate}
+\item \emph{(The Laplacian identity.)} $\Delta_hu = t^{-2}(u - f)$.
+\item \emph{(The diagonal of the Hessian.)} For each $i$, $\delta_i^2u = t^{-2}P_i(u - f)$, where
+$P_i$ is the operator with multiplier $D_{h,i}/D_h$ off the origin, which takes values in $[0, 1]$.
+For $d \ge 2$ this multiplier has no continuous extension to $\vartheta = 0$, so $P_i$ is convolution
+with no summable kernel.
+\item \emph{(No local real square root of a second difference.)} There is no real kernel $s$ on
+$\ZZ^d$ with $\sum_n|s(n)| < \infty$ such that $s * s$ is the kernel of $\delta_i^2$.
+\item \emph{(A non-local one.)} The multiplier
+$S_i(\vartheta) := 2\sqrt{-1}\,h^{-1}\sin(\vartheta_i/2)$ for $\vartheta_i \in (-\pi, \pi]$, extended
+$2\pi$-periodically, defines a bounded operator on $\ell^2(\ZZ^d)$, also written $S_i$, whose square
+is the operator $\delta_i^2$. Its kernel is the sequence of inverse Fourier coefficients of the
+multiplier,
+\[
+  s(n) := (2\pi)^{-d}\int_{[-\pi,\pi]^d}S_i(\vartheta)\,e^{-\sqrt{-1}\langle n,\vartheta\rangle}\,d\vartheta
+  \qquad (n \in \ZZ^d),
+\]
+which is in $\ell^2(\ZZ^d)$, and the operator is convolution with $s$. This kernel is real, carried
+by the $i$-th axis and odd along it,
+\[
+  s(me_i) = (-1)^{m+1}\,\frac{2}{\pi h}\,\frac{m}{m^2 - 1/4} \qquad (m \in \ZZ),
+\]
+so $s(0) = 0$, and it is not summable. It is the half-sample difference
+$h^{-1}(\tau_{1/2} - \tau_{-1/2})$, where $\tau_au(n) := u(n - ae_i)$ is the delay by $a$ grid units
+along axis $i$, read at half-integers through band-limited interpolation.
+\item \emph{(No faster decay.)} Let $s$ be a real kernel carried by the $i$-th axis, with
+$\sum_m|s(me_i)|^2 < \infty$ and $s * s$ the kernel of $\delta_i^2$. Then
+\[
+  \limsup_{|m| \to \infty}|m|\,|s(me_i)| \ \ge\ \frac{2}{(2 + \sqrt{2\pi})\,h} .
+\]
+So for no real square root $s$ of $\delta_i^2$ carried by the $i$-th axis is
+$|s(me_i)| = o(1/|m|)$.
+\end{enumerate}
+\end{proposition}
+
+The reason for clause (3) is the Nyquist point. A real summable kernel has a real symbol at the
+point $\vartheta = \pi e_i$, so its square is $\ge 0$ there, while the second difference's symbol
+is $-4h^{-2}$. A local first difference therefore squares to some other operator. The centred
+difference squares to the second difference of step $2h$, so a Hessian built from it is consistent
+with a wider stencil than the one whose Laplacian identity holds. The root $S_i$ of clause (4) has
+$|m|\,|s(me_i)| \to 2/(\pi h)$. At low frequency it is $-\partial_i$ to first order, a sign which
+the products $S_iS_j$ do not see. The reason for clause (5) is the same Nyquist point. A real
+root has an odd, purely imaginary symbol, so its values at $\pi \pm \vartheta$ are opposite, while
+its modulus there is close to $2/h$. Such a symbol oscillates by about $2/h$ on average over every
+interval centred at $\pi$, and coefficients of order $o(1/|m|)$ do not allow that. Clause (5)'s
+constant, $2/((2 + \sqrt{2\pi})h) \approx 0.44/h$, is not the best one.
+Proposition~\ref{prop:grid-jet-sharp} below raises it to $2/(\pi h) \approx 0.64/h$, the value of the
+half-sample difference.
+
+% proof of prop:grid-jet
+\begin{proof}
+
+\emph{Fourier series on $[-\pi, \pi]^d$.} For $F$ integrable on $[-\pi, \pi]^d$ write
+\[
+  \widehat F(n) := (2\pi)^{-d}\int_{[-\pi,\pi]^d}F(\vartheta)\,e^{-\sqrt{-1}\langle n,\vartheta\rangle}\,d\vartheta ,
+  \qquad n \in \ZZ^d ,
+\]
+for its inverse Fourier coefficients. Clauses (2), (4) and (5) use five facts, read
+through the map $\vartheta \mapsto \vartheta/(2\pi)$ onto the torus $\RR^d/\ZZ^d$. This map carries
+Lebesgue measure on the cube to $(2\pi)^d$ times Haar measure, and the characters of the torus form
+a Hilbert basis of its square-integrable functions.
+\begin{itemize}
+\item[(F1)] An integrable $F$ with $\widehat F = 0$ vanishes almost everywhere. By the
+Stone--Weierstrass theorem the trigonometric polynomials are uniformly dense in the continuous
+functions on the torus, so $\int Fg = 0$ for every continuous $g$. Continuous $0 \le g_k \le 1$
+tending pointwise to the indicator of a closed set $C$ give $\int_CF = 0$, by dominated
+convergence. An integrable function with integral $0$ over every closed set vanishes almost
+everywhere.
+\item[(F2)] (Parseval's identity.) For $F, G \in L^2$,
+$\sum_n\overline{\widehat F(n)}\,\widehat G(n) = (2\pi)^{-d}\int\overline F\,G$, the series
+converging absolutely. In particular $\widehat F \in \ell^2(\ZZ^d)$.
+\item[(F3)] (Its converse.) Every $w \in \ell^2(\ZZ^d)$ is $\widehat F$ for some $F \in L^2$.
+\item[(F4)] For $F, G \in L^2$ the series $\sum_m\widehat F(m)\,\widehat G(n - m)$ converges
+absolutely to $\widehat{FG}(n)$. This is (F2) applied to $F$ and
+$\overline G\,e^{\sqrt{-1}\langle n,\cdot\rangle}$, whose $m$-th coefficient is
+$\overline{\widehat G(n - m)}$.
+\item[(F5)] If $\sum_m|k(m)| < \infty$ and $F$ is integrable, the coefficients of
+$\bigl(\sum_mk(m)e^{\sqrt{-1}\langle m,\vartheta\rangle}\bigr)F(\vartheta)$ are
+$n \mapsto \sum_mk(m)\widehat F(n - m)$, by integrating term by term. With $F = 1$, the
+coefficients of the series are $k$.
+\end{itemize}
+Multiplying $F$ by $e^{\sqrt{-1}\langle m,\vartheta\rangle}$ shifts its coefficients by $m$. As
+$-D_{h,i}(\vartheta) = h^{-2}(e^{\sqrt{-1}\vartheta_i} - 2 + e^{-\sqrt{-1}\vartheta_i})$, the
+coefficients of $-D_{h,i}F$ are therefore $\delta_i^2\widehat F$. A bounded measurable multiplier
+$m$ defines a bounded operator on $\ell^2(\ZZ^d)$: carry $w$ to the torus by the Hilbert basis,
+multiply by $m$, and carry the product back. Its value at $w$ is $\widehat{mF}$ for every
+$F \in L^2$ with $\widehat F = w$, as two such $F$ agree almost everywhere by (F1). This is the
+reading of ``the operator with multiplier $m$'' in (2) and (4).
+
+\emph{Clause (1).} By Proposition~\ref{prop:discrete-helmholtz}(1), $\kappa_t$ is summable and
+$(1 - t^2\Delta_h)\kappa_t = \delta_0$. For $f \in \ell^2$ the convolution $u = \kappa_t * f$
+converges absolutely at every point, and the finite stencil $\Delta_h$ passes through it:
+$\Delta_hu = (\Delta_h\kappa_t) * f$. So
+$u - t^2\Delta_hu = \bigl((1 - t^2\Delta_h)\kappa_t\bigr) * f = \delta_0 * f = f$.
+
+\emph{Clause (2).} By (F3) there is $F_f \in L^2$ with $\widehat{F_f} = f$. By
+Proposition~\ref{prop:discrete-helmholtz}(1), $\widehat{\kappa_t} = (1 + t^2D_h)^{-1}$. So by (F5)
+the coefficients of $\widehat{\kappa_t}F_f$ are $\kappa_t * f = u$, and those of
+$F := (\widehat{\kappa_t} - 1)F_f \in L^2$ are $u - f$. Next,
+$t^{-2}(D_{h,i}/D_h)(\widehat{\kappa_t} - 1) = -D_{h,i}\widehat{\kappa_t}$ at every $\vartheta$.
+Where $D_h \ne 0$ this is $\widehat{\kappa_t} - 1 = -t^2D_h\widehat{\kappa_t}$. Each
+$D_{h,j} = h^{-2}g(\vartheta_j)$ is nonnegative, so $0 \le D_{h,i} \le D_h$. Where $D_h = 0$,
+therefore, $D_{h,i} = 0$ too, and both sides vanish, $D_{h,i}/D_h$ being read as $0$ there. So the
+coefficients of $t^{-2}(D_{h,i}/D_h)F$ are those of $-D_{h,i}\widehat{\kappa_t}F_f$, which are
+$\delta_i^2u$. That is, $\delta_i^2u = t^{-2}P_i(u - f)$. Off the origin some coordinate
+$\vartheta_j \in [-\pi, \pi]$ is nonzero, so $\cos\vartheta_j < 1$ and $D_h \ge D_{h,j} > 0$. The
+multiplier therefore lies in $[0, 1]$.
+
+For $d \ge 2$ take $j \ne i$. For $0 < |\varepsilon| < \pi$ the multiplier is $1$ at $\varepsilon e_i$
+and $0$ at $\varepsilon e_j$, so it has no limit at the origin. Suppose a kernel $k$ with
+$\sum_n|k(n)| < \infty$ had $k * w = P_iw$ for every real $w \in \ell^2$, and take $w = \delta_0$.
+As $\delta_0$ is the coefficient sequence of the constant $1$, every $F \in L^2$ with
+$\widehat F = \delta_0$ is $1$ almost everywhere, by (F1). So the coefficients of the multiplier
+$D_{h,i}/D_h$ are $k * \delta_0 = k$. By (F5) these are also the coefficients of the continuous
+function $K(\vartheta) := \sum_nk(n)e^{\sqrt{-1}\langle n,\vartheta\rangle}$, so
+$D_{h,i}/D_h = K$ almost everywhere on the cube, by (F1). Both are continuous on the open set
+$(-\pi, \pi)^d \setminus \{0\}$, so they agree there, and the multiplier would tend to $K(0)$ at the
+origin.
+
+\emph{Clause (3).} The kernel of $\delta_i^2$ is $h^{-2}(\delta_{e_i} - 2\delta_0 + \delta_{-e_i})$, with
+transform $h^{-2}(e^{\sqrt{-1}\vartheta_i} - 2 + e^{-\sqrt{-1}\vartheta_i}) = -h^{-2}g(\vartheta_i)$. For a summable
+$s$, $\widehat s$ is continuous and $2\pi$-periodic in each variable, and $\widehat{s * s} = \widehat s^2$.
+So the condition reads $\widehat s(\vartheta)^2 = -h^{-2}g(\vartheta_i)$ for every $\vartheta$. At
+$\vartheta = \pi e_i$, $\widehat s(\pi e_i) = \sum_ns(n)(-1)^{n_i}$ is real, so its square is
+$\ge 0$, while $-h^{-2}g(\pi) = -4h^{-2}$.
+
+\emph{Clause (4).} For $\vartheta_i \in (-\pi, \pi]$,
+$S_i^2 = -4h^{-2}\sin^2(\vartheta_i/2) = -h^{-2}g(\vartheta_i)$. Both sides are $2\pi$-periodic, so
+$S_i^2 = -D_{h,i}$ everywhere. As $S_i$ is measurable with $|S_i| \le 2/h$, it defines a bounded
+operator on $\ell^2(\ZZ^d)$, also written $S_i$. For $w \in \ell^2$ take $F \in L^2$ with
+$\widehat F = w$. Then $S_iw = \widehat{S_iF}$ with $S_iF \in L^2$, so
+$S_i(S_iw) = \widehat{S_i^2F} = \widehat{-D_{h,i}F} = \delta_i^2w$. The kernel $s = \widehat{S_i}$
+is in $\ell^2(\ZZ^d)$ by (F2), and by (F4)
+$(S_iw)(n) = \widehat{S_iF}(n) = \sum_ks(k)w(n - k)$, an absolutely convergent series. So the
+operator is convolution with $s$. As the multiplier depends on $\vartheta_i$ alone, the integral
+over each other coordinate $\vartheta_j$ is $\int_{-\pi}^{\pi}e^{-\sqrt{-1}n_j\vartheta_j}\,d\vartheta_j$,
+which is $0$ unless $n_j = 0$. So the kernel is carried by the $i$-th axis, and there
+\[
+  s(me_i) = \frac{1}{2\pi}\int_{-\pi}^{\pi}\frac{2\sqrt{-1}}{h}\sin\frac{\vartheta}{2}\,e^{-\sqrt{-1}m\vartheta}\,d\vartheta
+   = \frac{2}{\pi h}\int_0^\pi\sin\frac{\vartheta}{2}\,\sin(m\vartheta)\,d\vartheta
+   = (-1)^{m+1}\frac{2}{\pi h}\,\frac{m}{m^2 - 1/4},
+\]
+the cosine part vanishing because $\sin(\vartheta/2)\cos(m\vartheta)$ is odd. The last step uses
+$\sin a\sin b = \tfrac12(\cos(a - b) - \cos(a + b))$, which gives
+$\int_0^\pi\sin\frac{\vartheta}{2}\sin(m\vartheta)\,d\vartheta
+= \tfrac12\bigl(\frac{\sin((m - 1/2)\pi)}{m - 1/2} - \frac{\sin((m + 1/2)\pi)}{m + 1/2}\bigr)$,
+and $\sin((m \mp \tfrac12)\pi) = \mp(-1)^m$. The kernel is real and odd in $m$. It is not summable,
+as $|s(me_i)| \ge 2/(\pi h|m|)$ for $m \ne 0$. The same two values of the sine give
+\[
+  s(me_i) = h^{-1}\bigl(\mathrm{sinc}(\pi(m - \tfrac12)) - \mathrm{sinc}(\pi(m + \tfrac12))\bigr),
+  \qquad \mathrm{sinc}\,x := \frac{\sin x}{x} .
+\]
+For every integer $m$, $(m \mp \tfrac12)^2 \ge m^2/4$, so both sequences
+$m \mapsto \mathrm{sinc}(\pi(m \mp \tfrac12))$ are square-summable. As $m \mapsto w(n - me_i)$ is
+square-summable, each band-limited delay
+$\tau_{\pm1/2}w(n) = \sum_m\mathrm{sinc}(\pi(m \mp \tfrac12))\,w(n - me_i)$ converges absolutely.
+As $s$ is carried by the axis,
+$(S_iw)(n) = \sum_ms(me_i)\,w(n - me_i) = h^{-1}(\tau_{1/2}w - \tau_{-1/2}w)(n)$.
+
+\emph{Clause (5).} Let $s$ be as in (5). Carried by the axis and square-summable there, $s$ lies in
+$\ell^2(\ZZ^d)$, so by (F3) $s = \widehat F$ for some $F \in L^2$. By (F4) the coefficients of $F^2$
+are $s * s$, the kernel of $\delta_i^2$, and these are also the coefficients of $-D_{h,i}$. As
+$F^2$ is integrable, $F^2 = -D_{h,i}$ almost everywhere by (F1). Since $s$ is real,
+$\vartheta \mapsto \overline{F(-\vartheta)}$ has the coefficients $\overline{s(n)} = s(n)$, so
+$F(-\vartheta) = \overline{F(\vartheta)}$ almost everywhere, by (F1) again. At almost every
+$\vartheta$ both hold, and there $F(\vartheta)$ is purely imaginary, its square being
+$-D_{h,i}(\vartheta) \le 0$. So $|F(\vartheta)| = 2h^{-1}|\sin(\vartheta_i/2)|$ and
+$|F(\vartheta) - F(-\vartheta)| = |F(\vartheta) - \overline{F(\vartheta)}| = 2|F(\vartheta)|$. The
+rest of the proof uses only these almost-everywhere facts and integrals of $F$.
+
+Let $M \ge 1$ be an integer, $\theta_0 := 1/M$, and
+$A := \{\vartheta \in [-\pi, \pi]^d : |\vartheta_i| > \pi - \theta_0\}$. The set $A$ is symmetric
+under $\vartheta \mapsto -\vartheta$ and has measure $|A| = 2\theta_0(2\pi)^{d-1}$. On $A$,
+$|\sin(\vartheta_i/2)| \ge \cos(\theta_0/2)$, so for every constant $z$,
+\[
+  |F(\vartheta) - z| + |F(-\vartheta) - z| \ \ge\ |F(\vartheta) - F(-\vartheta)| = 2|F(\vartheta)|
+   \ \ge\ \frac{4}{h}\cos\frac{\theta_0}{2}
+\]
+almost everywhere on $A$. As $\vartheta \mapsto -\vartheta$ preserves the measure on $A$,
+integrating gives $\int_A|F - z| \ge |A|\,(2/h)\cos(\theta_0/2)$.
+
+If the $\limsup$ is infinite there is nothing to prove. Otherwise let $\eta$ be a number above it.
+Pick $m_0$ with $|m|\,|s(me_i)| \le \eta$ for $|m| > m_0$, put $K := \sum_{|m| \le m_0}|m|\,|s(me_i)|$,
+and take $M \ge m_0$. Split $F = F_{\mathrm{low}} + F_{\mathrm{high}}$, where
+$F_{\mathrm{low}}(\vartheta) := \sum_{|m| \le M}s(me_i)e^{\sqrt{-1}m\vartheta_i}$, and let
+$z := \sum_{|m| \le M}s(me_i)(-1)^m$, the value of $F_{\mathrm{low}}$ at $\vartheta_i = \pi$. On $A$,
+$\vartheta_i$ lies within $\theta_0$ of $\pi$ or $-\pi$, where $e^{\sqrt{-1}m\vartheta_i} = (-1)^m$,
+and $|e^{\sqrt{-1}a} - e^{\sqrt{-1}b}| \le |a - b|$. Bounding each of the $2M + 1$ terms by its term
+in $K$ plus $\eta$ gives
+\[
+  \sup_A|F_{\mathrm{low}} - z| \le \theta_0\sum_{|m| \le M}|m|\,|s(me_i)|
+   \le \theta_0\bigl(K + (2M + 1)\eta\bigr).
+\]
+The coefficients of $F_{\mathrm{high}}$ are $s(me_i)$ at $me_i$ for $|m| > M$, and $0$ elsewhere.
+For $|m| > M$, $|s(me_i)|^2 \le \eta^2/m^2$, and
+$\sum_{k > M}k^{-2} \le \sum_{k > M}\bigl(\tfrac1{k - 1} - \tfrac1k\bigr) = 1/M$. So by (F2)
+\[
+  \int_{[-\pi,\pi]^d}|F_{\mathrm{high}}|^2 = (2\pi)^d\sum_{|m| > M}|s(me_i)|^2
+   \le (2\pi)^d\,\frac{2\eta^2}{M} = 2\pi\eta^2|A| .
+\]
+With $\lambda := \eta\sqrt{2\pi}$, the inequality $|x| \le \tfrac12(\lambda + |x|^2/\lambda)$ gives
+$\int_A|F_{\mathrm{high}}| \le \tfrac12(\lambda|A| + \lambda^{-1}\cdot\lambda^2|A|) = \lambda|A|$. As
+$|F - z| \le |F_{\mathrm{low}} - z| + |F_{\mathrm{high}}|$, the two bounds on $\int_A|F - z|$,
+divided by $|A|$, give
+\[
+  \frac{2}{h}\cos\frac{1}{2M} \le \frac{K + (2M + 1)\eta}{M} + \eta\sqrt{2\pi}
+  \qquad (M \ge \max(m_0, 1)).
+\]
+As $M \to \infty$ the left side tends to $2/h$ and the right side to $2\eta + \eta\sqrt{2\pi}$, so
+$2/((2 + \sqrt{2\pi})h) \le \eta$. As $\eta$ was any number above the $\limsup$, the bound follows.
+
+For the closing sentence, let $s$ be a real kernel carried by the $i$-th axis with $s * s$ the
+kernel of $\delta_i^2$, and suppose $|s(me_i)| = o(1/|m|)$. Then $|s(me_i)| \le 1/|m|$ for all large
+$|m|$, so $s$ is square-summable on the axis and the bound applies. But $|m|\,|s(me_i)| \to 0$, so
+the $\limsup$ is $0$, against the bound. The kernel of (4) is real, carried by the axis, and
+square-summable by (F2). By (F4) its square $s * s$ is the coefficient sequence of
+$S_i^2 = -D_{h,i}$, that is, the kernel of $\delta_i^2$. As
+$|m|\,|s(me_i)| = \frac{2}{\pi h}\,\frac{m^2}{m^2 - 1/4} \to 2/(\pi h)$, it decays like $1/|m|$,
+and by the bound no root decays at the rate $o(1/|m|)$.
+\end{proof}
+
+Clause (5) leaves a gap between its constant and the half-sample root's. The next statement
+closes it, so no such root decays faster than the half-sample difference.
+
+% shared with blueprint prop:grid-jet-sharp
+\begin{proposition}[the half-sample root decays at the least rate]
+\label{prop:grid-jet-sharp}
+In the setting of Proposition~\ref{prop:grid-jet}, let $s$ be a real kernel carried by the $i$-th
+axis, with $\sum_m|s(me_i)|^2 < \infty$ and $s * s$ the kernel of $\delta_i^2$. Then
+\[
+  \limsup_{|m| \to \infty}|m|\,|s(me_i)| \ \ge\ \frac{2}{\pi h} .
+\]
+The kernel of Proposition~\ref{prop:grid-jet}(4) has $|m|\,|s(me_i)| \to 2/(\pi h)$. So the least
+value of this $\limsup$ over the real square-summable roots of $\delta_i^2$ carried by the $i$-th
+axis is $2/(\pi h)$, attained by the half-sample difference.
+\end{proposition}
+
+% proof of prop:grid-jet-sharp
+\begin{proof}
+
+Let $L$ be the $\limsup$. If $L = \infty$ there is nothing to prove, so let $L < \infty$, fix
+$\eta > L$, and pick $m_0 \ge 1$ with $|m|\,|s(me_i)| \le \eta$ for $|m| > m_0$. Write
+$s_m := s(me_i)$ and $\iota := \sqrt{-1}$.
+
+\emph{The root on the line.} As $s$ is carried by the axis, $m \mapsto s_m$ is a real
+square-summable sequence on $\ZZ$ whose convolution square is $h^{-2}(\delta_1 - 2\delta_0 +
+\delta_{-1})$. The first paragraph of the proof of Proposition~\ref{prop:grid-jet}(5), at $d = 1$,
+gives $f \in L^2(-\pi, \pi)$ with coefficients $\widehat f(m) = s_m$ and, for almost every $x$,
+$f(x)^2 = -h^{-2}g(x)$ and $f(-x) = \overline{f(x)}$. Extend $f$ $2\pi$-periodically. For almost
+every $x \in (-\pi, \pi)$, then, $f(x) = (2\iota/h)\,\sigma(x)\sin(x/2)$ with $\sigma(x) \in
+\{-1, 1\}$, and $\sigma(-x) = \sigma(x)$, as $\sin$ is odd.
+
+\emph{A modulus of continuity.} For $0 < a \le 1/m_0$ Parseval's identity gives
+\[
+  \int_{-\pi}^{\pi}|f(x + a) - f(x)|^2\,dx = 2\pi\sum_m|s_m|^2\,|e^{\iota ma} - 1|^2 .
+\]
+For $|m| \le 1/a$ use $|e^{\iota ma} - 1| \le |m|a$. The terms with $|m| \le m_0$ give at most
+$a^2K_0$, $K_0 := \sum_{|m| \le m_0}m^2|s_m|^2$, and those with $m_0 < |m| \le 1/a$ at most
+$\eta^2a^2$ each, $2\eta^2a$ in all. For $|m| > 1/a \ge m_0$ use $|e^{\iota ma} - 1| \le 2$ and
+$|s_m| \le \eta/|m|$, with $\sum_{k > 1/a}k^{-2} \le 1/\lfloor 1/a\rfloor \le 2a$. So there is $C_1$ with
+\[
+  \int_{-\pi}^{\pi}|f(x + a) - f(x)|^2\,dx \le C_1a \qquad (0 < a \le 1/m_0) .
+\]
+
+\emph{The sign near $\pi$.} On $J := (\pi/2, 3\pi/2)$, $\sin(x/2) \ge 1/\sqrt2$. Put
+$\tau(x) := hf(x)/(2\iota\sin(x/2))$ for $x \in J$. For $x \in (\pi/2, \pi)$, $\tau(x) = \sigma(x)$.
+For $x \in (\pi, 3\pi/2)$, periodicity gives $f(x) = f(x - 2\pi) = -(2\iota/h)\sigma(x - 2\pi)\sin(x/2)$,
+so $\tau(x) = -\sigma(2\pi - x)$ by the evenness of $\sigma$. Hence $\tau \in \{-1, 1\}$ almost
+everywhere on $J$, and
+\[
+  \tau(\pi + y) = -\tau(\pi - y) \qquad \text{for almost every } y \in (0, \pi/2) .
+\]
+Let $J' := [3\pi/4, 5\pi/4]$ and $0 < a \le \min(1/m_0, \pi/8)$. For $x \in J'$, both $x$ and $x + a$
+lie in $J$. On $[\pi/4, 3\pi/4]$ the derivative of $1/\sin$ is at most $\sqrt2$ in modulus, and
+$|f| \le 2/h$ almost everywhere, so
+\[
+  |\tau(x + a) - \tau(x)| \le \frac{h}{\sqrt2}\,|f(x + a) - f(x)| + \frac{a}{\sqrt2} .
+\]
+The left side is $0$ or $2$ almost everywhere, so it equals half its square, and
+$|\tau(x + a) - \tau(x)| \le \tfrac12\bigl(h^2|f(x + a) - f(x)|^2 + a^2\bigr)$. Integrating over $J'$,
+\[
+  \int_{J'}|\tau(x + a) - \tau(x)|\,dx \le C_2a , \qquad C_2 := \tfrac12(h^2C_1 + \pi) .
+\]
+Let $J'' := [7\pi/8, 9\pi/8]$, and for the same $a$ put
+$\tau_a(x) := a^{-1}\int_x^{x+a}\tau$ on $J''$. It is Lipschitz, with derivative
+$(\tau(x + a) - \tau(x))/a$ almost everywhere, so its total variation on $J''$ is at most $C_2$. Let
+$G \subset J''$ be the set of Lebesgue points of $\tau$ at which $\tau \in \{-1, 1\}$, of full
+measure. By Lebesgue's differentiation theorem $\tau_a \to \tau$ on $G$ as $a \to 0$. So for points
+$y_0 < y_1 < \dots < y_k$ of $G$,
+$\sum_j|\tau(y_j) - \tau(y_{j-1})| = \lim_{a \to 0}\sum_j|\tau_a(y_j) - \tau_a(y_{j-1})| \le C_2$, and
+$\tau$ changes sign at most $C_2/2$ times along any increasing finite sequence of points of $G$.
+Hence there is $\varepsilon \in (0, \pi/8)$ such that $\tau$ is constant on $G \cap (\pi - \varepsilon,
+\pi)$: otherwise both values would occur in $G \cap (y, \pi)$ for every $y < \pi$, and points of
+alternating sign could be chosen in increasing order, as many as wanted. Let $\tau_0$ be that
+constant. By the oddness above, $\tau = -\tau_0$ almost everywhere on $(\pi, \pi + \varepsilon)$. So,
+for almost every $x \in (\pi - \varepsilon, \pi + \varepsilon)$,
+\[
+  f(x) = \frac{2\iota\tau_0}{h}\,\operatorname{sgn}(\pi - x)\sin\frac x2 .
+\]
+
+\emph{A cutoff.} Let $\beta$ be a smooth real function supported in $(-\varepsilon/2, \varepsilon/2)$,
+not identically $0$, and $\psi(y) := \int\beta(z)\beta(z + y)\,dz\big/\int\beta^2$. Then $\psi$ is
+smooth, supported in $(-\varepsilon, \varepsilon)$, and $\psi(0) = 1$. Read $2\pi$-periodically, its
+coefficients are
+$\widehat\psi(k) = (2\pi\int\beta^2)^{-1}\bigl|\int\beta(w)e^{-\iota kw}\,dw\bigr|^2 \ge 0$, and three
+integrations by parts give $\widehat\psi(k) = O(|k|^{-3})$. So $\sum_k|k|\,\widehat\psi(k) < \infty$,
+the Fourier series of $\psi$ converges to it, and $\sum_k\widehat\psi(k) = \psi(0) = 1$. Let
+$\chi(x) := \psi(x - \pi)$, with coefficients $d_k = (-1)^k\widehat\psi(k)$. Then $\chi(\pi) = 1$,
+$\chi$ vanishes off $(\pi - \varepsilon, \pi + \varepsilon)$ in a period, $\sum_k|d_k| = 1$ and
+$\sum_k|k|\,|d_k| < \infty$.
+
+\emph{The coefficients of $\chi f$, twice.} Let $b_m := (2\pi)^{-1}\int_0^{2\pi}\chi(x)f(x)e^{-\iota mx}\,dx$.
+By (F5) of the proof of Proposition~\ref{prop:grid-jet}, $b_m = \sum_kd_ks_{m-k}$. On the other hand,
+$\chi f = (2\iota\tau_0/h)\,G$ almost everywhere, where $G(x) := \chi(x)\operatorname{sgn}(\pi - x)\sin(x/2)$
+on $(\pi - \varepsilon, \pi + \varepsilon)$ and $G := 0$ elsewhere on $(0, 2\pi)$. On each of
+$[\pi - \varepsilon, \pi]$ and $[\pi, \pi + \varepsilon]$, $G$ is the restriction of a smooth function, it
+vanishes with all its derivatives at $\pi \mp \varepsilon$, and its one-sided values at $\pi$ are
+$G(\pi-) = 1$ and $G(\pi+) = -1$. Two integrations by parts on each piece give
+\[
+  \int_0^{2\pi}G(x)e^{-\iota mx}\,dx = \frac{\bigl(G(\pi+) - G(\pi-)\bigr)e^{-\iota m\pi}}{\iota m}
+   + O(m^{-2}) = \frac{2\iota(-1)^m}{m} + O(m^{-2}) .
+\]
+So $b_m = (2\tau_0/(\pi h))(-1)^{m+1}/m + O(m^{-2})$, and $|m\,b_m| \to 2/(\pi h)$ as $m \to \infty$.
+
+\emph{The comparison.} Split $m\,b_m = \sum_kd_k(m - k)s_{m-k} + \sum_kk\,d_ks_{m-k}$. In the second
+sum $|k\,d_ks_{m-k}| \le |k|\,|d_k|\sup_j|s_j|$, which is summable in $k$, and $s_{m-k} \to 0$ as
+$m \to \infty$ for each $k$, $s$ being square-summable. So the second sum tends to $0$, by dominated
+convergence. In the first, $|(m - k)s_{m-k}| \le \eta$ when $|m - k| > m_0$, and is at most
+$K_1 := \max_{|j| \le m_0}|j\,s_j|$ otherwise. So its modulus is at most
+$\eta\sum_k|d_k| + K_1\sum_{|k - m| \le m_0}|d_k|$, which tends to $\eta$ as $m \to \infty$. Hence
+$2/(\pi h) \le \eta$, and as $\eta > L$ was arbitrary, $L \ge 2/(\pi h)$.
+
+\emph{The half-sample root.} By Proposition~\ref{prop:grid-jet}(4) and the closing paragraph of the
+proof of its clause (5), the kernel of (4) is a real square-summable root of $\delta_i^2$ carried by
+the axis, with $|m|\,|s(me_i)| = \frac{2}{\pi h}\frac{m^2}{m^2 - 1/4} \to \frac{2}{\pi h}$.
+\end{proof}
+
+Clauses (1) and (2) are the grid twins of Proposition~\ref{prop:matern-hessian-riesz}(2). The trace
+is an identity, and the diagonal goes through $P_i$, whose symbol differs from
+$\vartheta_i^2/|\vartheta|^2$, the symbol of $-R_i^2$, by a term tending to $0$ at the origin. On a
+pyramid, clause (1) is the grid form of the first identity of
+Theorem~\ref{cor:hessian-from-level-difference}. Take one step of index $1$ on the grid, the
+$(2d+1)$-point resolvent $\kappa_{ct}$, applied to a level in
+$\ell^2(\ZZ^d)$. The level difference, computed on the grid before decimation, is exactly
+$-(ct)^2$ times the $(2d+1)$-point Laplacian of the next level.
+
+The mixed entries follow from clause (4) in the same way, though no clause states them. For
+$\vartheta \in (-\pi, \pi]^d$ write $v_i := 2\sin(\vartheta_i/2)$. Then $S_iS_j$ has the multiplier
+$-v_iv_j/h^2$, and $D_h = |v|^2/h^2$. So $S_iS_ju = t^{-2}P_{ij}(u - f)$, where $P_{ij}$ has the
+multiplier $v_iv_j/|v|^2$ off the origin, the grid twin of $-R_iR_j$, and $P_{ii} = P_i$. As a map
+from $f$, $S_iS_j$ applied to $u$ has the multiplier $-v_iv_j/(h^2 + t^2|v|^2)$. The central mixed
+difference, with the multiplier $-\sin\vartheta_i\sin\vartheta_j/h^2$, is a bounded operator of the
+level difference too. It is $t^{-2}Q_{ij}(u - f)$, where $Q_{ij}$ has the multiplier
+$\sin\vartheta_i\sin\vartheta_j/|v|^2$, which is at most $1/2$ in absolute value since
+$|\sin\vartheta_i| \le |v_i|$.
+Section~\ref{sec:images-jet} measures the anisotropy of this Hessian, at $h = 1$.
+
+For finite differences the grid has no twin of Proposition~\ref{prop:matern-hessian-riesz}(4) for
+the input. As a map from $f$, every finite difference of $u$ is a convolution with a summable
+kernel, since $\kappa_t$ is summable and a difference is a finite stencil. The entry $S_iS_j$,
+$i \ne j$, is a twin all the same. Across a face $\vartheta_i = \pm\pi$ of the cell, with
+$\vartheta_j \notin \{0, \pi\}$, its multiplier from $f$, $-v_iv_j/(h^2 + t^2|v|^2)$, has opposite
+one-sided limits, since $v_i$ changes sign there. So it is no continuous periodic function, and no
+summable kernel gives it. The obstruction comes from $S_i$ at the Nyquist frequency, not from the
+step. How the $\ell^1$ norm of a mixed difference of
+$\kappa_t$ grows as $h/t \to 0$, for the product of centred differences say, is not computed here.
+
+\paragraph{Relation to the jet on the line.}
+On the line an octave step of the \Matern{} scale space of index $\gamma$ is $2\gamma$ first-order
+sections, run forward and backward \prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the
+selection of the Gaussian on the line normalizes the jet by the scale
+\prog{V-selection v0.1}{Def.~5.1(2), p.~54}, where this section does not. It reads the jet off that cascade, a
+\emph{readout} of the derivatives from the outputs of the sections.
+The Helmholtz identity gives the top component,
+$\partial_x^2u = t^{-2}(u - f)$ at index $1$ \prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the
+outputs of the sections give every derivative below order $2\gamma$ by additions alone
+\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice
+\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B, p.~74} found how the lattice changes the
+readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the
+even-order derivatives of the readout only when forward and backward sections alternate. It gives
+the odd-order ones as one-sided differences. The same appendix closes with the line case of
+Proposition~\ref{prop:grid-jet}(3). In the plane the first finding carries over for the
+$(2d+1)$-point resolvent, as Proposition~\ref{prop:grid-jet}(1). For the isotropic step the
+readout has no counterpart. In $d \ge 2$ the Helmholtz operator has no first-order differential
+factors with constant coefficients (Lemma~\ref{lem:no-first-order-factorization}), and a
+$(2d+1)$-point level is one solve with no sections to read. The frame pyramid of
+Proposition~\ref{prop:separable-frame} does run sections along each axis, so the line's readout
+could be applied along each axis. The jet of that product law is not treated here. On the line, as
+in the plane, the top component of one step of index $1$ contains the input itself,
+$\partial_x^2u = t^{-2}(u - f)$. So the lack of smoothing found in Section~\ref{sec:jet-matern}
+comes with the index and holds on the line too. Whether alternating
+sections are the right way to compute the jet on the line is that paper's question and is
+not treated here.

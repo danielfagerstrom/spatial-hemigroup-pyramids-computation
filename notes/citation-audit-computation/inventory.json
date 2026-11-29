@@ -1,0 +1,1452 @@
+[
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 10,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "",
+  "context": "A program that analyses images over a range of scales usually computes a pyramid. It smooths the image with a small mask, keeps every $q$-th sample along each axis, usually with $q = 2$, and repeats the two steps on the result \\cite{burt1981fast, burt1983laplacian}. Each level has a fraction of the samples of the one before, so the whole pyramid costs little more than its first level. Feature detectors then read the levels and their derivatives, and compare what they find at one level with what they find at the next. That comparison takes for granted that the levels are one image seen at a sequence of scales, each smoothed alike in every direction. The mask is usually chosen for one step, to be short and to suppress the aliasing of one subsampling. Chosen this way, it does not make the levels one scale space. In fact no mask of finite support, other than a point mass, is a step of any scale space that is continuous in scale (Proposition~\\thnum{prop:no-bounded-step} of \\theorypaper{}).",
+  "id": "K001"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 10,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1983laplacian",
+  "locator": "",
+  "context": "A program that analyses images over a range of scales usually computes a pyramid. It smooths the image with a small mask, keeps every $q$-th sample along each axis, usually with $q = 2$, and repeats the two steps on the result \\cite{burt1981fast, burt1983laplacian}. Each level has a fraction of the samples of the one before, so the whole pyramid costs little more than its first level. Feature detectors then read the levels and their derivatives, and compare what they find at one level with what they find at the next. That comparison takes for granted that the levels are one image seen at a sequence of scales, each smoothed alike in every direction. The mask is usually chosen for one step, to be short and to suppress the aliasing of one subsampling. Chosen this way, it does not make the levels one scale space. In fact no mask of finite support, other than a point mass, is a step of any scale space that is continuous in scale (Proposition~\\thnum{prop:no-bounded-step} of \\theorypaper{}).",
+  "id": "K002"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 18,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:no-bounded-step}",
+  "context": "A program that analyses images over a range of scales usually computes a pyramid. It smooths the image with a small mask, keeps every $q$-th sample along each axis, usually with $q = 2$, and repeats the two steps on the result \\cite{burt1981fast, burt1983laplacian}. Each level has a fraction of the samples of the one before, so the whole pyramid costs little more than its first level. Feature detectors then read the levels and their derivatives, and compare what they find at one level with what they find at the next. That comparison takes for granted that the levels are one image seen at a sequence of scales, each smoothed alike in every direction. The mask is usually chosen for one step, to be short and to suppress the aliasing of one subsampling. Chosen this way, it does not make the levels one scale space. In fact no mask of finite support, other than a point mass, is a step of any scale space that is continuous in scale (Proposition~\\thnum{prop:no-bounded-step} of \\theorypaper{}).",
+  "id": "K003"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 20,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "The companion theory paper \\theorypaper{} starts from the other end. It asks what a pyramid should compute so that its levels are one image at the scales $q^n$ of one scale space. It keeps two axioms of scale space: two smoothing steps compose to one, the \\emph{cascade}, and the steps depend continuously on the scales. Of covariance under dilations it requires only the powers of $q$, since a pyramid is looked at only at those scales. Many families of smoothing kernels meet these axioms. To choose among them for images, the theory paper requires the \\emph{implicit-Euler maximum principle} of every \\emph{octave step}, the step from a scale $t$ to the scale $qt$. At a local maximum of the output, the output does not exceed the input, and at a local minimum it is not below it. So a peak of the output is never higher than the input there, and a valley never deeper. Among the isotropic families this principle leaves one, up to a relabelling of the scale axis (Theorem~\\ref{thm:selection-stratum-two}). It is the \\emph{\\Matern{} pyramid}, named after the \\Matern{} covariances of spatial statistics \\cite{lindgren2011explicit}. Each of its octave steps is one implicit step of the heat equation. The step solves the modified Helmholtz equation $(1 - c^2t^2\\Delta)u = f$ for a constant $c > 0$ (Theorem~\\ref{thm:matern-pyramid}). The length $ct$ is the \\emph{range} of the step, the distance over which it smooths.",
+  "id": "K004"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 31,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "",
+  "context": "The companion theory paper \\theorypaper{} starts from the other end. It asks what a pyramid should compute so that its levels are one image at the scales $q^n$ of one scale space. It keeps two axioms of scale space: two smoothing steps compose to one, the \\emph{cascade}, and the steps depend continuously on the scales. Of covariance under dilations it requires only the powers of $q$, since a pyramid is looked at only at those scales. Many families of smoothing kernels meet these axioms. To choose among them for images, the theory paper requires the \\emph{implicit-Euler maximum principle} of every \\emph{octave step}, the step from a scale $t$ to the scale $qt$. At a local maximum of the output, the output does not exceed the input, and at a local minimum it is not below it. So a peak of the output is never higher than the input there, and a valley never deeper. Among the isotropic families this principle leaves one, up to a relabelling of the scale axis (Theorem~\\ref{thm:selection-stratum-two}). It is the \\emph{\\Matern{} pyramid}, named after the \\Matern{} covariances of spatial statistics \\cite{lindgren2011explicit}. Each of its octave steps is one implicit step of the heat equation. The step solves the modified Helmholtz equation $(1 - c^2t^2\\Delta)u = f$ for a constant $c > 0$ (Theorem~\\ref{thm:matern-pyramid}). The length $ct$ is the \\emph{range} of the step, the distance over which it smooths.",
+  "id": "K005"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 56,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}(1)",
+  "context": "On the line the computation is easy. The implicit step costs one forward and one backward first-order recursion, a few operations per sample (Proposition~\\ref{prop:recursion-helmholtz}). On a fixed grid the kernels of these recursions form an \\emph{exact cascade}: the step between any two scales is again a positive kernel on the same grid, so the steps compose with no error (Definition~\\ref{def:exact-cascade}, Proposition~\\thnum{prop:sampled-laplace-exact}(1) of \\theorypaper{}). The plane is harder. The line's recursion factors the step into passes along the line, and the isotropic step of the plane may have no such factorization. Passes along the two axes are cheap, but they compute a different family, the \\emph{frame \\Matern{} pyramid}, whose step is the product of one-dimensional steps along the axes. It smooths differently along the axes and along the diagonals. The alternative is a solve, which needs a grid version of the Laplacian. Each grid Laplacian keeps a different part of the continuum step: its positivity, its treatment of directions, or its maximum principle. Last, a pyramid moves to a coarser grid at every level, and the error made at one level might add to the errors of the levels before it.",
+  "id": "K006"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 79,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "The choice of grid Laplacian then decides what the computed step keeps (Section~\\ref{sec:helmholtz-stencils}). The paper compares three: the five-point Laplacian, Collatz's nine-point Laplacian, which also uses the diagonal neighbours, and the full Mehrstellen scheme, which in addition smooths the right-hand side \\cite{collatz1960numerical}. The five-point solve gives the discrete Helmholtz kernel of the theory paper, positive at every range. Its error, of order $h^2$ in the grid spacing $h$ at a fixed frequency, depends on the direction (Proposition~\\ref{prop:discrete-helmholtz}). Among the nine-point stencils that are consistent with the Laplacian and have the symmetries of the square, Collatz's is the only one whose error at that order is the same in every direction (Proposition~\\ref{prop:nine-point-family-unique}). Its kernel is positive at every range too (Proposition~\\ref{prop:nine-point-family}). The full Mehrstellen scheme is the most accurate of the three at a fixed frequency. Its kernel, however, is positive only when the range is not too short against the grid spacing (Propositions~\\ref{prop:full-mehrstellen} and~\\ref{prop:positivity-threshold}).",
+  "id": "K007"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 124,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026cone",
+  "locator": "",
+  "context": "A user may want other kernels than the \\Matern{} one. On the line the families of scale space form a cone whose extreme members are named families: the Gaussian, the stable, the Student-t and the Cin families \\cite{fagerstrom2026cone}. Section~\\ref{sec:computation-corners} says how each is computed in the plane. The Cin family is the new case. It does not diffuse but moves mass by jumps of every length up to a cut-off, and in the plane in every direction. A computation spreads the jumps of each length over a ring of $N$ directions. On a band of frequencies the ring's error falls faster than any geometric rate in $N$, once $N$ is large against the band (Proposition~\\ref{prop:ring-quadrature}, Theorem~\\ref{cor:ring-cascade-error}). On the grid the ring has to be interpolated, since no regular ring other than a square of four directions sits on the lattice (Lemma~\\ref{lem:no-regular-ring}). Measured, the error of the interpolation does not shrink as $N$ grows.",
+  "id": "K008"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 136,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:laplacian-pyramid}",
+  "context": "Last, the paper asks what the \\Matern{} pyramid gives a feature detector (Section~\\ref{ch:jet}). Detectors of blobs and ridges read the Hessian of a level. For the \\Matern{} pyramid the Laplacian of a level is already stored, as a multiple of the difference of two consecutive levels, the Laplacian pyramid of Burt and Adelson (Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}). The whole Hessian is given by that difference too, through the second-order Riesz transforms, operators that turn a Laplacian into the second derivatives without smoothing (Theorem~\\ref{cor:hessian-from-level-difference}). The identity holds on the continuum, for the levels before decimation. No finite filter, a convolution of the finer level with a finite measure, gives the traceless part of the Hessian (Proposition~\\ref{prop:matern-hessian}). On the grid, with the five-point stencil, the Laplacian and the diagonal second differences are fixed operators applied to the level difference. The mixed differences do not come out the same way. They would need a square root of a second difference along each axis, and no real such root is summable (Proposition~\\ref{prop:grid-jet}).",
+  "id": "K009"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 162,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K010"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 163,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "hanke1998nonstationary",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K011"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 164,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "radmoser2000scale",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K012"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 165,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2008edge",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K013"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 166,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K014"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 169,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindeberg1990scalespace",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K015"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 174,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "\\S 4, p.~29",
+  "context": "Proposition~\\ref{prop:nine-point-family-unique} proves that this weight is the only one whose error at order $h^2$ is rotation invariant. For every weight the axis and the diagonal still differ at order $h^4$. The paper uses the stencil for the implicit step, which Lindeberg's semigroup does not treat. Decimation between explicit steps is Burt's \\cite[\\S 4, p.~29]{burt1981fast}. Decimation between implicit steps, and its distance from the continuum family it approximates, were not found in that literature. Section~\\ref{sec:computation-solvers} gives the detail, with the solvers' sources.",
+  "id": "K016"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 183,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026spatial",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K017"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 183,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026cone",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K018"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 184,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026selection",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K019"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 185,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026isotropic",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K020"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 185,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026affine",
+  "locator": "",
+  "context": "\\textbf{What is used from the theory paper.} The families, the exact grid pyramid, the discrete Helmholtz and nine-point kernels, the line's recursion and the implicit-Euler maximum principle are restated in Section~\\ref{sec:theory} with the theory paper's statement numbers, so that this paper is read without it open. The author's released earlier papers, on the line \\cite{fagerstrom2026spatial}, its admissible cone \\cite{fagerstrom2026cone}, the selection of the Gaussian \\cite{fagerstrom2026selection}, rotation-invariant kernels in $\\RR^d$ \\cite{fagerstrom2026isotropic} and affine covariance \\cite{fagerstrom2026affine} are cited where a remark uses them.",
+  "id": "K021"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 232,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "fagerstrom2026affine",
+  "locator": "",
+  "context": "The development reads two released Lean packages: ScaleSpaceCore (v0.5.0), the library the author's earlier papers share, and AffineHemigroup (v0.1), the development of the affine paper \\cite{fagerstrom2026affine}. The development's own source is deposited with the paper. A cited fact is named by the theorem that states it in the theory paper, where its source and page are given.",
+  "id": "K022"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 248,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "sato1999levy",
+  "locator": "Theorem~8.1, pp.~37--38",
+  "context": "f{prop:nine-point-family-rotation}, \\ref{prop:nine-point-family-unique}, \\ref{prop:nine-point-family-kernel}, \\ref{prop:nine-point-family-sharp}, \\ref{prop:grid-implicit-euler-principle}, \\ref{prop:grid-implicit-euler-principle-five}, \\ref{prop:grid-implicit-euler-principle-nine}, \\ref{prop:grid-implicit-euler-principle-nine-axis}, \\ref{prop:grid-implicit-euler-principle-frame}, \\ref{prop:full-mehrstellen}, \\ref{prop:positivity-threshold}, \\ref{prop:positivity-threshold-onset}, \\ref{prop:full-mehrstellen-cascade}, \\ref{prop:full-mehrstellen-no-principle}, \\ref{prop:helmholtz-subsampling} and Lemma~\\ref{lem:mehrstellen-splitting} are machine-checked. Proposition~\\ref{prop:nine-point-family-levy} reads the \\Levy{}--Khintchine representation, Theorem~\\thnum{thm:cited-A39} of the theory paper \\cite[Theorem~8.1, pp.~37--38]{sato1999levy}, through clause (1) of the theory paper's resolvent-mask statement restated in Section~\\ref{sec:theory-exact}. Every other statement of the section reads Lean's three axioms only. The proposition's declaration prints the two axioms of that theorem that state uniqueness and the converse. The theory paper proves three of its cited facts from those same two axioms: the classifications of the families on the line and in $\\RR^d$ (Theorems~\\thnum{thm:cited-A4} and~\\thnum{thm:cited-A31}) and the uniqueness of the \\Levy{}--Khintchine pair on the line (Theorem~\\thnum{thm:cited-A9}). The proposition reads those three in that sense and in no other. \\item Section~\\ref{ch:computation}: Theorems~\\ref{cor:no-first-order-cascade} and~\\ref{cor:ring-cascade-error",
+  "id": "K023"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 303,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "niven1956irrational",
+  "locator": "",
+  "context": "So the paper takes no fact of the literature as given beyond what the theory paper admits, and it reaches one of those, the \\Levy{}--Khintchine representation, through one citation. In the development that fact is a set of axioms of the AffineHemigroup package, which the theory paper admits by name. Standard analysis, such as Plancherel's theorem, the uniqueness of a finite measure with a given transform and the Stone--Weierstrass theorem, is read from Mathlib, where it is proved. Three steps rest on less common results that Mathlib proves: Jordan's inequality (Proposition~\\ref{prop:nine-point-family-kernel}, Lemma~\\ref{lem:subsampling-symbol-bounds}), Niven's theorem on the rational values of the cosine \\cite{niven1956irrational} (Lemma~\\ref{lem:no-regular-ring}), and the Hilbert basis of the square-integrable functions on the torus, from which the development proves the Fourier series that Proposition~\\ref{prop:grid-jet} reads. Clause (3) of Proposition~\\ref{prop:full-mehrstellen} is computer-assisted: two Fourier coefficients are computed in exact rational arithmetic by the proof checker's kernel. Two formal declarations state clause (3) and the upper bound of clause (4) of Proposition~\\ref{prop:subsampling-discrepancy} without a proof, and no checked statement depends on them.",
+  "id": "K024"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 27,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "The later sections compute one family of the theory paper \\theorypaper{} on a grid, and compare the result with that family. Their statements use that paper's words: a family and its stages, the knots and the ladder of a pyramid, the grid kernels that replace the continuum step, and the sense in which a grid pyramid is exact. This section restates those definitions and the statements the later sections use, so that this paper can be read without the theory paper open. Each restated statement carries the theory paper's number in its title, and its proof is left there. The numbers are those of its version 0.1, and a number S.$n$ is in its supplement.",
+  "id": "K025"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 96,
+  "zone": "statement:def:family-dimension-d",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:family-dimension-d}",
+  "context": "\\begin{definition}[families in dimension $d$, and covariance under one dilation, Definition~\\thnum{def:family-dimension-d} of \\theorypaper] \\label{def:family-dimension-d} Let $d \\ge 1$. A \\emph{family in dimension $d$} is a family $(\\mu_{s,t})_{0 \\le s \\le t}$ of probability measures on $\\RR^d$ with \\begin{itemize} \\item[(I1)] $\\mu_{t,t} = \\delta_0$, and $\\mu_{r,t} = \\mu_{s,t} * \\mu_{r,s}$ for $r \\le s \\le t$ (cascade); \\item[(I2)] $(s,t) \\mapsto \\widehat\\mu_{s,t}(\\omega)$ continuous on $\\{0 \\le s \\le t\\}$ for each $\\omega \\in \\RR^d$ (continuity); \\item[(ND)] $\\mu_{s,t} \\ne \\delta_0$ for $s < t$ (nondegeneracy). \\end{itemize} The family is \\emph{isotropic} if it also has \\begin{itemize} \\item[(I3)] $Q_*\\mu_{s,t} = \\mu_{s,t}$ for every $Q \\in \\Orth(d)$ and every pair, \\end{itemize} and \\emph{symmetric} if every $\\mu_{s,t}$ is invariant under $x \\mapsto -x$. For $\\lambda > 0$ the family is \\emph{$\\lambda$-covariant} if some increasing bijection $S_\\lambda$ of $[0,\\infty)$ has $D_\\lambda\\mu_{s,t} = \\mu_{S_\\lambda s, S_\\lambda t}$ for all $s \\le t$. Write $\\mu_t := \\mu_{0,t}$, the \\emph{kernel} at scale $t$. \\end{definition}",
+  "id": "K026"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 123,
+  "zone": "statement:lem:family-dilations",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:family-dilations}",
+  "context": "\\begin{lemma}[the dilations of a family, Lemma~\\thnum{lem:family-dilations} of \\theorypaper] \\label{lem:family-dilations} Let $(\\mu_{s,t})$ be a symmetric family in dimension $d$, and let $G$ be the set of $\\lambda > 0$ for which it is $\\lambda$-covariant. \\begin{enumerate} \\item For $\\lambda \\in G$ the bijection $S_\\lambda$ is unique, and $S_\\lambda t > t$ for all $t > 0$ when $\\lambda > 1$. \\item $G$ is a closed subgroup of $(0,\\infty)$. So $G$ is $\\{1\\}$, some $q^{\\ZZ}$ with $q > 1$, or $(0,\\infty)$. \\item If $q \\in G$ with $q > 1$, there is an increasing homeomorphism $\\chi$ of $[0,\\infty)$ with $\\chi S_q = q\\chi$. The relabelled family $(\\mu_{\\chi^{-1}s,\\chi^{-1}t})$ then has $S_qt = qt$, the \\emph{canonical discrete gauge}. Two choices of $\\chi$ differ by an element of the group $\\mathcal{G}_q$ of increasing homeomorphisms $g$ of $(0,\\infty)$ with $g(qt) = q\\,g(t)$, each extended to $[0,\\infty)$ by $g(0) := 0$. \\item (The line.) In particular, a symmetric family in dimension $1$ that is $q$-covariant for some $q > 1$ has a bijection $S_q$ with no fixed point in $(0,\\infty)$, and after the relabelling of (3) it has the canonical discrete gauge $S_qt = qt$, unique up to $\\mathcal{G}_q$. \\end{enumerate} \\end{lemma}",
+  "id": "K027"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 150,
+  "zone": "statement:def:strata",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:strata}",
+  "context": "\\begin{definition}[the three strata, Definition~\\thnum{def:strata} of \\theorypaper] \\label{def:strata} Let $d \\ge 1$ and $q > 1$. \\emph{Stratum~1} is the class of the symmetric families in dimension $d$, those with (I1), (I2), (ND) and symmetry. \\emph{Stratum~2} is the class of those that are $q$-covariant. \\emph{Stratum~3} is the class of those that are $\\lambda$-covariant for every $\\lambda > 0$, the \\emph{fully covariant} families. A family is \\emph{strictly} in stratum~$k$ if it is in stratum~$k$ and not in stratum~$k + 1$. The same words are used for the isotropic families. \\end{definition}",
+  "id": "K028"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 172,
+  "zone": "statement:def:knots-and-ladder",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:knots-and-ladder}",
+  "context": "\\begin{definition}[knots, knot kernels and the ladder, Definition~\\thnum{def:knots-and-ladder} of \\theorypaper] \\label{def:knots-and-ladder} Let $(\\mu_{s,t})$ be a symmetric family in dimension $d$ that is $q$-covariant, $q > 1$, in the canonical discrete gauge $S_qt = qt$ of Lemma~\\ref{lem:family-dilations}(3). The scales $q^n$, $n \\in \\ZZ$, are its \\emph{knots}, the scales at which a pyramid stores a level. The kernels $\\mu_{q^n}$ are its \\emph{knot kernels}. An \\emph{octave} is a factor $q$ in scale, an interval $[t, qt]$ with $t > 0$, and $\\mu_{t,qt}$ is the \\emph{octave step} across it. The sequence $(\\mu_{q^n,q^{n+1}})_{n \\in \\ZZ}$ of the octave steps between consecutive knots is its \\emph{ladder}. \\end{definition}",
+  "id": "K029"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 202,
+  "zone": "statement:def:implicit-euler-principle",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:implicit-euler-principle}",
+  "context": "\\begin{definition}[the implicit-Euler maximum principle, Definition~\\thnum{def:implicit-euler-principle} of \\theorypaper] \\label{def:implicit-euler-principle} A symmetric probability measure $\\mu$ on $\\RR^d$ has the \\emph{implicit-Euler maximum principle} if for every real $f \\in \\mathcal{S}(\\RR^d)$ the output $u := \\mu * f$ has $u(x) \\le f(x)$ at every weak local maximum $x$ of $u$, and $u(x) \\ge f(x)$ at every weak local minimum. Here $x$ is a \\emph{weak local maximum} of $u$ if $u(x) \\ge u(y)$ for every $y$ in a neighbourhood of $x$, and a \\emph{weak local minimum} if it is a weak local maximum of $-u$. A stage $\\mu_{s,t}$ of a family has the principle if the measure $\\mu_{s,t}$ has it. On a lattice $h\\ZZ^d$, with $\\mathcal{N} \\subset h\\ZZ^d \\setminus \\{0\\}$ finite and symmetric, a symmetric probability $\\kappa$ on $h\\ZZ^d$ has the principle \\emph{on $\\mathcal{N}$} if for every bounded real $f$ on $h\\ZZ^d$ the output $u := \\kappa * f$ has $u(x) \\le f(x)$ at every $\\mathcal{N}$-maximum $x$ of $u$ and $u(x) \\ge f(x)$ at every $\\mathcal{N}$-minimum. Here $x$ is an \\emph{$\\mathcal{N}$-maximum} of $u$ if $u(x) \\ge u(x + y)$ for every $y \\in \\mathcal{N}$, and an \\emph{$\\mathcal{N}$-minimum} if it is an $\\mathcal{N}$-maximum of $-u$. \\end{definition}",
+  "id": "K030"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 225,
+  "zone": "statement:prop:stage-lemma",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:stage-lemma}",
+  "context": "\\begin{proposition}[the stage lemma, Proposition~\\thnum{prop:stage-lemma} of \\theorypaper] \\label{prop:stage-lemma} Let $\\mu$ be a symmetric probability measure on $\\RR^d$. \\begin{enumerate} \\item \\emph{(Sufficiency.)} For every positive semidefinite matrix $C$ there is a symmetric probability measure with transform $(1 + \\omega\\cdot C\\omega)^{-1}$, and it has the principle. In particular the Helmholtz resolvent $(I - \\tau\\Delta)^{-1}$ has it for every $\\tau \\ge 0$, in every dimension. \\item \\emph{(The grid.)} On $h\\ZZ^d$ the resolvent $\\kappa$ of the $(2d+1)$-point Laplacian, with transform $\\bigl(1 + 4\\tau h^{-2}\\sum_{j=1}^d\\sin^2(h\\omega_j/2)\\bigr)^{-1}$, $\\tau \\ge 0$, is a symmetric probability and has the principle on the $2d$ axis neighbours. \\item \\emph{(Converse.)} If $\\mu$ has the principle, then $1/\\widehat\\mu(\\omega) = 1 + \\omega\\cdot C\\omega$ for a positive semidefinite $C$. If $\\mu$ is rotation invariant, $C = \\tau I$ and $\\mu$ is the Helmholtz resolvent, the identity when $\\tau = 0$. \\end{enumerate} \\end{proposition}",
+  "id": "K031"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 256,
+  "zone": "statement:def:matern-pyramid-data",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:matern-pyramid-data}",
+  "context": "\\begin{definition}[the octave step and the \\Matern{} exponent, Definition~\\thnum{def:matern-pyramid-data} of \\theorypaper] \\label{def:matern-pyramid-data} Fix $d \\ge 1$. For $r > 0$ let \\[ L_r := \\int_0^\\infty e^{-s}\\,N(0, 2sr^2I)\\,ds , \\] the law of $r\\sqrt{2X}\\,Z$ with $X$ standard exponential and $Z$ standard normal on $\\RR^d$ independent of it. Call $L_r$ the \\emph{\\Matern{} law of index $1$ at range $r$}, and write $L_r$ also for the operator $f \\mapsto L_r * f$. For $q > 1$ and $c > 0$ put \\[ F_q(r) := \\sum_{i \\ge 1}\\log\\bigl(1 + c^2q^{-2i}r^2\\bigr), \\qquad b_d(y) := \\frac{2}{\\Gamma(d/2)}\\int_0^\\infty v^{d/2-1}e^{-v-y^2/(4v)}\\,dv , \\qquad r, y \\ge 0 . \\] The series converges, each term being at most $c^2q^{-2i}r^2$. \\end{definition}",
+  "id": "K032"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 277,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:bessel-profile}(1)",
+  "context": "The \\Matern{} law $L_r$ of index $1$ is also called the \\emph{Bessel potential} of range $r$, the name the next theorem uses. Its transform is $(1 + r^2|\\omega|^2)^{-1}$ (Lemma~\\thnum{lem:bessel-profile}(1) of \\theorypaper), so it is the Helmholtz resolvent of the stage lemma at $\\tau = r^2$, and $L_{ct}$ is the one at $\\tau = c^2t^2$.",
+  "id": "K033"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 297,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "karlin1968total",
+  "locator": "",
+  "context": "This paper uses clause (1) of the next theorem, and the definition above is all that clause needs. The other clauses are restated so that the theorem can be read whole. They use four terms of the theory paper. \\begin{itemize} \\item A law $\\mu$ on $\\RR^d$ is \\emph{self-decomposable} if for every $0 < b < 1$ there is a law $\\varrho_b$ with $\\widehat\\mu(\\omega) = \\widehat\\mu(b\\omega)\\,\\widehat\\varrho_b(\\omega)$. It is then the law of $bX + Y_b$, with $X \\sim \\mu$ and $Y_b$ independent of $X$. \\item The \\emph{admissible exponents} are the functions $F(r) = ar^2 + \\int_0^\\infty(1 - \\cos rx)\\,k(x)\\,x^{-1}\\,dx$ with $a \\ge 0$ and $k \\ge 0$ nonincreasing on $(0,\\infty)$, $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}\\,dx < \\infty$. The class $\\mathcal{A}_d$ holds those $F$ for which $\\omega \\mapsto F(|\\omega|)$ is the exponent of a self-decomposable law on $\\RR^d$. Such an exponent has a Gaussian coefficient $a_0 \\ge 0$, entering as $\\tfrac12a_0|\\omega|^2$, and a nonincreasing \\emph{polar profile} $k_d$. The profile gives the \\Levy{} measure the radial density $k_d(|x|)\\bigl(|S^{d-1}|\\,|x|^d\\bigr)^{-1}$. \\item A \\emph{\\Polya{} frequency density} is a probability density $\\phi$ on $\\RR$ whose kernel $(x, y) \\mapsto \\phi(x - y)$ is totally positive: every determinant $\\det[\\phi(x_i - y_j)]_{i,j \\le n}$ with $x_1 < \\dots < x_n$ and $y_1 < \\dots < y_n$ is nonnegative \\cite{karlin1968total}. \\item The \\emph{dilogarithm} is $\\operatorname{Li}_2(z) := -\\int_0^z\\log(1 - u)\\,u^{-1}\\,du$. \\end{itemize}",
+  "id": "K034"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 302,
+  "zone": "statement:thm:matern-pyramid",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:matern-pyramid}",
+  "context": "\\begin{theorem}[the \\Matern{} pyramid in $\\RR^d$, Theorem~\\thnum{thm:matern-pyramid} of \\theorypaper] \\label{thm:matern-pyramid} Fix $q > 1$, $c > 0$ and $d \\ge 1$. \\begin{enumerate} \\item \\emph{(Admissibility.)} $F_q \\in \\mathcal{A}_d$, with Gaussian coefficient $0$ and the nonincreasing polar profile $k_d(r) = \\sum_{i \\ge 1}b_d(rq^i/c)$. So the transforms $\\exp\\bigl[-\\bigl(F_q(t|\\omega|) - F_q(s|\\omega|)\\bigr)\\bigr]$, $0 \\le s \\le t$, define an isotropic family with $S_\\lambda t = \\lambda t$ for every $\\lambda > 0$, the \\emph{\\Matern{} pyramid}. Its octave step is one Bessel potential, $\\mu_{t,qt} = L_{ct}$ for $t > 0$. Its kernel is the Gaussian variance mixture $\\mu_t = \\mathrm{law}\\bigl(\\sqrt{2V_t}\\,Z\\bigr)$, with $V_t = \\sum_{i \\ge 1}c^2q^{-2i}t^2X_i$, the $X_i$ independent standard exponential and $Z$ standard normal on $\\RR^d$ independent of them, and for $t > 0$ it h",
+  "id": "K035"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 349,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:bessel-profile}(1)",
+  "context": "In clause (1) the octave step from $t$ to $qt$ is $L_{ct}$, so one octave is one implicit heat step: for $f \\in L^1(\\RR^d)$, $u = L_{ct} * f$ solves $(1 - c^2t^2\\Delta)u = f$ in the sense of distributions (Lemma~\\thnum{lem:bessel-profile}(1) of \\theorypaper). The family has $S_\\lambda t = \\lambda t$ for every $\\lambda > 0$, so it lies in every stratum.",
+  "id": "K036"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 356,
+  "zone": "statement:thm:selection-stratum-two",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:selection-stratum-two}",
+  "context": "\\begin{theorem}[the selection, inside stratum 2, Theorem~\\thnum{thm:selection-stratum-two} of \\theorypaper] \\label{thm:selection-stratum-two} Let $(\\mu_{s,t})$ be an isotropic $q$-covariant family in dimension $d$, in the canonical discrete gauge, with exponents $\\Psi_t(|\\omega|) := -\\log\\widehat{\\mu_t}(\\omega)$. Write $F^1_q$ for $F_q$ at $c = 1$. \\begin{enumerate} \\item \\emph{(One stage.)} For one $t > 0$, $\\mu_{t,qt}$ has the principle if and only if $\\Psi_t(r) = \\sum_{n \\ge 1}\\log(1 + \\tau q^{-2n}r^2)$ for some $\\tau > 0$. Then the whole ladder through $t$ is that of the \\Matern{} pyramid, $\\mu_{q^kt,q^{k+1}t} = L_{\\sqrt\\tau q^k}$ for $k \\in \\ZZ$, and the stages between the rungs are free: the isotropic $q$-covariant families in the canonical discrete gauge with this ladder are not unique, and not unique up to a relabelling in $\\mathcal{G}_q$ either. \\item \\emph{(Every octave s",
+  "id": "K037"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 409,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "",
+  "context": "At index $1$ the member of range $t$ is the Bessel potential $L_t$. On the line $L_t$ is the Laplace density $L_t(x) = (2t)^{-1}e^{-|x|/t}$ of Proposition~\\ref{prop:recursion-helmholtz}. For $\\gamma > d/2$ the \\Matern{} kernels are proportional to the covariance functions of that name in spatial statistics, of smoothness $\\gamma - d/2$, reached there through the stochastic PDE $(1 - t^2\\Delta)^{\\gamma/2}u = $ white noise \\cite{lindgren2011explicit}. Their grid counterparts are the discrete Helmholtz family $\\kappa_t^{*\\gamma}$ of Proposition~\\ref{prop:discrete-helmholtz} and the nine-point family $(\\kappa^9_t)^{*\\gamma}$ of Proposition~\\ref{prop:nine-point-family}. Each is an exact cascade on one grid: its increments are laws on the same grid, and they compose with no error. The theory paper names this property in prose, and the next definition states it.",
+  "id": "K038"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 416,
+  "zone": "statement:def:exact-cascade",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "\\begin{definition}[exact cascade on one grid, named in the prose of Sections~4.2 and~6.1 of \\theorypaper] \\label{def:exact-cascade} Let $\\Gamma$ be a lattice. A family $(\\lambda_t)_{t \\ge 0}$ of probability laws on $\\Gamma$ is an \\emph{exact cascade} on $\\Gamma$ when it has increments $\\lambda_{s,t}$, $0 \\le s \\le t$, that are probability laws on the same lattice $\\Gamma$ and satisfy \\[ \\lambda_{t,t} = \\delta_0, \\qquad \\lambda_{0,t} = \\lambda_t, \\qquad \\lambda_{r,t} = \\lambda_{s,t} * \\lambda_{r,s} \\quad \\text{for } 0 \\le r \\le s \\le t . \\] In particular $\\lambda_0 = \\delta_0$. \\end{definition}",
+  "id": "K039"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 443,
+  "zone": "statement:prop:recursion-helmholtz",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:recursion-helmholtz}",
+  "context": "\\begin{proposition}[the recursion is a Helmholtz solve, Proposition~\\thnum{prop:recursion-helmholtz} of \\theorypaper] \\label{prop:recursion-helmholtz} \\begin{enumerate} \\item \\emph{(The line.)} For $t > 0$ let $L_t(x) := (2t)^{-1}e^{-|x|/t}$, the Laplace density, and $e^+_t(x) := t^{-1}e^{-x/t}\\mathbf 1_{\\{x > 0\\}}$, $e^-_t(x) := e^+_t(-x)$. With $\\widehat f(\\omega) = \\int e^{i\\omega x}f(x)\\,dx$, \\[ \\widehat{e^\\pm_t}(\\omega) = (1 \\mp it\\omega)^{-1}, \\qquad \\widehat{L_t}(\\omega) = (1 + t^2\\omega^2)^{-1}, \\qquad L_t = e^+_t * e^-_t . \\] For $y \\in L^1(\\RR)$, $w := e^+_t * y$ is locally absolutely continuous with $(1 + t\\partial_x)w = y$ almost everywhere, and $e^-_t * y$ likewise solves $(1 - t\\partial_x)v = y$: convolution with $L_t$ is a forward pass followed by a backward pass. For $0 < s < t$ and an integer $\\gamma \\ge 0$, \\[ \\Bigl(\\frac{1 + s^2\\omega^2}{1 + t^2\\omega^2}\\Bigr)^{\\gamm",
+  "id": "K040"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 490,
+  "zone": "statement:lem:no-first-order-factorization",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:no-first-order-factorization}",
+  "context": "\\begin{lemma}[no first-order factorization in dimension $d \\ge 2$, Lemma~\\thnum{lem:no-first-order-factorization} of \\theorypaper] \\label{lem:no-first-order-factorization} Let $d \\ge 2$ and $r > 0$. The polynomial $1 + r^2|\\omega|^2$ in $\\omega \\in \\RR^d$ is not the product of two polynomials of degree at most one with complex coefficients. On the line it is, $1 + r^2\\omega^2 = (1 - ir\\omega)(1 + ir\\omega)$. \\end{lemma}",
+  "id": "K041"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 501,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "The kernel $\\lambda_t$ of Proposition~\\ref{prop:recursion-helmholtz}(2) is the member of range $t$ of the \\emph{sampled Laplace family}, whose cascade on $h\\ZZ$ is exact (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper). By Proposition~\\ref{prop:discrete-helmholtz}(4) it is also the three-point resolvent of the renormalized range $t_h < t$, so the one kernel has a range in each parametrization. Clause (2) of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{} says what decimation does on the line, for an integer $q \\ge 2$. Take the pyramid that applies $\\lambda_{ct}$ on each grid and keeps every $q$-th sample, start it from an impulse, and renormalize its output $U_n$ at level $n$ to unit mass. Let $V_n$ be the sampled step, the step from $t$ to $q^nt$ of the \\Matern{} pyramid sampled on the grid of level $n$ and renormalized. At the first level $U_1 = V_1$. At every level $n \\ge 2$, $U_n$ is, up to a constant, the restriction to that grid of the convolution of the sampled factors, and $U_n \\ne V_n$. Sampling does not commute with convolution.",
+  "id": "K042"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 504,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "The kernel $\\lambda_t$ of Proposition~\\ref{prop:recursion-helmholtz}(2) is the member of range $t$ of the \\emph{sampled Laplace family}, whose cascade on $h\\ZZ$ is exact (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper). By Proposition~\\ref{prop:discrete-helmholtz}(4) it is also the three-point resolvent of the renormalized range $t_h < t$, so the one kernel has a range in each parametrization. Clause (2) of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{} says what decimation does on the line, for an integer $q \\ge 2$. Take the pyramid that applies $\\lambda_{ct}$ on each grid and keeps every $q$-th sample, start it from an impulse, and renormalize its output $U_n$ at level $n$ to unit mass. Let $V_n$ be the sampled step, the step from $t$ to $q^nt$ of the \\Matern{} pyramid sampled on the grid of level $n$ and renormalized. At the first level $U_1 = V_1$. At every level $n \\ge 2$, $U_n$ is, up to a constant, the restriction to that grid of the convolution of the sampled factors, and $U_n \\ne V_n$. Sampling does not commute with convolution.",
+  "id": "K043"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 518,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "In the plane the step is computed on the grid, where the implicit heat step becomes the resolvent of a grid Laplacian. Two stencils are used in the plane: the five-point Laplacian, the $(2d+1)$-point stencil at $d = 2$, and the nine-point Laplacian of Collatz's Mehrstellen method \\cite{collatz1960numerical}. The nine-point stencil is used beside the five-point one because its error at order $h^2$ is rotation invariant, which Section~\\ref{sec:helmholtz-stencils} makes precise. The Taylor bounds of the cosine come first, since every comparison of a grid symbol with $|\\omega|^2$ reads them.",
+  "id": "K044"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 523,
+  "zone": "statement:lem:cosine-bounds",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:cosine-bounds}",
+  "context": "\\begin{lemma}[the Taylor bounds of the cosine, Lemma~\\thnum{lem:cosine-bounds} of \\theorypaper] \\label{lem:cosine-bounds} For every real $x$, with $g(x) = 2 - 2\\cos x$, \\[ 0 \\le x^2 - g(x) \\le \\frac{x^4}{12}, \\qquad 0 \\le g(x) - x^2 + \\frac{x^4}{12} \\le \\frac{x^6}{360}, \\] \\[ -\\frac{x^8}{20160} \\le g(x) - x^2 + \\frac{x^4}{12} - \\frac{x^6}{360} \\le 0 . \\] \\end{lemma}",
+  "id": "K045"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 538,
+  "zone": "statement:prop:discrete-helmholtz",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:discrete-helmholtz}",
+  "context": "\\begin{proposition}[the discrete Helmholtz family on $h\\ZZ^d$, Proposition~\\thnum{prop:discrete-helmholtz} of \\theorypaper] \\label{prop:discrete-helmholtz} Let $d \\ge 1$, $h > 0$, and let $\\Delta_h$ be the $(2d+1)$-point Laplacian on $h\\ZZ^d$, $\\Delta_hu(n) := h^{-2}\\sum_{i=1}^d\\bigl(u(n+e_i) - 2u(n) + u(n-e_i)\\bigr)$, with symbol $-D_h$, $D_h(\\vartheta) := h^{-2}\\sum_i(2 - 2\\cos\\vartheta_i)$. Let $\\sigma$ be the simple random walk step, mass $1/2d$ at each $\\pm e_i$. For $t > 0$ put $\\nu_h := t^2/h^2$, $p := 2d\\nu_h/(1+2d\\nu_h) \\in (0,1)$, and \\[ \\kappa_t := (1-p)\\sum_{k \\ge 0}p^k\\,\\sigma^{*k} . \\] \\begin{enumerate} \\item $\\kappa_t$ is a probability measure on $\\ZZ^d$ with $\\widehat{\\kappa_t}(\\vartheta) = (1 + t^2D_h(\\vartheta))^{-1}$, and it is the unique bounded solution of $(1 - t^2\\Delta_h)\\kappa_t = \\delta_0$. \\item For an integer $\\gamma \\ge 0$ the \\emph{discrete Helmholtz family} $\\Lambd",
+  "id": "K046"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 578,
+  "zone": "statement:def:nine-point-laplacian",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:nine-point-laplacian}",
+  "context": "\\begin{definition}[the five-point and nine-point symbols on $h\\ZZ^2$, Definition~\\thnum{def:nine-point-laplacian} of \\theorypaper] \\label{def:nine-point-laplacian} Let $h > 0$. For $\\omega \\in \\RR^2$ write $x := h\\omega_1$, $y := h\\omega_2$. The \\emph{five-point symbol} is $D_5(\\omega) := D_h(h\\omega) = h^{-2}\\bigl(g(x) + g(y)\\bigr)$, the symbol of Proposition~\\ref{prop:discrete-helmholtz} at $d = 2$. The \\emph{nine-point Laplacian} on $h\\ZZ^2$ is \\[ \\Delta_9u(n) := \\frac{1}{6h^2}\\Bigl(4\\sum_{\\pm e_i}u(n \\pm e_i) + \\sum_{\\pm e_1 \\pm e_2}u(n \\pm e_1 \\pm e_2) - 20u(n)\\Bigr), \\] the sums running over the four axis neighbours and the four diagonal neighbours. Its symbol is $-D_9$, where \\[ h^2D_9(\\omega) := \\tfrac{10}{3} - \\tfrac43(\\cos x + \\cos y) - \\tfrac23\\cos x\\cos y , \\] that is, $\\Delta_9$ maps $n \\mapsto e^{ih\\langle n, \\omega\\rangle}$ to $-D_9(\\omega)$ times itself. Write $\\Phi_9(\\theta) := h^2D_9(\\theta/h)$ for the same function of the phase $\\theta = h\\omega$; it does not depend on $h$. \\end{definition}",
+  "id": "K047"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 600,
+  "zone": "statement:lem:nine-point-symbol",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:nine-point-symbol}",
+  "context": "\\begin{lemma}[the nine-point symbol, Lemma~\\thnum{lem:nine-point-symbol} of \\theorypaper] \\label{lem:nine-point-symbol} With $x = h\\omega_1$, $y = h\\omega_2$, the symbol $h^2D_9$ has the three forms \\[ h^2D_9 = \\tfrac{10}{3} - \\tfrac43(\\cos x + \\cos y) - \\tfrac23\\cos x\\cos y , \\] \\[ h^2D_9 = \\tfrac23\\bigl(g(x) + g(y)\\bigr) + \\tfrac16\\bigl(g(x+y) + g(x-y)\\bigr) , \\qquad h^2D_9 = h^2D_5 - \\tfrac16g(x)g(y) . \\] \\end{lemma}",
+  "id": "K048"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 615,
+  "zone": "statement:prop:nine-point-family",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:nine-point-family}",
+  "context": "\\begin{proposition}[the nine-point family on $h\\ZZ^2$, Proposition~\\thnum{prop:nine-point-family} of \\theorypaper] \\label{prop:nine-point-family} Let $h > 0$ and let $\\sigma_9$ be the step on $\\ZZ^2$ with mass $1/5$ at each $\\pm e_i$ and $1/20$ at each $\\pm e_1 \\pm e_2$. For $t > 0$ put $\\nu_h := t^2/h^2$, $p := \\tfrac{10}{3}\\nu_h/(1 + \\tfrac{10}{3}\\nu_h) \\in (0,1)$ and $\\kappa^9_t := (1-p)\\sum_{k \\ge 0}p^k\\sigma_9^{*k}$. \\begin{enumerate} \\item $\\kappa^9_t$ is a probability measure on $\\ZZ^2$ with $\\widehat{\\kappa^9_t}(h\\omega) = (1 + t^2D_9(\\omega))^{-1}$, and the unique bounded solution of $(1 - t^2\\Delta_9)\\kappa^9_t = \\delta_0$, in particular the unique summable one. \\item For an integer $\\gamma \\ge 0$ the family $\\Lambda^9_t := (\\kappa^9_t)^{*\\gamma}$ is an exact cascade: for $0 \\le s < t$ the increment $\\Lambda^9_{s,t}$ with transfer $((1 + s^2D_9)/(1 + t^2D_9))^\\gamma$ is the $\\gamma$-fold power of the probability measure $\\tfrac{s^2}{t^2}\\delta_0 + (1 - \\tfrac{s^2}{t^2})\\kappa^9_t$. Its end point is $\\Lambda^9_{0,t} = \\Lambda^9_t$, and $\\Lambda^9_{r,t} = \\Lambda^9_{s,t} * \\Lambda^9_{r,s}$ for $0 \\le r < s < t$. Convolution with each member and each increment commutes with the translations of $\\ZZ^2$, and the kernels are invariant under the signed permutations. \\end{enumerate} \\end{proposition}",
+  "id": "K049"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 653,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "sato1999levy",
+  "locator": "Theorem~8.1, pp.~37--38",
+  "context": "A law $\\mu$ is \\emph{infinitely divisible} if for every $n \\ge 1$ it is the $n$-fold convolution power of some law. The simplest such laws are the \\emph{compound Poisson} laws. Given a finite measure $\\nu \\ne 0$ on $\\RR^d \\setminus \\{0\\}$, let $N$ be Poisson with mean $\\nu(\\RR^d)$, and let the jumps $X_1, X_2, \\dots$ be independent of $N$ and of each other, each with law $\\nu/\\nu(\\RR^d)$. The law of $X_1 + \\dots + X_N$ is compound Poisson. Its transform is $\\exp\\bigl(-\\int(1 - e^{i\\langle\\omega,x\\rangle})\\,\\nu(dx)\\bigr)$, and $\\nu$ is its \\emph{\\Levy{} measure}, the rate at which jumps of each size occur. By the \\Levy{}--Khintchine representation \\cite[Theorem~8.1, pp.~37--38]{sato1999levy} every infinitely divisible law on $\\RR^d$ is given, uniquely, by a Gaussian part, a drift and a \\Levy{} measure, which may be infinite near the origin.",
+  "id": "K050"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 661,
+  "zone": "statement:def:exact-grid-pyramid",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:exact-grid-pyramid}",
+  "context": "\\begin{definition}[exact grid pyramid in $\\RR^d$, Definition~\\thnum{def:exact-grid-pyramid} of \\theorypaper] \\label{def:exact-grid-pyramid} Let $d \\ge 1$, let $\\Gamma \\subset \\RR^d$ be a full-rank lattice, let $q > 1$, and let $w$ be a symmetric probability law on $\\Gamma$ with $w \\ne \\delta_0$, the \\emph{mask}. The \\emph{grid pyramid} of $(w, q)$ on $\\Gamma$ is its \\emph{ladder}, the sequence of octave steps $w_n := D_{q^n}w$, $n \\in \\ZZ$, the same array applied on the grid $q^n\\Gamma$ at every level. It is \\textbf{exact} if some family $(\\mu_{s,t})_{0 \\le s \\le t}$ of probability laws on $\\RR^d$ carries it, in the sense that \\begin{enumerate} \\item[(a)] $\\mu_{s,t} * \\mu_{t,u} = \\mu_{s,u}$ for $s \\le t \\le u$, and $\\mu_{t,t} = \\delta_0$ (hemigroup); \\item[(b)] $(s,t) \\mapsto \\mu_{s,t}$ is weakly continuous on $\\{0 \\le s \\le t\\}$ (continuity in scale); \\item[(c)] $\\mu_{qs,qt} = D_q\\",
+  "id": "K051"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 703,
+  "zone": "statement:def:grid-family",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:grid-family}",
+  "context": "\\begin{definition}[grid family, Definition~\\thnum{def:grid-family} of \\theorypaper] \\label{def:grid-family} A \\emph{grid family} on a lattice is one of the following families of kernels on that lattice. \\begin{enumerate} \\item For the $(2d+1)$-point Laplacian $\\Delta_h$ on $h\\ZZ^d$ (Proposition~\\ref{prop:discrete-helmholtz}): the convolution powers $\\kappa_t^{*\\gamma}$, $t > 0$, $\\gamma \\ge 1$ an integer, of its resolvents $\\kappa_t$, the summable solutions of $(1 - t^2\\Delta_h)\\kappa_t = \\delta_0$. For the nine-point Laplacian $\\Delta_9$ on $h\\ZZ^2$ (Proposition~\\ref{prop:nine-point-family}): the same, with $\\Delta_9$ in place of $\\Delta_h$. \\item For a mask $w$ on the lattice: its convolution powers $w^{*n}$, $n \\ge 1$. \\end{enumerate} \\end{definition}",
+  "id": "K052"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 719,
+  "zone": "statement:def:exact-senses",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:exact-senses}",
+  "context": "\\begin{definition}[three senses of \\emph{exact}, Definition~\\thnum{def:exact-senses} of \\theorypaper] \\label{def:exact-senses} The word \\emph{exact} has three senses for a pyramid or a grid computation, each fixed by what it is attached to. \\begin{enumerate} \\item A \\emph{grid computation} is exact when the arrays it produces, in exact arithmetic, equal the kernels they stand for. These are a lattice law itself, or a continuum kernel through its renormalized samples on the current grid, as each use of the sense names. \\item Let $q \\ge 2$ be an integer. The \\emph{subsample} of a member $\\lambda$ of a grid family on a lattice $\\Gamma$ is its restriction to the coarser grid $q\\Gamma$: on $h\\ZZ^d$, the array $m \\mapsto \\lambda(qhm)$ of every $q$-th value along each axis. It is exact when, renormalized to mass one, it is a member of the same family on $q\\Gamma$. For item (1) of Definition~\\ref{def:grid-family} that is a kernel $\\kappa_\\tau^{*\\gamma}$ of the same stencil on $q\\Gamma$, of some range $\\tau > 0$ and some index $\\gamma \\ge 1$. For item (2) it is a power $(D_qw)^{*n}$, $n \\ge 1$, of the same array on $q\\Gamma$. The renormalizing constant is the mass the subsample keeps, $C = \\lambda(q\\Gamma)$, which is required to be positive. \\item A \\emph{grid pyramid} is exact when a continuous, discretely covariant hemigroup carries its ladder (Definition~\\ref{def:exact-grid-pyramid}). \\end{enumerate} \\end{definition}",
+  "id": "K053"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 745,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:exact-masks}",
+  "context": "Sense (3) is the one the next two propositions concern. By the theory paper's criterion (Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}), the ladder of a symmetric law $w \\ne \\delta_0$ and a ratio $q > 1$ is exact exactly when $w$ is infinitely divisible with $\\int\\log_+|x|\\,\\nu_w(dx) < \\infty$. On a full-rank lattice such a mask is compound Poisson. The first proposition says what follows on a lattice. The mask fixes the knot kernel, and in dimension $d \\ge 2$ no exact grid pyramid is isotropic. Exact grid pyramids still exist in every dimension. One is the grid pyramid of the $d$-fold tensor power of the sampled Laplace mask on $h\\ZZ^d$, which the theory paper calls the frame \\Matern{} pyramid on the grid. The second proposition concerns a resolvent mask $(1 - p)\\sum_{k \\ge 0}p^k\\sigma^{*k}$. It is compound Poisson, and for a finitely supported step $\\sigma$ each of its convolution powers gives an exact grid pyramid for every $q > 1$. The five-point and nine-point resolvents of Section~\\ref{sec:theory-kernels} are such masks.",
+  "id": "K054"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 758,
+  "zone": "statement:prop:grid-pyramid-not-isotropic",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:grid-pyramid-not-isotropic}",
+  "context": "\\begin{proposition}[no exact grid pyramid on a lattice is isotropic in $d \\ge 2$, Proposition~\\thnum{prop:grid-pyramid-not-isotropic} of \\theorypaper] \\label{prop:grid-pyramid-not-isotropic} Let $(w, q)$ be an exact grid pyramid on the lattice $\\Gamma \\subset \\RR^d$, carried by the family $(\\mu_{s,t})$, and put $\\Gamma_q := \\bigcup_{k \\in \\ZZ}q^k\\Gamma$, a countable set, which for integer $q$ and $\\Gamma = h\\ZZ^d$ is $h\\ZZ[1/q]^d$. \\begin{enumerate} \\item \\emph{(The covariant kernel.)} The mask $w$ is infinitely divisible: it is the compound Poisson law with a finite \\Levy{} measure $\\nu_w \\ne 0$ carried by $\\Gamma \\setminus \\{0\\}$. The knot kernel is determined by the mask, \\begin{equation}\\label{eq:knot-product} \\mu_1 = \\lim_{M \\to \\infty} D_{q^{-1}}w * D_{q^{-2}}w * \\dots * D_{q^{-M}}w, \\qquad \\widehat{\\mu_1}(\\omega) = \\prod_{m \\ge 1}\\widehat{w}\\bigl(q^{-m}\\omega\\bigr). \\end{equation} Every kernel $\\mu_t$, $t > 0$, is in",
+  "id": "K055"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 798,
+  "zone": "statement:prop:resolvent-masks-exact",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:resolvent-masks-exact}",
+  "context": "\\begin{proposition}[the resolvent masks are exact, Proposition~\\thnum{prop:resolvent-masks-exact} of \\theorypaper] \\label{prop:resolvent-masks-exact} Let $\\sigma \\ne \\delta_0$ be a symmetric probability law on $\\Gamma$, let $0 < p < 1$, and let \\begin{equation}\\label{eq:resolvent-mask} w := (1 - p)\\sum_{k \\ge 0}p^k\\sigma^{*k}, \\qquad \\widehat{w} = \\frac{1 - p}{1 - p\\,\\widehat{\\sigma}} . \\end{equation} \\begin{enumerate} \\item $w$ is infinitely divisible. It is the compound Poisson law whose \\Levy{} measure $\\nu_w$ is the restriction of $\\sum_{k \\ge 1}\\tfrac{p^k}{k}\\sigma^{*k}$ to $\\Gamma \\setminus \\{0\\}$, of total mass at most $\\log\\frac{1}{1-p}$. \\item Let $\\int\\log_+|x|\\,\\sigma(dx) < \\infty$, as when $\\sigma$ has finite support. For every $q > 1$ and every integer $\\gamma \\ge 1$ the grid pyramid of $(w^{*\\gamma}, q)$ is exact, with the knot kernel $\\widehat{\\mu_1} = \\prod_{m \\ge 1}\\wideh",
+  "id": "K056"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 16,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "Section~\\ref{sec:theory-kernels} replaced the implicit heat step of the \\Matern{} pyramid, on a grid, by the resolvent of a grid Laplacian. With the five-point Laplacian this gives the discrete Helmholtz family of Proposition~\\ref{prop:discrete-helmholtz}, and with the nine-point Laplacian the family of Proposition~\\ref{prop:nine-point-family}. Both kernels are probabilities, and on one grid each family is an exact cascade, as the continuum family is. How well does each stand in for the continuum step? That step is rotation invariant, and it has the implicit-Euler principle of Section~\\ref{sec:theory-principle}. The grid stencils have the symmetries of the square only, so neither property comes for free. Both stencils also leave an error of order $h^2$ at fixed frequency. A third stencil removes it: the full Mehrstellen scheme, from Collatz's \\emph{Mehrstellenverfahren} \\cite{collatz1960numerical}, a compact scheme of fourth order that also acts on the right-hand side.",
+  "id": "K057"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 44,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "Which stencil should replace the Laplacian in the implicit step? The five-point Laplacian is the first candidate, and its resolvent has the principle on the axis neighbours (Proposition~\\ref{prop:stage-lemma}(2)). In the plane its symbol misses $|\\omega|^2$ by a term of order $h^2$ that depends on the direction of $\\omega$ (Proposition~\\ref{prop:discrete-helmholtz}(3)). The nine-point Laplacian of Collatz \\cite{collatz1960numerical} spreads the stencil over the diagonal neighbours as well. This subsection says what that buys and what it costs, and then does the same for the full Mehrstellen scheme. Figure~\\ref{fig:stencils} shows the three stencils. It goes in three steps. \\begin{itemize} \\item \\emph{Rotation covariance}: how much of the direction dependence the nine-point Laplacian removes, whether any other stencil on the $3 \\times 3$ block removes as much, and how much is left in the kernel a pyramid applies. \\item \\emph{The principle}, which on a grid depends on the neighbourhood that defines a local maximum. The frame mask is tested beside the two stencils. It is the mask of the exact frame pyramid measured in Section~\\ref{sec:price-measured}, and each of its axis passes has the principle on the line. \\item \\emph{The full Mehrstellen scheme}, which removes the error of order $h^2$ at fixed frequency, and what that does to positivity, to the exact cascade on one grid and to the principle. \\end{itemize}",
+  "id": "K058"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 91,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:exact-masks}",
+  "context": "The comparison starts from a reading of the nine-point kernel that Section~\\ref{sec:theory-exact} gave for the resolvent masks. It is the law of a random walk with the step $\\sigma_9$, stopped at an independent geometric time, as the five-point kernel is with the simple random walk step. So it is infinitely divisible, a compound Poisson law whose \\Levy{} measure lies on the grid. That is the form in which the criterion for an exact grid pyramid reads a mask (Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}).",
+  "id": "K059"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 577,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:grid-frame-step-not-selected}",
+  "context": "The mask of the exact frame \\Matern{} pyramid of Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3) is the product of two sampled Laplace masks, one along each axis. Each of them has the principle on its line. Does the product keep it in the plane? The theory paper answers this for every neighbourhood. In $d \\ge 2$ the frame mask has the principle on no finite symmetric neighbourhood, while each axis pass has it on every such neighbourhood that contains its two axis neighbours (Proposition~\\thnum{prop:grid-frame-step-not-selected} of \\theorypaper{}). The next statement reaches the case of $\\mathcal{N}_8$ in the plane by the route of the criterion, through the inverse of the mask, and so places the frame mask beside the two stencils.",
+  "id": "K060"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 657,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "\\paragraph{The full Mehrstellen scheme.} The nine-point Laplacian makes the error of order $h^2$ isotropic and leaves it in place. The full Mehrstellen scheme of Collatz \\cite{collatz1960numerical} removes it by smoothing the right-hand side as well. It solves $(B - t^2\\Delta_9)u = Bf$, where $B$ is the five-point average of Figure~\\ref{fig:stencils}. Its symbol is $D_9/(1 - h^2D_5/12)$, and the division cancels the isotropic term $-\\tfrac{h^2}{12}|\\omega|^4$ of $D_9$. What does a pyramid gain from this, and what does it lose? The next statements take the properties of the continuum step in turn: accuracy and rotation covariance, positivity, the exact cascade on one grid, and the principle. The first of them splits the operator $B - t^2\\Delta_9$, and the splitting gives it a summable inverse, nonnegative when $\\nu_h = t^2/h^2 \\ge 1/8$.",
+  "id": "K061"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 1329,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "th pyramids have $q = 2$ and index $\\gamma$. At $\\gamma = 1$ the continuum pyramid they stand for is the \\Matern{} pyramid. At $\\gamma \\ge 2$ it is the family whose kernels and steps are the $\\gamma$-fold convolution powers of those of the \\Matern{} pyramid. Its octave step is the \\Matern{} kernel of index $\\gamma$ and range $ct$ (Section~\\ref{sec:theory-matern}), and its knot kernels have the transfer $\\prod_{i \\ge 1}(1 + c^2q^{-2i}t^2|\\omega|^2)^{-\\gamma}$. The ratio $\\rho := h/(ct)$ is again the grid spacing over the step's range. \\begin{itemize} \\item The frame \\Matern{} pyramid has the mask $((\\lambda^{\\mathrm{L}}_a)^{*\\gamma})^{\\otimes 2}$, where $\\lambda^{\\mathrm{L}}_a$ with $a = e^{-\\rho}$ is the sampled Laplace mask of range $ct$ (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}). At $\\gamma = 1$ it is exact by Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3). At every $\\gamma$ it is exact by the criterion of Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}. The line mask $\\lambda^{\\mathrm{L}}_a$ is a resolvent mask (Proposition~\\ref{prop:discrete-helmholtz}(4) and Proposition~\\ref{prop:resolvent-masks-exact}(4) at $d = 1$), so it is infinitely divisible by Proposition~\\ref{prop:resolvent-masks-exact}(1). Convolution powers of infinitely divisible laws, and their products along the axes, are again infinitely divisible, and the weights of the mask decay geometrically, which gives the logarithmic moment. \\item The five-point Helmholtz pyramid is the ladder of the five-point resolvent $\\kappa_{ct}^{*\\gamma}$ of Proposition~\\ref{prop:discrete-",
+  "id": "K062"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 1331,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:exact-masks}",
+  "context": "\\gamma$-fold convolution powers of those of the \\Matern{} pyramid. Its octave step is the \\Matern{} kernel of index $\\gamma$ and range $ct$ (Section~\\ref{sec:theory-matern}), and its knot kernels have the transfer $\\prod_{i \\ge 1}(1 + c^2q^{-2i}t^2|\\omega|^2)^{-\\gamma}$. The ratio $\\rho := h/(ct)$ is again the grid spacing over the step's range. \\begin{itemize} \\item The frame \\Matern{} pyramid has the mask $((\\lambda^{\\mathrm{L}}_a)^{*\\gamma})^{\\otimes 2}$, where $\\lambda^{\\mathrm{L}}_a$ with $a = e^{-\\rho}$ is the sampled Laplace mask of range $ct$ (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}). At $\\gamma = 1$ it is exact by Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3). At every $\\gamma$ it is exact by the criterion of Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}. The line mask $\\lambda^{\\mathrm{L}}_a$ is a resolvent mask (Proposition~\\ref{prop:discrete-helmholtz}(4) and Proposition~\\ref{prop:resolvent-masks-exact}(4) at $d = 1$), so it is infinitely divisible by Proposition~\\ref{prop:resolvent-masks-exact}(1). Convolution powers of infinitely divisible laws, and their products along the axes, are again infinitely divisible, and the weights of the mask decay geometrically, which gives the logarithmic moment. \\item The five-point Helmholtz pyramid is the ladder of the five-point resolvent $\\kappa_{ct}^{*\\gamma}$ of Proposition~\\ref{prop:discrete-helmholtz}. It is exact by Proposition~\\ref{prop:resolvent-masks-exact}(2) and~(4). \\end{itemize} The two are matched at the range $ct$, the sampled Laplace range of the one and the resolvent",
+  "id": "K063"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 1352,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1983laplacian",
+  "locator": "",
+  "context": "The anisotropy is read on the knot kernel, the kernel that a level stands for. The aliasing is read on the cascade of masks that the pyramid applies. For a mask $w$ with transfer $\\widehat w(\\theta)$ at the phase $\\theta = h\\omega$, and $q = 2$, the transfer of the knot kernel is $F(\\theta) = \\prod_{j \\ge 1}\\widehat w(q^{-j}\\theta)$. This is the product of (\\ref{eq:knot-product}), the counterpart of Burt and Adelson's equivalent weighting function \\cite{burt1983laplacian} with the factors taken at the finer scales below the level instead of the coarser ones above it. The \\emph{anisotropy at the cut $b$} of the knot kernel is $(\\max F - \\min F)/\\max F$ on the circle $|\\omega|ct = b$, and its absolute form is $\\max F - \\min F$ there. The product is truncated after $40$ factors, and the circle is sampled at $91$ angles in $[0, \\pi/4]$, which covers it by symmetry. The \\emph{aliasing} $\\alpha_n$, accumulated through $n$ levels, is the share of the power of white noise through $\\prod_{k<n}\\widehat w(q^k\\theta)$ that lies outside the coarse Nyquist cell $|\\theta_i| \\le \\pi/q^n$, by midpoint quadrature on $1024^2$ points. The code that evaluates both measures is deposited with the paper (Section~\\ref{sec:computation-run}).",
+  "id": "K064"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 19,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:matern-pyramid-line}",
+  "context": "A pyramid is computed one level at a time. The current array is smoothed with one mask, and every $q$-th sample along each axis is kept. The same is done to the result. Covariance makes the mask the same array at every level, so in the plane the whole pyramid costs $q^2/(q^2 - 1)$ times one smoothing step on the finest grid. What has to be implemented is that one step. For the \\Matern{} pyramid it is one implicit heat step, the solve of $(1 - t^2\\Delta)u = f$ for a step of range $t$ (Theorem~\\thnum{thm:matern-pyramid-line} of \\theorypaper{} on the line, Theorem~\\ref{thm:matern-pyramid} in $\\RR^d$). On the line the solve costs a forward and a backward first-order recursion. In the plane it costs more. Decimation also changes what is computed, since in $d \\ge 2$ the subsample of a member of the discrete Helmholtz family is not a multiple of a member on the coarser grid (Proposition~\\ref{prop:helmholtz-subsampling}(3)). The section runs as follows. \\begin{itemize} \\item Section~\\ref{sec:computation-line} shows that the line's recursion is the factorization of a tridiagonal matrix into two bidiagonal ones. Run along each axis, it computes a different family, which is anisotropic. In $d \\ge 2$ no cascade of first-order passes along fixed directions has the transfer of the continuum isotropic step, $(1 + t^2|\\omega|^",
+  "id": "K065"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 68,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~7.2, pp.~60--61",
+  "context": "The recursion is what makes the \\Matern{} pyramid cheap on the line. Whether some form of it survives in the plane depends on what it computes, so that comes first. On the line every increment of the \\Matern{} family of integer index $\\gamma$ is a rational filter. For the increment from range $t_k$ to range $t_{k+1} > t_k$ the transfer $\\bigl((1 + t_k^2\\omega^2)/(1 + t_{k+1}^2\\omega^2)\\bigr)^\\gamma$ splits into $\\gamma$ causal and $\\gamma$ anticausal first-order sections, each a convex combination of the identity and a one-sided exponential average, run forward and backward along the signal \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. It costs $4\\gamma$ multiply--adds per sample and knot \\prog{V-cone v0.1}{Rem.~7.11}. That account is for signals on the line, and its grid counterpart is the sampled Laplace family of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}. The octave step of the pyramid, with transfer $(1 + t^2\\omega^2)^{-1}$, is one forward and one backward pass by Proposition~\\ref{prop:recursion-helmholtz}(1). That proposition, restated in Section~\\ref{sec:theory-line}, says what the two passes are. They are the two first-order factors of the Helmholtz operator, and on the grid the two bidiagonal factors of a tridiagonal one.",
+  "id": "K066"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 69,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Rem.~7.11",
+  "context": "The recursion is what makes the \\Matern{} pyramid cheap on the line. Whether some form of it survives in the plane depends on what it computes, so that comes first. On the line every increment of the \\Matern{} family of integer index $\\gamma$ is a rational filter. For the increment from range $t_k$ to range $t_{k+1} > t_k$ the transfer $\\bigl((1 + t_k^2\\omega^2)/(1 + t_{k+1}^2\\omega^2)\\bigr)^\\gamma$ splits into $\\gamma$ causal and $\\gamma$ anticausal first-order sections, each a convex combination of the identity and a one-sided exponential average, run forward and backward along the signal \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. It costs $4\\gamma$ multiply--adds per sample and knot \\prog{V-cone v0.1}{Rem.~7.11}. That account is for signals on the line, and its grid counterpart is the sampled Laplace family of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}. The octave step of the pyramid, with transfer $(1 + t^2\\omega^2)^{-1}$, is one forward and one backward pass by Proposition~\\ref{prop:recursion-helmholtz}(1). That proposition, restated in Section~\\ref{sec:theory-line}, says what the two passes are. They are the two first-order factors of the Helmholtz operator, and on the grid the two bidiagonal factors of a tridiagonal one.",
+  "id": "K067"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 70,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "The recursion is what makes the \\Matern{} pyramid cheap on the line. Whether some form of it survives in the plane depends on what it computes, so that comes first. On the line every increment of the \\Matern{} family of integer index $\\gamma$ is a rational filter. For the increment from range $t_k$ to range $t_{k+1} > t_k$ the transfer $\\bigl((1 + t_k^2\\omega^2)/(1 + t_{k+1}^2\\omega^2)\\bigr)^\\gamma$ splits into $\\gamma$ causal and $\\gamma$ anticausal first-order sections, each a convex combination of the identity and a one-sided exponential average, run forward and backward along the signal \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. It costs $4\\gamma$ multiply--adds per sample and knot \\prog{V-cone v0.1}{Rem.~7.11}. That account is for signals on the line, and its grid counterpart is the sampled Laplace family of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}. The octave step of the pyramid, with transfer $(1 + t^2\\omega^2)^{-1}$, is one forward and one backward pass by Proposition~\\ref{prop:recursion-helmholtz}(1). That proposition, restated in Section~\\ref{sec:theory-line}, says what the two passes are. They are the two first-order factors of the Helmholtz operator, and on the grid the two bidiagonal factors of a tridiagonal one.",
+  "id": "K068"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 90,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:frame-matern-pyramid}",
+  "context": "The plain way to carry this to the plane is to run the line's recursion along each axis in turn. That computes a family exactly and cheaply, but the step it applies is not the Helmholtz step. Its transfer is the product of the two line transfers, \\[ \\frac{1}{1 + t^2\\omega_1^2}\\cdot\\frac{1}{1 + t^2\\omega_2^2} = \\frac{1}{1 + t^2|\\omega|^2 + t^4\\omega_1^2\\omega_2^2} , \\] and the cross term $t^4\\omega_1^2\\omega_2^2$ vanishes on the axes and is largest on the diagonals. This \\emph{axiswise recursion} computes the frame \\Matern{} pyramid (Definition~\\thnum{def:frame-matern-pyramid} of \\theorypaper{}), and on the grid its form of Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3), Section~\\ref{sec:computation-separable}. The pyramid's measured anisotropy is nearly constant in $\\rho$, so refining the grid does not remove it (Section~\\ref{sec:price-measured} and Figure~\\ref{fig:knot-level-sets}).",
+  "id": "K069"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 174,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "demmel1999supernodal",
+  "locator": "",
+  "context": "the three-point operator on $h\\ZZ$ of Proposition~\\ref{prop:recursion-helmholtz}(2). Index $\\gamma$ costs $\\gamma$ such solves. Which way of solving it suits a pyramid? The methods considered are these, and Section~\\ref{sec:computation-cost} compares their costs. \\begin{itemize} \\item \\textbf{Transform division.} On a periodic array the discrete Fourier transform diagonalizes $\\Delta_h$, and the step is the pointwise division $\\widehat u = (1 + s^2D_h)^{-\\gamma}\\widehat f$, exact to rounding. The index enters the symbol only, so the operation count does not depend on $\\gamma$. This is the computation the reference results below use. \\item \\textbf{Sparse direct solve.} An LU factorization of the matrix. Unlike the tridiagonal case it fills in. Measured with the default ordering of SuperLU \\cite{demmel1999supernodal}, $L + U$ has $98$, $149$ and $175$ nonzeros per unknown at $n_{\\mathrm{px}} = 64$, $128$, $256$, against $5$ in the stencil. The factorization is paid once per level, whatever $\\gamma$. \\item \\textbf{Multigrid.} Linear in the number of unknowns. It is not implemented here. \\item \\textbf{Line solves.} A row solve followed by a column solve, each tridiagonal and so each the line's recursion. Their product is $(1 + s^2D_{h,1})^{-1}(1 + s^2D_{h,2})^{-1}$, with $D_{h,i}$ the symbol of the second difference along axis $i$, and that is not the Helmholtz resolvent. It is the mask of a different family, the frame \\Matern{} pyramid of Section~\\ref{sec:computation-separable}. \\end{itemize}",
+  "id": "K070"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 186,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "p.~434",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K071"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 187,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "p.~488",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K072"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 188,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2022spde",
+  "locator": "p.~26",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K073"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 189,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "peaceman1955numerical",
+  "locator": "pp.~28, 35",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K074"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 191,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "gourlay1985implicit",
+  "locator": "(9), p.~18",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K075"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 191,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "cai1989small",
+  "locator": "(6)--(7), p.~1586",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K076"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 193,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "weickert1998anisotropic",
+  "locator": "(4.18) and Thm.~9, pp.~107--108",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K077"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 196,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "ries1983note",
+  "locator": "pp.~1--2",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K078"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 198,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2022spde",
+  "locator": "p.~14",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K079"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 198,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "herrmann2020multilevel",
+  "locator": "p.~189",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K080"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 200,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2011convolution",
+  "locator": "p.~3",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K081"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 201,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "alvarez1994signal",
+  "locator": "Lemma~1, p.~594",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K082"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 206,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "weickert1998anisotropic",
+  "locator": "p.~103",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K083"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 208,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "hanke1998nonstationary",
+  "locator": "pp.~38--39, 49",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K084"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 209,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "radmoser2000scale",
+  "locator": "pp.~98, 102--105",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K085"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 210,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2008edge",
+  "locator": "(14), p.~67:4",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K086"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 217,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "pp.~21, 29",
+  "context": "Decimation between implicit steps, the covariant family through them and its uniqueness were not found in that literature. Decimation between explicit steps is Burt's \\cite[pp.~21, 29]{burt1981fast}. The uniqueness meant is that of the selection, on the line Theorem~\\thnum{thm:matern-pyramid-line}(2) of \\theorypaper{} and in the plane Theorem~\\ref{thm:selection-stratum-two}(2). It holds up to a relabelling $\\chi \\in \\mathcal{G}_q$, and with the principle required of every octave step. No comparison of the solvers for the discrete Helmholtz family with decimation at every level was found either. Section~\\ref{sec:computation-decimation} measures the stencils under decimation, and Section~\\ref{sec:computation-cost} the solvers on one level.",
+  "id": "K087"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 218,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:matern-pyramid-line}(2)",
+  "context": "Decimation between implicit steps, the covariant family through them and its uniqueness were not found in that literature. Decimation between explicit steps is Burt's \\cite[pp.~21, 29]{burt1981fast}. The uniqueness meant is that of the selection, on the line Theorem~\\thnum{thm:matern-pyramid-line}(2) of \\theorypaper{} and in the plane Theorem~\\ref{thm:selection-stratum-two}(2). It holds up to a relabelling $\\chi \\in \\mathcal{G}_q$, and with the principle required of every octave step. No comparison of the solvers for the discrete Helmholtz family with decimation at every level was found either. Section~\\ref{sec:computation-decimation} measures the stencils under decimation, and Section~\\ref{sec:computation-cost} the solvers on one level.",
+  "id": "K088"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 312,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "The next proposition carries the two lemmas from one law to families: the frame families, and the affine orbits of isotropic laws \\prog{affine v0.1}{Prop.~4.4, p.~38}. A \\emph{frame family} \\prog{affine v0.1}{Prop.~F.1, p.~93} is given by $d$ cascades $(\\nu^{(i)}_{s,s'})$ of probability laws on the line and a matrix $A \\in \\GL(d)$. Its increment from $s = (s_i)$ to $s' = (s'_i)$ is the image under $A$ of a product law. Its \\emph{cascade hypothesis} is that each factor satisfies $\\nu^{(i)}_{s,s''} = \\nu^{(i)}_{s',s''} * \\nu^{(i)}_{s,s'}$ for $s \\le s' \\le s''$, with $\\nu^{(i)}_{s,s} = \\delta_0$. With Gaussian factors it is the \\emph{Gaussian frame family} \\prog{affine v0.1}{Prop.~F.1(2), p.~93}. This paper uses $A = hI$ on the grid and the isotropic laws themselves.",
+  "id": "K089"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 313,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1, p.~93",
+  "context": "The next proposition carries the two lemmas from one law to families: the frame families, and the affine orbits of isotropic laws \\prog{affine v0.1}{Prop.~4.4, p.~38}. A \\emph{frame family} \\prog{affine v0.1}{Prop.~F.1, p.~93} is given by $d$ cascades $(\\nu^{(i)}_{s,s'})$ of probability laws on the line and a matrix $A \\in \\GL(d)$. Its increment from $s = (s_i)$ to $s' = (s'_i)$ is the image under $A$ of a product law. Its \\emph{cascade hypothesis} is that each factor satisfies $\\nu^{(i)}_{s,s''} = \\nu^{(i)}_{s',s''} * \\nu^{(i)}_{s,s'}$ for $s \\le s' \\le s''$, with $\\nu^{(i)}_{s,s} = \\delta_0$. With Gaussian factors it is the \\emph{Gaussian frame family} \\prog{affine v0.1}{Prop.~F.1(2), p.~93}. This paper uses $A = hI$ on the grid and the isotropic laws themselves.",
+  "id": "K090"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 318,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1(2), p.~93",
+  "context": "The next proposition carries the two lemmas from one law to families: the frame families, and the affine orbits of isotropic laws \\prog{affine v0.1}{Prop.~4.4, p.~38}. A \\emph{frame family} \\prog{affine v0.1}{Prop.~F.1, p.~93} is given by $d$ cascades $(\\nu^{(i)}_{s,s'})$ of probability laws on the line and a matrix $A \\in \\GL(d)$. Its increment from $s = (s_i)$ to $s' = (s'_i)$ is the image under $A$ of a product law. Its \\emph{cascade hypothesis} is that each factor satisfies $\\nu^{(i)}_{s,s''} = \\nu^{(i)}_{s',s''} * \\nu^{(i)}_{s,s'}$ for $s \\le s' \\le s''$, with $\\nu^{(i)}_{s,s} = \\delta_0$. With Gaussian factors it is the \\emph{Gaussian frame family} \\prog{affine v0.1}{Prop.~F.1(2), p.~93}. This paper uses $A = hI$ on the grid and the isotropic laws themselves.",
+  "id": "K091"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 327,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1, p.~93",
+  "context": "\\begin{proposition}[what stays separable] \\label{prop:separable-frame} For cascades $(\\nu^{(i)}_{s,s'})_{0 \\le s \\le s'}$, $i = 1, \\dots, d$, of probability measures on $\\RR$ and $A \\in \\GL(d)$, write $\\mu^\\otimes_{s,s'} := \\nu^{(1)}_{s_1,s'_1} \\otimes \\dots \\otimes \\nu^{(d)}_{s_d,s'_d}$ and $\\mu_{A;s,s'} := A_*\\mu^\\otimes_{s,s'}$ for $s \\le s'$ in $[0,\\infty)^d$, the frame family of \\prog{affine v0.1}{Prop.~F.1, p.~93}. \\begin{enumerate} \\item \\emph{(\\Matern{} frame families.)} Let integers $\\gamma_i \\ge 0$, the factors $\\nu^{(i)}_{s,s'}$ be the \\Matern{} increments of index $\\gamma_i$ on the line (Proposition~\\ref{prop:recursion-helmholtz}(1), with $\\nu^{(i)}_{0,s} = L_s^{*\\gamma_i}$), and $A \\in \\GL(d)$. Then for $f \\in L^1(\\RR^d)$, $\\mu_{A;s,s'} * f = D_A\\bigl[\\mu^\\otimes_{s,s'} * (D_A^{-1}f)\\bigr]$ with $D_Af := |\\det A|^{-1}f(A^{-1}\\,\\cdot)$, and convolution with $\\mu^\\otimes_{s,s'}$ is the composition of $d$ one-dimensional convolutions, the $i$-th along the $i$-th axis, each of them, for $0 < s_i < s'_i$, $\\gamma_i$ convex combinations of the identity with a forward--backward pair (for $s_i = 0$ the factor is $L_{s'_i}^{*\\gamma_i}$, and for $s_i = s'_i$ it is $",
+  "id": "K092"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 338,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1",
+  "context": "emph{(\\Matern{} frame families.)} Let integers $\\gamma_i \\ge 0$, the factors $\\nu^{(i)}_{s,s'}$ be the \\Matern{} increments of index $\\gamma_i$ on the line (Proposition~\\ref{prop:recursion-helmholtz}(1), with $\\nu^{(i)}_{0,s} = L_s^{*\\gamma_i}$), and $A \\in \\GL(d)$. Then for $f \\in L^1(\\RR^d)$, $\\mu_{A;s,s'} * f = D_A\\bigl[\\mu^\\otimes_{s,s'} * (D_A^{-1}f)\\bigr]$ with $D_Af := |\\det A|^{-1}f(A^{-1}\\,\\cdot)$, and convolution with $\\mu^\\otimes_{s,s'}$ is the composition of $d$ one-dimensional convolutions, the $i$-th along the $i$-th axis, each of them, for $0 < s_i < s'_i$, $\\gamma_i$ convex combinations of the identity with a forward--backward pair (for $s_i = 0$ the factor is $L_{s'_i}^{*\\gamma_i}$, and for $s_i = s'_i$ it is $\\delta_0$). These increments satisfy the cascade hypothesis of \\prog{affine v0.1}{Prop.~F.1}, including at $s = 0$: their transforms $((1 + s^2\\omega^2)/(1 + s'^2\\omega^2))^{\\gamma_i}$ telescope. \\item \\emph{(The Gaussian.)} For $b > 0$ and $\\Sigma \\in \\PD(d)$ written $\\Sigma = Q\\diag(\\sigma_1^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\m",
+  "id": "K093"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 344,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1(2)",
+  "context": "ition of $d$ one-dimensional convolutions, the $i$-th along the $i$-th axis, each of them, for $0 < s_i < s'_i$, $\\gamma_i$ convex combinations of the identity with a forward--backward pair (for $s_i = 0$ the factor is $L_{s'_i}^{*\\gamma_i}$, and for $s_i = s'_i$ it is $\\delta_0$). These increments satisfy the cascade hypothesis of \\prog{affine v0.1}{Prop.~F.1}, including at $s = 0$: their transforms $((1 + s^2\\omega^2)/(1 + s'^2\\omega^2))^{\\gamma_i}$ telescope. \\item \\emph{(The Gaussian.)} For $b > 0$ and $\\Sigma \\in \\PD(d)$ written $\\Sigma = Q\\diag(\\sigma_1^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\mu_I$ on $\\RR^d$ (such a $\\Psi$ is continuous, nonnegative and zero at $0$, the hypotheses of \\prog{affine v0.1}{Prop.~4.4, p.~38}), and for $\\Sigma \\in \\PD(d)$ let $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, the affine orbit of $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}. If for some $\\Sigma \\in \\PD(d)$ and some $A \\in \\GL(d)$ the law $\\mu_\\Sigma$ is the image under $A$ of a product of probability measures on $\\RR$, then $\\mu_I$ is the centred Gaussian of covariance",
+  "id": "K094"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 349,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "+ s'^2\\omega^2))^{\\gamma_i}$ telescope. \\item \\emph{(The Gaussian.)} For $b > 0$ and $\\Sigma \\in \\PD(d)$ written $\\Sigma = Q\\diag(\\sigma_1^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\mu_I$ on $\\RR^d$ (such a $\\Psi$ is continuous, nonnegative and zero at $0$, the hypotheses of \\prog{affine v0.1}{Prop.~4.4, p.~38}), and for $\\Sigma \\in \\PD(d)$ let $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, the affine orbit of $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}. If for some $\\Sigma \\in \\PD(d)$ and some $A \\in \\GL(d)$ the law $\\mu_\\Sigma$ is the image under $A$ of a product of probability measures on $\\RR$, then $\\mu_I$ is the centred Gaussian of covariance $2bI$ for some $b \\ge 0$; and if $b > 0$, the matrix $A^{-1}\\Sigma A^{-\\tp}$ is diagonal, that is $A = \\Sigma^{1/2}QD$ with $Q \\in \\Orth(d)$ and $D$ diagonal. Conversely, when $\\mu_I$ is such a Gaussian, $\\mu_\\Sigma$ is the image under every such $A$ of a product law. \\end{enumerate} \\end{proposition}",
+  "id": "K095"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 351,
+  "zone": "statement:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "^2,\\dots,\\sigma_d^2)Q^{\\tp}$ with $Q \\in \\Orth(d)$ and every $\\sigma_i > 0$, the centred Gaussian of covariance $2b\\Sigma$ is the frame family with Gaussian factors, $\\nu^{(i)}_{s,s'}$ the centred Gaussian of variance $2b(s'^2 - s^2)$ \\prog{affine v0.1}{Prop.~F.1(2)}, at $A = Q$, from $0$ to $s' = \\sigma$: separable in the eigenframe of $\\Sigma$. \\item \\emph{(The non-Gaussian isotropic orbits are separable in no frame.)} Let $d \\ge 2$, let $\\Psi : [0,\\infty) \\to \\RR$ be such that $\\omega \\mapsto e^{-\\Psi(|\\omega|^2)}$ is the transform of a probability measure $\\mu_I$ on $\\RR^d$ (such a $\\Psi$ is continuous, nonnegative and zero at $0$, the hypotheses of \\prog{affine v0.1}{Prop.~4.4, p.~38}), and for $\\Sigma \\in \\PD(d)$ let $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, the affine orbit of $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}. If for some $\\Sigma \\in \\PD(d)$ and some $A \\in \\GL(d)$ the law $\\mu_\\Sigma$ is the image under $A$ of a product of probability measures on $\\RR$, then $\\mu_I$ is the centred Gaussian of covariance $2bI$ for some $b \\ge 0$; and if $b > 0$, the matrix $A^{-1}\\Sigma A^{-\\tp}$ is diagonal, that is $A = \\Sigma^{1/2}QD$ with $Q \\in \\Orth(d)$ and $D$ diagonal. Conversely, when $\\mu_I$ is such a Gaussian, $\\mu_\\Sigma$ is the image under every such $A$ of a product law. \\end{enumerate} \\end{proposition}",
+  "id": "K096"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 412,
+  "zone": "proof:prop:separable-frame",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~F.1(2)",
+  "context": "\\emph{Clause (2).} The factor $\\nu^{(i)}_{0,\\sigma_i}$ is the centred Gaussian of variance $2b\\sigma_i^2$, with transform $e^{-b\\sigma_i^2x^2}$. So the transform of $\\mu_{Q;0,\\sigma} = Q_*\\mu^\\otimes_{0,\\sigma}$ at $\\omega$ is \\[ \\prod_i\\exp[-b\\sigma_i^2(Q^{\\tp}\\omega)_i^2] = \\exp[-b\\langle Q^{\\tp}\\omega,\\diag(\\sigma^2)Q^{\\tp}\\omega\\rangle] = e^{-b\\langle\\omega,\\Sigma\\omega\\rangle} , \\] the transform of the centred Gaussian of covariance $2b\\Sigma$, and a law is determined by its transform. This is the computation of \\prog{affine v0.1}{Prop.~F.1(2)}.",
+  "id": "K097"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 453,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:line-and-arrays}(2)",
+  "context": "The decimated computation is exact in another sense. With $\\widehat M$ the transfer of its mask, the decimated pipeline returns, at level $n$, the input smoothed by the undecimated kernel of transfer $\\prod_{k<n}\\widehat M(q^k\\theta)$ and sampled on the coarse grid. The record formula of Proposition~\\thnum{prop:line-and-arrays}(2) of \\theorypaper{} gives this for every probability mask. At $\\gamma = 1$ the grid pyramid is exact, so the computation is exact in sense (1) of Definition~\\ref{def:exact-senses}. In the deposited tests, on a $64 \\times 64$ array of white noise with $q = 2$ and range $1.3h$, the decimated arrays and those samples agree at levels 1 to 3 and $\\gamma = 1, 2$. The largest difference is below $10^{-12}$ times the largest absolute value of the samples.",
+  "id": "K098"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1283,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "\\begin{table}[h] \\centering \\begin{tabular}{llllll} $\\rho$ & line, three-point & line, sampled & five-point & nine-point & full Mehrstellen \\\\ \\hline 1 & 4.06 & 6.43 & 9.53 & 13.2 & 4.10 \\\\ 0.5 & 0.653 & 0.961 & 0.878 & 1.01 & 0.142 \\\\ 0.25 & 0.116 & 0.201 & 0.146 & 0.165 & 0.0033 \\\\ 0.1 & 0.0180 & 0.0318 & 0.0228 & 0.0261 & 0.00007 \\\\ \\end{tabular} \\caption{Total variation $\\mathrm{TV}(A_n, \\mathcal{S}_n)$ in percent, $q = 2$, at level 8 in the plane and level 6 on the line, where the error has settled, index $1$. The line columns are the same construction on $h\\ZZ$, with the three-point resolvent and with the sampled Laplace mask, and the last column uses the full Mehrstellen kernel. The sum includes the origin. At $n \\ge 2$ the continuum level is finite there, so its sample at the origin is used as it is. ``Line, three-point'' is the line's resolvent at the same $\\rho$, the plane's like for like. ``Line, sampled'' is the sampled Laplace mask of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}.} \\label{tab:pyramid-plateau} \\end{table}",
+  "id": "K099"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1318,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "dlmf2026",
+  "locator": "\\S 10.30",
+  "context": "The plateau is reached late. For the five-point stencil the error is within $15\\%$ of its level-8 value from level 5 on at $\\rho = 0.5$ and $0.25$, and from level 4 on at $\\rho = 0.1$. Level 1 is a different case. The continuum level $1$ in the plane is one octave step of range $t$, with the kernel $(2\\pi t^2)^{-1}K_0(|x|/t)$, where $K_0$ is the modified Bessel function of the second kind of order $0$. It grows like $\\log(1/|x|)$ at the origin \\cite[\\S 10.30]{dlmf2026}, so the kernel is unbounded there and has no sample there. Against the average of $K_0$ over the coarse cell, level 1 is the largest level for both stencils, and for the five-point stencil it is $35$ times its plateau at $\\rho = 0.1$. With both laws restricted off the origin and renormalized, it is $4.6$ times that plateau. The ranking of the two stencils at level 1 reverses with that choice: the nine-point stencil is worse with the cell average at every $\\rho$, and better by a factor of $2.9$ to $5.0$ with the laws restricted off the origin.",
+  "id": "K100"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1400,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026spatial",
+  "locator": "Thm.~7.3, p.~37",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K101"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1411,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026spatial",
+  "locator": "Lem.~7.6",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K102"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1411,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Lem.~2.7, p.~12",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K103"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1412,
+  "zone": "prose",
+  "macro": "progpaper",
+  "key": "fagerstrom2026cone",
+  "locator": "",
+  "context": "The \\Matern{} family is one of several named families of the line. How are the others computed in the plane? They come from the classification of the hemigroup families on the line that are covariant under every dilation \\prog{V-line v0.1}{Thm.~7.3, p.~37}. After a relabelling of the scale, the kernel of such a family at scale $t$ has the transform $e^{-F(t\\omega)}$. So one function $F$, the \\emph{exponent} of the family, fixes all its kernels, and $e^{-F}$ is the transform of its kernel at scale $1$. The exponents that occur are the \\emph{admissible} ones, \\[ F(\\omega) = a\\omega^2 + \\int_0^\\infty(1 - \\cos\\omega x)\\,k(x)\\,\\frac{dx}{x} , \\] with a \\emph{Gaussian coefficient} $a \\ge 0$ and a \\emph{profile} $k \\ge 0$, nonincreasing on $(0,\\infty)$, with $\\int_0^\\infty\\min(1, x^2)\\,k(x)\\,x^{-1}dx < \\infty$. The Gaussian family has $F(\\omega) = \\omega^2$, with $a = 1$ and $k = 0$. Two admissible exponents add by adding their coefficients and their profiles, and a nonnegative multiple scales both. So the admissible exponents form a convex cone \\prog{V-line v0.1}{Lem.~7.6}, \\prog{V-cone v0.1}{Lem.~2.7, p.~12}. Its named members, called its \\emph{corners} in \\progpaper{V-cone v0.1}, are the exponents of the Gaussian, the \\Matern{}, the Student-t and the symmetric stable families, and the Cin rays described below. Each corner other than the \\Matern{} one has its own computation in the plane. The Gaussian is separable, the stable and Student-t corners are computed in the transform domain, and the Cin rays raise a question of quadrature, which takes most of the subsection.",
+  "id": "K104"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1421,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Rem.~7.4",
+  "context": "\\emph{The Gaussian} is separable (Proposition~\\ref{prop:separable-frame}(2)), so a step is $d$ passes of any one-dimensional method. Which recursive Gaussians on the line are scale spaces is settled in \\prog{V-cone v0.1}{Rem.~7.4}. On a grid the sampled Gaussian family is measured, not proved, to fail the hemigroup property, its increments failing positivity at small scales (in the theory paper, after Proposition~\\thnum{prop:sampled-laplace-exact}).",
+  "id": "K105"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1426,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~7.8(5), Rem.~7.10",
+  "context": "\\emph{The stable and Student-t corners} have no realization by first-order sections on the line, and they are not limits of families that have one \\prog{V-cone v0.1}{Prop.~7.8(5), Rem.~7.10}. Their transfers in the plane are explicit functions of $|\\omega|$ \\prog{iso v0.1}{Prop.~3.12(3)--(4), pp.~16--17}, so a step is a multiplication in the transform domain, at the cost of the transform division of Section~\\ref{sec:computation-solvers}. On a torus that computes the periodized kernel. Whether its samples, and the increments between them, are positive, and how much it aliases, is not established here, and none of it was measured.",
+  "id": "K106"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1428,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026isotropic",
+  "locator": "Prop.~3.12(3)--(4), pp.~16--17",
+  "context": "\\emph{The stable and Student-t corners} have no realization by first-order sections on the line, and they are not limits of families that have one \\prog{V-cone v0.1}{Prop.~7.8(5), Rem.~7.10}. Their transfers in the plane are explicit functions of $|\\omega|$ \\prog{iso v0.1}{Prop.~3.12(3)--(4), pp.~16--17}, so a step is a multiplication in the transform domain, at the cost of the transform division of Section~\\ref{sec:computation-solvers}. On a torus that computes the periodized kernel. Whether its samples, and the increments between them, are positive, and how much it aliases, is not established here, and none of it was measured.",
+  "id": "K107"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1437,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~3.3, pp.~15--16",
+  "context": "\\emph{The Cin rays} are different. The Cin ray of step $\\tau > 0$ is a pure-jump family. It has no Gaussian part, and its kernels jump by every length up to $\\tau$, with the \\Levy{} density $1/(2|v|)$ on $0 < |v| < \\tau$. It is a corner because its exponent spans an extreme ray of the cone: every admissible exponent is a unique superposition of the Gaussian ray and the Cin rays \\prog{V-cone v0.1}{Prop.~3.3, pp.~15--16}. Its profile is $k = \\mathbf{1}_{(0,\\tau)}$, and its exponent is $\\Cin(\\tau\\omega)$, with $\\Cin(z) := \\int_0^z(1 - \\cos v)\\,dv/v$ the entire cosine integral \\prog{V-cone v0.1}{Lemma~3.1(1), p.~13}. By the \\Levy{}--Khintchine formula each jump length $v$ of its \\Levy{} measure contributes $1 - \\cos(v\\omega)$ per unit mass. The isotropic Cin ray in the plane puts the jumps of each length uniformly on circles, and a jump length $v$ contributes $1 - J_0(v|\\omega|)$, the circle average of $1 - \\cos$.",
+  "id": "K108"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1439,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Lemma~3.1(1), p.~13",
+  "context": "\\emph{The Cin rays} are different. The Cin ray of step $\\tau > 0$ is a pure-jump family. It has no Gaussian part, and its kernels jump by every length up to $\\tau$, with the \\Levy{} density $1/(2|v|)$ on $0 < |v| < \\tau$. It is a corner because its exponent spans an extreme ray of the cone: every admissible exponent is a unique superposition of the Gaussian ray and the Cin rays \\prog{V-cone v0.1}{Prop.~3.3, pp.~15--16}. Its profile is $k = \\mathbf{1}_{(0,\\tau)}$, and its exponent is $\\Cin(\\tau\\omega)$, with $\\Cin(z) := \\int_0^z(1 - \\cos v)\\,dv/v$ the entire cosine integral \\prog{V-cone v0.1}{Lemma~3.1(1), p.~13}. By the \\Levy{}--Khintchine formula each jump length $v$ of its \\Levy{} measure contributes $1 - \\cos(v\\omega)$ per unit mass. The isotropic Cin ray in the plane puts the jumps of each length uniformly on circles, and a jump length $v$ contributes $1 - J_0(v|\\omega|)$, the circle average of $1 - \\cos$.",
+  "id": "K109"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1444,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:extreme-rays-random-walks}",
+  "context": "Proposition~\\thnum{prop:extreme-rays-random-walks} of \\theorypaper{} reaches the Cin ray on the line through a pyramid, the \\emph{$q$-Cin cascade}. For $q > 1$ its knot kernel of step $\\tau$ is the law with transform $\\prod_{i \\ge 0}e^{-\\ell(1 - \\cos(\\tau q^{-i}\\omega))}$, $\\ell := \\log q$. Its octave step, from step $\\tau$ to step $q\\tau$, is one symmetric random walk, with steps $\\pm q\\tau$ and a Poisson number of steps of mean $\\ell$. The knot kernel is the weak limit of the finite cascades of the octave steps below it, the walks with steps $\\pm\\tau q^{-i}$, $i \\ge 0$. For an integer $q$ these walks live on the refining lattices $\\tau q^{-i}\\ZZ$. As $q \\downarrow 1$ through real values, the knot kernel tends weakly to the Cin kernel of step $\\tau$, the law with exponent $\\Cin(\\tau\\omega)$. No lattice carries a circle. The natural replacement is a ring of $N$ equally spaced directions $\\psi_0 + 2\\pi j/N$, $j = 0, \\dots, N - 1$. Take $N$ even, since the jumps of a symmetric walk come in pairs $\\pm$. At $\\omega \\ne 0$ the ring's exponent is $P_N(v|\\omega|, \\psi_0 - \\arg\\omega)$, with $P_N$ as below, the offset absorbing the direction of $\\omega$ and the orientation of the ring (Figure~\\ref{fig:ring}). How fast does the ring approach the circle?",
+  "id": "K110"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1566,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "landau2000bessel",
+  "locator": "(43), p.~208",
+  "context": "So on a bounded band of frequencies the ring is rotation covariant to every order in $1/N$, and faster. Uniformly over all frequencies, Landau's bound $|J_\\nu(x)| < 0.674885\\ldots\\,\\nu^{-1/3}$ for all $\\nu > 0$ and real $x$ \\cite[(43), p.~208]{landau2000bessel} bounds the leading term $2|J_N|$ of the error by a multiple of $N^{-1/3}$. Measured, the leading term decays only like $N^{-1/3}$: $\\sup_z2|J_N(z)|$ is $0.80$, $0.42$, $0.27$ at $N = 4$, $32$, $128$, within $6\\%$ of $2\\cdot0.6749\\,N^{-1/3}$. On a band the threshold matters more. Measured, the least even $N$ with $\\sup_{|z| \\le R}|E_N| \\le 10^{-8}$ is $16$, $34$ and $92$ at $R = 4$, $16$ and $64$. The condition $N \\ge eR$, under which clause (2) takes its uniform form, is sufficient and not sharp. At $R = 64$ it requires $1.9$ times the measured threshold, and the ratio tends to $e$ if the needed $N/R$ tends to $1$, as these numbers suggest.",
+  "id": "K111"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1657,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "niven1956irrational",
+  "locator": "",
+  "context": "Niven's theorem is proved in \\cite{niven1956irrational}. The ring of $N = 4$ is the frame version, exact on the lattice and not isotropic. Any other ring must be moved onto the lattice by interpolation, and the question is what that costs. With bilinear interpolation, whose weights are nonnegative, the interpolated ring is a symmetric Markov kernel on $h\\ZZ^2$, and its cascade is again a product of lattice random walks, exact for itself in sense (1). What it loses is the exponent. Measured for the jumps $v = h, 2h, \\dots, 32h$, each ring with the $N$ of the tolerance $10^{-6}$ above, the largest absolute difference on the Nyquist disc between the interpolated family's exponent and the ring's is $0.10$ to $0.18$. Relative to the exponent it reaches $24\\%$ at $v = h$. Doubling or quadrupling $N$ does not shrink it, since bilinear interpolation of a shift by a fraction $\\alpha$ damps the frequency $\\theta$ by about $\\alpha(1-\\alpha)\\theta^2/2$ whatever the number of points. The interpolated exponent also varies with the direction of $\\omega$. Measured on the same rings, this spread is at most $1.7\\%$ of the mean exponent at $h|\\omega| = 0.8$, against $7\\cdot10^{-16}$ for the exact ring, and no order in $h|\\omega|$ is claimed for it.",
+  "id": "K112"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1744,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}(2)",
+  "context": "The bounds of Section~\\ref{sec:computation-decimation} are on transfers, and its plateau is measured on a unit impulse. How much does decimation change a pyramid of an image? The run measures what decimation alone costs each pyramid, so its reference differs from the pyramid only by decimation. The reference is the family's own cascade on one grid. It is neither the continuum levels that Proposition~\\ref{prop:transfer-uniformly-close} bounds nor the ladder's undecimated kernel of Section~\\ref{sec:computation-separable}. Table~\\ref{tab:numerical-run} compares each decimated pyramid with that cascade. The reference applies, on the finest grid, the family's own kernels of ranges $s, 2s, 4s$ ($\\gamma = 1$) and samples the result on the coarse grid of the level. At level 1 the two are the same computation, and the distance is zero to rounding. From level 2 the distance is what decimating between levels costs: sampling does not commute with convolution, the mechanism of Proposition~\\thnum{prop:sampled-laplace-exact}(2) of \\theorypaper{}, and for the Helmholtz pyramid the subsampling discrepancy of Proposition~\\ref{prop:subsampling-discrepancy} adds to it. The two are not separated here. The inputs are a disc of radius $0.3n_{\\mathrm{px}}$ with its edge blurred over one sample, a grating of period 8 samples at $30^\\circ$, unit white noise, and three photographs of textures released under CC0 on Wikimedia Commons (leaves, a brick facade and a stone facade, with the record of sources and licences deposited with the code), all $512 \\times 512$.",
+  "id": "K113"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1773,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}(2)",
+  "context": "White noise sees the whole transfer and gives the largest distances. The photographs, whose power lies at low frequency, give $0.07$--$0.18\\%$ at this ratio and $0.3$--$0.8\\%$ at $\\rho = 1$. For the frame \\Matern{} pyramid the distance at level 3 is within about $2\\%$ of level 2 on noise at $\\rho \\le 0.5$, which is the error of the mechanism of Proposition~\\thnum{prop:sampled-laplace-exact}(2) of \\theorypaper{}, roughly constant over the levels as measured, not as proved. The two families are within a factor of $2$ of each other on noise and on the photographs at this ratio, and neither is better on every input.",
+  "id": "K114"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 12,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "koenderink1987representation",
+  "locator": "p.~370",
+  "context": "A pyramid is computed to be read, and feature detectors read more than its values. They read the derivatives of each level, the gradient for edges and the Hessian for blobs and ridges. Together these form the \\emph{$N$-jet} of Koenderink and van Doorn: the partial derivatives up to order $N$ of the smoothed image at the scale of the level \\cite[p.~370]{koenderink1987representation}. This section uses them without normalization by the scale.",
+  "id": "K115"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 17,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1983laplacian",
+  "locator": "",
+  "context": "In a Gaussian scale space each component of the jet costs one more filter, a derivative of the Gaussian applied to the image. A pyramid stores less. It stores its levels, and in the Laplacian pyramid of Burt and Adelson the differences of consecutive levels \\cite{burt1983laplacian}. The levels are the records $\\mu_t * f$ of Section~\\ref{sec:theory-matern} at the knots, and the identities below hold between the records at any two scales $t$ and $qt$. For the \\Matern{} pyramid one component of the jet is already given by a stored quantity. The difference of two consecutive records, taken before decimation, is a multiple of the Laplacian of the coarser one (Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}).",
+  "id": "K116"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 22,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:laplacian-pyramid}",
+  "context": "In a Gaussian scale space each component of the jet costs one more filter, a derivative of the Gaussian applied to the image. A pyramid stores less. It stores its levels, and in the Laplacian pyramid of Burt and Adelson the differences of consecutive levels \\cite{burt1983laplacian}. The levels are the records $\\mu_t * f$ of Section~\\ref{sec:theory-matern} at the knots, and the identities below hold between the records at any two scales $t$ and $qt$. For the \\Matern{} pyramid one component of the jet is already given by a stored quantity. The difference of two consecutive records, taken before decimation, is a multiple of the Laplacian of the coarser one (Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}).",
+  "id": "K117"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 58,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4), p.~38",
+  "context": "The identities of the next subsection are proved for the isotropic \\Matern{} kernel. A pyramid need not be isotropic, and two other kinds of kernel occur in this paper. The \\Matern{} kernel of any shape $\\Sigma$, the affine orbit of \\prog{affine v0.1}{Prop.~4.4(4), p.~38}, is the image of an isotropic law under a linear map. A frame family of Proposition~\\ref{prop:separable-frame}(1) with a matrix $A$ that is not diagonal is the image of an axis-aligned law. Before the identities, then, one needs to know what a linear map does to the jet of a level. The next lemma answers this for any probability law and an integrable signal. When the level is of class $C^2$, its jet transforms as a tensor, through the inverse transpose of the map.",
+  "id": "K118"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 77,
+  "zone": "statement:lem:affine-jet",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4, p.~38",
+  "context": "Let $\\mu$ be a probability measure on $\\RR^d$, $f \\in L^1(\\RR^d)$ and $u := \\mu * f$. Then $(A_*\\mu) * D_Af = D_Au$. If $u$ is of class $C^2$, then so is $D_Au$, and \\[ \\nabla(D_Au)(x) = |\\det A|^{-1}A^{-\\tp}\\,\\nabla u(A^{-1}x) , \\qquad \\nabla^2(D_Au)(x) = |\\det A|^{-1}A^{-\\tp}\\,\\nabla^2u(A^{-1}x)\\,A^{-1} . \\] In particular, for the affine orbit $\\mu_\\Sigma := (\\Sigma^{1/2})_*\\mu_I$, $\\Sigma \\in \\PD(d)$, of an isotropic law $\\mu_I$ \\prog{affine v0.1}{Prop.~4.4, p.~38}, with $\\Sigma^{1/2}$ the positive square root, $\\mu_\\Sigma * f = D_{\\Sigma^{1/2}}\\bigl[\\mu_I * D_{\\Sigma^{1/2}}^{-1}f\\bigr]$. \\end{lemma}",
+  "id": "K119"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 128,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4),\np.~38",
+  "context": "One octave of the \\Matern{} pyramid is the \\Matern{} kernel of index $1$, the law $L_{ct}$ with transform $(1 + c^2t^2|\\omega|^2)^{-1}$, whose density is written $G_{ct}$ below (Theorem~\\ref{thm:matern-pyramid}(1); the kernel itself is \\prog{affine v0.1}{Prop.~4.4(4), p.~38}). The step is one implicit heat step, so its Laplacian is exactly a multiple of the level difference. This subsection derives the rest of the second-order jet from that identity. It runs as follows. \\begin{itemize} \\item The Riesz transform, whose second-order products turn the Laplacian into the second derivatives. \\item The second-order jet of one step (Proposition~\\ref{prop:matern-hessian}). \\item The same jet read on two consecutive levels of a pyramid (Theorem~\\ref{cor:hessian-from-level-difference}). \\item What the identities do not give: how rough the Hessian read from a level difference is, for one step and for finitely many steps from a raw image. \\end{itemize}",
+  "id": "K120"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 148,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "stein1970singular",
+  "locator": "Ch.~III \\S 1, (5",
+  "context": "The Riesz transform is defined in Stein's book (\\sscite{stein1970singular}, Ch.~III \\S 1, (5), p.~57, and (8), p.~58) and by Unser and Van De Ville (\\sscite{unser2010wavelet}, \\S II-B, p.~638). As an operator, $R_i$ is the Fourier multiplier $\\sqrt{-1}\\,\\omega_i/|\\omega|$ on $L^2(\\RR^d)$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties belo",
+  "id": "K121"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 149,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "\\S II-B, p.~638",
+  "context": "The Riesz transform is defined in Stein's book (\\sscite{stein1970singular}, Ch.~III \\S 1, (5), p.~57, and (8), p.~58) and by Unser and Van De Ville (\\sscite{unser2010wavelet}, \\S II-B, p.~638). As an operator, $R_i$ is the Fourier multiplier $\\sqrt{-1}\\,\\omega_i/|\\omega|$ on $L^2(\\RR^d)$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{it",
+  "id": "K122"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 156,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "p.~638",
+  "context": "The Riesz transform is defined in Stein's book (\\sscite{stein1970singular}, Ch.~III \\S 1, (5), p.~57, and (8), p.~58) and by Unser and Van De Ville (\\sscite{unser2010wavelet}, \\S II-B, p.~638). As an operator, $R_i$ is the Fourier multiplier $\\sqrt{-1}\\,\\omega_i/|\\omega|$ on $L^2(\\RR^d)$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wav",
+  "id": "K123"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 162,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "Property~1, p.~639",
+  "context": ")$. The second source writes $-j\\omega_i/|\\omega|$, under the transform with $e^{-j\\langle\\omega,x\\rangle}$. The kernel is the same. In space $R_i$ is the principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the R",
+  "id": "K124"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 164,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "stein1970singular",
+  "locator": "Ch.~III, Prop.~2, p.~58",
+  "context": "he principal-value convolution with the odd kernel \\[ \\frac{\\Gamma\\bigl(\\tfrac{d+1}{2}\\bigr)}{\\pi^{(d+1)/2}}\\,\\frac{x_i}{|x|^{d+1}} . \\] At $d = 1$ this is the Hilbert kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{",
+  "id": "K125"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 166,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "Property~5, p.~640",
+  "context": "kernel $1/(\\pi x)$ (\\sscite{unser2010wavelet}, p.~638). The kernel decays like $|x|^{-d}$. The multiplier is discontinuous at $0$. So $R_i$ is no convolution with a finite measure, whose transform would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\ssci",
+  "id": "K126"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 169,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "(5",
+  "context": "would be continuous. Of its properties below, the invariance is background, and the regularity and the second-order products are used. \\begin{itemize} \\item \\emph{Invariance.} It commutes with translations and dilations, and under a rotation of the image the vector turns with it (\\sscite{unser2010wavelet}, Property~1, p.~639). Up to a constant factor it is the only tuple of bounded operators on $L^2$ with these three properties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen a",
+  "id": "K127"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 175,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "felsberg2001monogenic",
+  "locator": "p.~3136, and \\S IV-B, p.~3139",
+  "context": "erties (\\sscite{stein1970singular}, Ch.~III, Prop.~2, p.~58). This is why it suits an isotropic scale space. \\item \\emph{Regularity.} It maps each Sobolev space $H^s$ to itself (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen as a design. Here it comes from the step. The relation $\\partial_i\\partial_j = -R_iR_j\\Delta$ holds for every function in $H^2$. What index $1$ supplies is that the Laplacian of the output is a multiple of the level difference, so the Hessian of the output is a second-order Riesz transform of the step's own level difference.",
+  "id": "K128"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 177,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "felsberg2004monogenic",
+  "locator": "pp.~5--6",
+  "context": "elf (\\sscite{unser2010wavelet}, Property~5, p.~640). It is bounded on $L^p$ for $1 < p < \\infty$, and the cases $p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen as a design. Here it comes from the step. The relation $\\partial_i\\partial_j = -R_iR_j\\Delta$ holds for every function in $H^2$. What index $1$ supplies is that the Laplacian of the output is a multiple of the level difference, so the Hessian of the output is a second-order Riesz transform of the step's own level difference.",
+  "id": "K129"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 178,
+  "zone": "prose",
+  "macro": "sscite",
+  "key": "unser2010wavelet",
+  "locator": "pp.~636--637",
+  "context": "p = 1$ and $p = \\infty$ fail, so a bounded image can have an unbounded Riesz transform (\\sscite{unser2010wavelet}, (5), p.~638). \\item \\emph{Second order.} The products $R_iR_j$ have the multipliers $-\\omega_i\\omega_j/|\\omega|^2$. They turn a Laplacian into a Hessian, $\\partial_i\\partial_j = -R_iR_j\\Delta$, and $\\sum_iR_i^2 = -I$. \\end{itemize} In image analysis the Riesz transform gives the \\emph{monogenic signal}, the analytic signal of the plane, with the Riesz transform in place of the Hilbert transform (\\sscite{felsberg2001monogenic}, p.~3136, and \\S IV-B, p.~3139). Felsberg and Sommer build on it the monogenic scale space, over the Poisson kernel rather than the Gaussian (\\sscite{felsberg2004monogenic}, pp.~5--6). Unser and Van De Ville build steerable wavelets and pyramids from it (\\sscite{unser2010wavelet}, pp.~636--637). In those works the Riesz transform is chosen as a design. Here it comes from the step. The relation $\\partial_i\\partial_j = -R_iR_j\\Delta$ holds for every function in $H^2$. What index $1$ supplies is that the Laplacian of the output is a multiple of the level difference, so the Hessian of the output is a second-order Riesz transform of the step's own level difference.",
+  "id": "K130"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 200,
+  "zone": "statement:prop:matern-hessian@51755b2ff2d3+4f27480a777b, prop:matern-hessian-riesz@b316b8ed64ca+33fb35deb7f0",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4), p.~38",
+  "context": "\\begin{proposition}[the second-order jet of an image under the \\Matern{} law of index $1$] \\label{prop:matern-hessian}\\label{prop:matern-hessian-riesz} Let $d \\ge 1$ and $t > 0$, and let $G_t$ be the density of the \\Matern{} law of index $1$ at $\\Sigma = t^2I$, $\\widehat{G_t}(\\omega) = (1 + t^2|\\omega|^2)^{-1}$ \\prog{affine v0.1}{Prop.~4.4(4), p.~38}, with $\\widehat f(\\omega) = \\int e^{i\\langle\\omega,x\\rangle}f(x)\\,dx$ extended to $L^2(\\RR^d)$ by Plancherel. For $i, j \\le d$ let $R_iR_j$ be the operator on $L^2(\\RR^d)$ with multiplier $-\\omega_i\\omega_j/|\\omega|^2$, the product of the Riesz transforms $R_i$ and $R_j$, whose multipliers are $\\sqrt{-1}\\,\\omega_i/|\\omega|$ and $\\sqrt{-1}\\,\\omega_j/|\\omega|$ (the other sign convention gives the same product). Let $f \\in L^2(\\RR^d)$ and $u := G_t * f$. \\begin{enumerate} \\item \\emph{(The gradient is a convolution of $f$ with an integrable kernel.)} For each $k$ the distributional derivative $\\partial_kG_t$ is a function in $L^1(\\RR^d)$, with $\\|\\partial_kG_t\\|_1 \\le 1/t$, and the weak derivative of $u$ is $\\partial_ku = (\\partial_kG_t) * f$. \\item \\emp",
+  "id": "K131"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 241,
+  "zone": "proof:prop:matern-hessian",
+  "macro": "prog",
+  "key": "fagerstrom2026affine",
+  "locator": "Prop.~4.4(4), p.~38",
+  "context": "\\begin{proof} \\emph{The kernel.} Let $p_s(x) := (2\\pi s)^{-d/2}e^{-|x|^2/2s}$ for $s > 0$, and $G^\\circ_t(x) := \\int_0^\\infty e^{-v}p_{2vt^2}(x)\\,dv$. By Tonelli $G^\\circ_t \\ge 0$ and $\\int G^\\circ_t = \\int_0^\\infty e^{-v}dv = 1$. By Fubini and $\\widehat{p_s}(\\omega) = e^{-s|\\omega|^2/2}$, \\[ \\widehat{G^\\circ_t}(\\omega) = \\int_0^\\infty e^{-v}e^{-vt^2|\\omega|^2}\\,dv = (1 + t^2|\\omega|^2)^{-1} . \\] The finite measures $G_t\\,dx$ and $G^\\circ_t\\,dx$ therefore have the same transform, hence are equal, and $G_t = G^\\circ_t$ almost everywhere. Every clause is unchanged when $G_t$ is changed on a null set, so from here on $G_t = G^\\circ_t$. (This is the law of $t\\sqrt{2V}\\,Z$ of \\prog{affine v0.1}{Prop.~4.4(4), p.~38}, with $V$ exponential of mean $1$. Only its transform is used.)",
+  "id": "K132"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 431,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:laplacian-pyramid}",
+  "context": "The first identity is the Laplacian identity of Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}. The second completes it to the Hessian. Multiplied by $(ct)^2$ it reads $(ct)^2\\partial_i\\partial_ju_1 = R_iR_j\\,b$. So on the continuum the Hessian of a level, times the square of the step's range, is the second-order Riesz transform $R_iR_j$ of the level difference taken before decimation. On the grid only part of this carries over (Section~\\ref{sec:jet-grid}). The gradient is the one component that needs the finer level itself and not only the difference. Against $b$ its multiplier is $-\\sqrt{-1}\\,\\omega_k/((ct)^2|\\omega|^2)$, which is unbounded at $0$.",
+  "id": "K133"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 790,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026cone",
+  "locator": "Prop.~7.2, pp.~60--61",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the eve",
+  "id": "K134"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 792,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Def.~5.1",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences.",
+  "id": "K135"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 795,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Prop.~5.6(1), p.~60",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences. The same appendix closes with the line case of Proposition~\\ref{prop:grid-jet}(3). In the plane the first finding carries over for the $(2d+1)$-point resolvent, as Proposition~\\ref{prop:grid-jet}(1). For the isotropic step the readout has no counterpart. In $d",
+  "id": "K136"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 797,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Prop.~5.7, pp.~61--62",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences. The same appendix closes with the line case of Proposition~\\ref{prop:grid-jet}(3). In the plane the first finding carries over for the $(2d+1)$-point resolvent, as Proposition~\\ref{prop:grid-jet}(1). For the isotropic step the readout has no counterpart. In $d \\ge 2$ the Helmholtz operator has no first-order differential factors with constant coefficients (Lemma~\\ref{lem:no-first-order-factorization",
+  "id": "K137"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 798,
+  "zone": "prose",
+  "macro": "prog",
+  "key": "fagerstrom2026selection",
+  "locator": "Example~5.9, pp.~63--65, and App.~B",
+  "context": "\\paragraph{Relation to the jet on the line.} On the line an octave step of the \\Matern{} scale space of index $\\gamma$ is $2\\gamma$ first-order sections, run forward and backward \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. The author's paper on the selection of the Gaussian on the line normalizes the jet by the scale \\prog{V-selection v0.1}{Def.~5.1}, where this section does not. It reads the jet off that cascade, a \\emph{readout} of the derivatives from the outputs of the sections. The Helmholtz identity gives the top component, $\\partial_x^2u = t^{-2}(u - f)$ at index $1$ \\prog{V-selection v0.1}{Prop.~5.6(1), p.~60}, and the outputs of the sections give every derivative below order $2\\gamma$ by additions alone \\prog{V-selection v0.1}{Prop.~5.7, pp.~61--62}. Its run on a lattice \\prog{V-selection v0.1}{Example~5.9, pp.~63--65, and App.~B} found how the lattice changes the readout. The lattice keeps the Helmholtz identity with the second difference. It keeps the even-order derivatives of the readout only when forward and backward sections alternate. It gives the odd-order ones as one-sided differences. The same appendix closes with the line case of Proposition~\\ref{prop:grid-jet}(3). In the plane the first finding carries over for the $(2d+1)$-point resolvent, as Proposition~\\ref{prop:grid-jet}(1). For the isotropic step the readout has no counterpart. In $d \\ge 2$ the Helmholtz operator has no first-order differential factors with constant coefficients (Lemma~\\ref{lem:no-first-order-factorization}), and a $(2d+1)$-point level is one solve with no sections to read.",
+  "id": "K138"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 10,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "Every computation of the \\Matern{} pyramid on a grid in the plane gives something up. In $\\RR^d$, $d \\ge 2$, no kernel at a positive scale of an exact grid pyramid on a lattice is rotation invariant (Proposition~\\ref{prop:grid-pyramid-not-isotropic}(2)), and the \\Matern{} pyramid is isotropic. It is the family that the theory paper \\theorypaper{} selects inside stratum 2, up to a relabelling of the scale, by the implicit-Euler maximum principle of its octave steps at every scale (Theorem~\\ref{thm:selection-stratum-two}). Each octave of it is one implicit heat step. A computation replaces that step by a grid stencil and decimates between grids, or runs passes along the axes instead. Which of these choices gives up what, and what does each still give of the derivatives of a level?",
+  "id": "K139"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 125,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "hanke1998nonstationary",
+  "locator": "pp.~38--39, 49",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K140"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 126,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2008edge",
+  "locator": "(14), p.~67:4",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K141"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 127,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "p.~434",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K142"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 129,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "burt1981fast",
+  "locator": "pp.~21, 29",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K143"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 131,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K144"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 132,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindeberg1990scalespace",
+  "locator": "",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K145"
+ }
+]

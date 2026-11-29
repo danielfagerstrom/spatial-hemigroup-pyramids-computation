@@ -1,0 +1,95 @@
+% The computation paper of Paper VI (adr/0007): module `computation`, tag computation-v0.1,
+% blueprint chapters 6-8. Released second, after the theory paper (paper/, module `pyramids`),
+% whose statement numbers it cites: \thnum{<label>} (macros.tex) prints the number of its release
+% pyramids-v0.1, from theory-numbers.tex (scripts/paper_b_theory_numbers.py).
+%
+% Structure (notes/PLAN-article-structure.md, "The outlines"):
+%   1  Introduction; 1.1 the trust base (owned there, WRITING.md section 4).
+%   2  What is used from the theory paper: the axioms in the form used here, the grid pyramid and
+%      its exactness, the discrete Helmholtz and nine-point kernels, the line's recursion, the
+%      implicit-Euler principle. Restated verbatim from the blueprint under `% shared with
+%      blueprint` markers, each title naming the theory paper's statement by its v0.1 number.
+%   3  The discrete Helmholtz family (blueprint ch. 6).
+%   4  Computation in the plane (ch. 7).
+%   5  The jet of a pyramid (ch. 8).
+%   6  Examples on images (this paper's own; scripts/image_experiments.py).
+%   7  Discussion.
+%
+% Statements and proofs of record are blueprint text, transcribed verbatim (linkage check reports
+% each marker); a change to them is made in the blueprint and re-transcribed. The prose between
+% them is this paper's own. Build: tectonic paper-b/main.tex (from the repository root, or
+% `tectonic main.tex` here). Gates before a commit: the build clean, `linkage check` with every
+% shared statement verbatim, python scripts/check-control-chars.py. LaTeX is written with the file
+% tools, never through Bash.
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% natbib in numeric mode, for \citenum (\sscite in macros.tex), as in the theory paper.
+\usepackage[numbers]{natbib}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Spatial scale space from hemigroup axioms: computing image pyramids in the plane},
+  pdfauthor={Daniel Fagerstr\"om},
+}
+
+\graphicspath{{../figures/}}
+
+\input{macros}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Spatial scale space from hemigroup axioms:\\
+computing image pyramids in the plane}
+\author{Daniel Fagerstr\"om}
+% The release computation-v0.1 (records/pyramids/RELEASE-prep-computation-v0.1.md): the date, the
+% version and the reserved DOI, in the form of the theory paper's. The draft line, restored at the
+% first edit after the release:
+% \date{Working draft --- not yet released}
+\date{November 29, 2026 (v0.1)\\[3pt] {\normalsize \href{https://doi.org/10.5281/zenodo.24646749}{doi:10.5281/zenodo.24646749}}}
+
+\begin{document}
+\maketitle
+
+\input{00-abstract}
+
+\input{01-introduction}
+\input{02-theory}
+\input{03-helmholtz}
+\input{04-computation}
+\input{05-jet}
+\input{05b-images}
+\input{06-discussion}
+
+% Review round 3 (A12): flush the floats before the appendix and before the back matter, so that
+% none lands after the references.
+\clearpage
+\appendix
+\input{appendix-verification}
+
+\clearpage
+\input{ai-statement}
+\input{declarations}
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\end{document}

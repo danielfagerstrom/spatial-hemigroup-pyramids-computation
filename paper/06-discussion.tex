@@ -1,0 +1,206 @@
+% Section 6: the discussion (PUBLICATION-TEMPLATE section B.8), the computation half of the draft's
+% section 8. Every summary sentence here was compared with the statement it summarizes.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Every computation of the \Matern{} pyramid on a grid in the plane gives something up. In
+$\RR^d$, $d \ge 2$, no kernel at a positive scale of an exact grid pyramid on a lattice is rotation
+invariant (Proposition~\ref{prop:grid-pyramid-not-isotropic}(2)), and the \Matern{} pyramid is
+isotropic. Stratum 2 is the class of families covariant under the one ratio $q$. Among its
+isotropic families the theory paper \theorypaper{} selects the \Matern{} pyramid, up to a
+relabelling of the scale, by the implicit-Euler maximum principle of its octave steps at every
+scale (Theorem~\ref{thm:selection-stratum-two}). Each octave of it is one implicit heat step. A
+computation replaces that step by a grid stencil and decimates between grids, or runs passes along
+the axes instead. Which of these choices gives up what, and what does the five-point step still
+give of the derivatives of a level?
+
+For an implementer the answers come to a short recipe.
+
+\begin{itemize}
+\item \emph{By default, the five-point stencil.} The powers of its resolvent form an exact positive
+cascade on one grid (Proposition~\ref{prop:discrete-helmholtz}). For every $q > 1$ and every
+integer $\gamma \ge 1$ the ladder of the $\gamma$-th power of its resolvent mask is an exact grid
+pyramid (Proposition~\ref{prop:resolvent-masks-exact}). Of the three stencils it alone keeps the
+implicit-Euler principle on the four axis neighbours
+(Propositions~\ref{prop:grid-implicit-euler-principle-five},
+\ref{prop:grid-implicit-euler-principle-nine-axis}
+and~\ref{prop:full-mehrstellen-no-principle}). Decimating by an integer $q \ge 2$ has a price. The
+subsample is no multiple of a coarse member (Proposition~\ref{prop:helmholtz-subsampling}(3)). At
+index $1$ and small $\rho$, the transfer of the level computed from a unit impulse, renormalized, is
+still within order $\rho^2$ of that of the continuum octave steps it replaces, uniformly in the
+level, in the sup norm over the coarse frequency cell
+(Proposition~\ref{prop:transfer-uniformly-close}).
+\item \emph{Where isotropy matters, Collatz's nine-point stencil.} Its weight $1/3$ is the most
+isotropic one in the sense of Proposition~\ref{prop:nine-point-family-unique}. On the Nyquist disc
+and at a fixed product of frequency and range, its kernel of every integer index $\gamma \ge 1$ is
+rotation covariant to order $\rho^4$ (Proposition~\ref{prop:nine-point-family-kernel}). Uniformly
+on that disc the order $\rho^4$ needs an index $\gamma \ge 2$, another family than the \Matern{}
+pyramid. At the pyramid's index $1$ the uniform order is $\rho^2$, sharp
+(Proposition~\ref{prop:nine-point-family-sharp}). What index $1$ gains is measured. At level 8 of
+the pyramid with $q = 2$, its largest difference between axis and diagonal is smaller than the
+five-point stencil's at every $\rho$ run (Table~\ref{tab:axis-diagonal}). It pays in total
+variation. For $\rho$ from $0.1$ to $1$ its levels at level 8 are $13\%$ to $39\%$ further from
+the sampled \Matern{} levels than the five-point levels, with the origin in the sum
+(Table~\ref{tab:pyramid-plateau}). It keeps the principle on the eight neighbours, not on the four
+axis neighbours (Propositions~\ref{prop:grid-implicit-euler-principle-nine}
+and~\ref{prop:grid-implicit-euler-principle-nine-axis}).
+\item \emph{Where closeness to the \Matern{} pyramid matters, the full Mehrstellen scheme.} It is
+fourth-order accurate at fixed frequency (Proposition~\ref{prop:full-mehrstellen}(2)). Of the
+three stencils it brings the levels at level 8 closest to the sampled \Matern{} levels, measured at
+$q = 2$ and index $1$ with the origin in the sum (Table~\ref{tab:pyramid-plateau}). Its kernel is
+a probability exactly for $\rho \le 2\sqrt2$ (Proposition~\ref{prop:positivity-threshold}), and it
+has the principle on no neighbourhood (Proposition~\ref{prop:full-mehrstellen-no-principle}).
+\item \emph{To compute, divide in the discrete Fourier transform.} On a periodic array it is the
+cheapest exact method measured for the discrete Helmholtz cascade
+(Section~\ref{sec:computation-cost}). By it the three stencils cost the same, since the stencil
+enters only the symbol (Table~\ref{tab:stencils}).
+\item \emph{Passes along the axes compute another family.} No finite cascade of constant-coefficient
+first-order passes along fixed directions on the continuum has the Helmholtz resolvent as its
+transfer
+(Theorem~\ref{cor:no-first-order-cascade}), and the Gaussian is the only isotropic law computed
+axis by axis (Lemma~\ref{lem:rotation-invariant-image}, Proposition~\ref{prop:separable-frame}(3)).
+The line's recursion, run along each axis, computes the frame \Matern{} pyramid
+(Propositions~\ref{prop:recursion-helmholtz}(2) and~\ref{prop:grid-pyramid-not-isotropic}(3)). At
+$q = 2$ and index $1$ its knot kernel's relative anisotropy at the edge of the passband stays about
+$1.3\%$ for every $\rho \le 1$ measured (Table~\ref{tab:anisotropy}).
+\item \emph{For the Hessian, the level difference.} For one octave step of index $1$ on an input in
+$L^2$, the output's Hessian is $(ct)^{-2}$ times the second-order Riesz transforms of input minus
+output (Theorem~\ref{cor:hessian-from-level-difference}). On the grid, with the five-point
+resolvent and an input in $\ell^2$, the Laplacian and the diagonal of the Hessian are multipliers
+applied to that difference, and the diagonal's multiplier has no summable kernel
+(Proposition~\ref{prop:grid-jet}(1)--(2)). A Hessian of the continuum's form would need a real
+square root of a second difference, and no such root is summable
+(Proposition~\ref{prop:grid-jet}(3)). The half-sample difference is a square-summable root, and no
+square-summable real root carried by the axis decays faster than $1/|m|$ (Proposition~\ref{prop:grid-jet}(4)--(5)).
+\end{itemize}
+
+The Cin family, the cone's other extreme ray, has the $q$-Cin cascades, whose jumps are spread on
+circles. For an integer $q \ge 2$ and an even $N$, a ring of $N$ directions approximates the
+isotropic one, with its error over the whole cascade bounded on the band $\tau|\omega| \le N/e$
+(Theorem~\ref{cor:ring-cascade-error}). The bound covers a band up to $\tau|\omega| = R$ once
+$N \ge eR$. No
+regular ring other than the square sits on the lattice (Lemma~\ref{lem:no-regular-ring}), so on
+the grid the ring is interpolated. The measured bias of bilinear interpolation does not shrink when
+$N$ is doubled or quadrupled (Section~\ref{sec:computation-corners}).
+
+The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is
+the step sequence of nonstationary iterated Tikhonov regularization
+\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale
+weighted-least-squares decompositions \cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers
+are those of the stochastic PDE route to \Matern{} fields \cite[pp.~424, 434]{lindgren2011explicit}
+(Section~\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps
+\cite[\S 4, p.~29]{burt1981fast}, and the $L^2$ spline pyramid prefilters and decimates
+\cite[p.~364]{unser1993polynomial}. On graphs, a resolvent of the graph Laplacian followed by a
+restriction to a subset of the vertices is a pyramid step in the examples of
+\cite[(17)]{shuman2016multiscale}, and it gives the next approximation of a multiresolution
+\cite[(4) and (6), pp.~952--953]{avena2020intertwining}. A comparison of the decimated levels of an
+implicit step with the continuum family it approximates, uniform in the level, which
+Proposition~\ref{prop:transfer-uniformly-close} gives for the impulse response, was not found in
+that literature. The nine-point stencil is Collatz's \cite{collatz1960numerical}. Lindeberg's thesis
+finds that its mixing weight $1/3$ makes the term of order four in the frequency, the error of
+order $h^2$, rotation invariant within the family that mixes the two Laplacians
+\cite[Prop.~3.10 and (3.44), p.~68]{lindeberg1991discrete}, and Patra and Karttunen find by
+symbolic computation that Collatz's stencil is the only consistent $3 \times 3$ stencil with an isotropic error of order $h^2$ \cite[\S V.A, p.~942]{patra2006stencils}.
+Proposition~\ref{prop:nine-point-family-unique} proves this uniqueness among the stencils with fixed
+weights, and adds that every other weight leaves an angular error of order $h^2$, and that no
+weight reaches rotation covariance of order $h^6$.
+
+\subsection{What the results do not say}
+\label{sec:discussion-limits}
+
+\emph{Sense (2) is settled for two families only.} The obstruction of
+Proposition~\ref{prop:grid-pyramid-not-isotropic} is about the ladder, sense (3) of exactness.
+Whether the subsample of a grid family is a member on the coarser grid, sense (2), is settled in
+$d \ge 2$ for the discrete Helmholtz family, and in the plane for the nine-point family
+(Proposition~\ref{prop:helmholtz-subsampling}(3) and~(5)): neither is exact at any index. For the
+products of line members along the axes, clause (4) says when the subsample is proportional to such
+a product with new ranges, which is weaker than sense (2).
+
+\emph{The pyramid's distance to the continuum is proved in the sup norm of the transfer.} For the
+five-point or nine-point resolvent of index $1$, an integer $q \ge 2$ and small $\rho$,
+Proposition~\ref{prop:transfer-uniformly-close} bounds the distance of each level computed from a
+unit impulse, renormalized, from the continuum octave steps it replaces, in the sup norm of the
+transfer over the coarse frequency cell. The decimating operator applied to a general input is not
+bounded by it. That input's aliases enter the coarse level with phases of their own, which the
+impulse response does not record.
+Proposition~\ref{prop:subsampling-discrepancy}(1)--(2) bounds a different distance in that norm,
+that of one subsample from the coarse members. In total variation only one subsample of each index is bounded: the subsample of index $1$ by
+clause (3), and that of index $\gamma$ by the upper bound of clause (4) of
+Proposition~\ref{prop:subsampling-discrepancy}. Section~\ref{sec:trust} says how each bound is
+checked. The pyramid's error in total variation, its plateau, and the convergence of the computed
+levels are measured.
+
+\emph{One step does not smooth the Hessian.} Theorem~\ref{cor:hessian-from-level-difference} is an
+identity for one octave step of index $1$ applied to an input in $L^2$. Read in the Sobolev scale,
+it says that the Hessian tensor of the step's output is no more regular than the step's input, though
+one entry alone can be. A level of
+the \Matern{} pyramid itself carries infinitely many steps from scale zero and is smooth. A computed
+pyramid starts at the raw image, so the first computed step gives a Hessian as rough as the image,
+and each later step one as rough as the output before it (Section~\ref{sec:jet-matern}).
+
+\emph{The recursion is excluded only along fixed directions.}
+Theorem~\ref{cor:no-first-order-cascade} is about finite cascades of first-order passes along fixed
+directions on the continuum, with constant coefficients. A pass on the grid is outside it, since
+its transfer is a function of $e^{\sqrt{-1}\langle v, \vartheta\rangle}$. So are a sum of passes, a
+block method, an infinite iteration, a pseudo-differential square root of $1 - t^2\Delta$, and a
+sparse one-sided factorization of the five-point operator.
+
+\emph{The experiments measure.} Sections~\ref{sec:price-measured},
+\ref{sec:computation-decimation}, \ref{sec:computation-cost}, \ref{sec:computation-run}
+and~\ref{sec:images} report cost, anisotropy, aliasing and the distances between computed levels,
+on synthetic inputs and three openly licensed photographs. They say nothing about recognition or
+about the statistics of natural images. The timings are those of one reference implementation on
+one machine. Multigrid and a compiled recursive Gaussian were not implemented.
+
+\emph{No boundary condition is studied.} Every measurement in the plane is on periodic arrays
+(Sections~\ref{sec:computation-decimation}--\ref{sec:computation-run} and~\ref{sec:images}), so a
+photograph, which is not periodic, wraps around at its edges. The line levels of
+Table~\ref{tab:pyramid-plateau} are held on a zero-padded window whose ends the mask does not reach.
+The measurements of Section~\ref{sec:price-measured} are computed from the transfers. Transform division, the
+cheapest exact method measured for the discrete Helmholtz cascade, needs a periodic array. What changes at a boundary is not
+measured.
+
+\subsection{Open problems}
+\label{sec:discussion-open}
+
+The problems below are a selection, and nothing in the paper depends on their answers. Two smaller
+questions stay where they arise: sense (2) for grid families other than the discrete Helmholtz
+and nine-point families (after Proposition~\ref{prop:helmholtz-subsampling}), and the positivity and aliasing of the
+stable and Student-t corners on a torus (Section~\ref{sec:computation-corners}).
+
+\begin{enumerate}
+\item \textbf{Total variation.} For the five-point stencil
+Proposition~\ref{prop:subsampling-discrepancy}(3) gives
+$\mathrm{TV} \le C\rho^2(1 + \log^+(1/\rho))$ against the coarse member of the same range. A
+computation of the leading term predicts $\mathrm{TV} \sim \tfrac{q^2-1}{12\pi}\rho^2\log(1/\rho)$.
+At $q = 2$ the measured slope of $\mathrm{TV}/\rho^2$ against $\log(1/\rho)$, for the nearest
+coarse member of index $1$ and fitted over $\rho = 1/16$ to $1/128$, is $0.0845$ against the
+predicted $0.0796$. A matching lower bound is open. The plateau of the pyramid's error in total
+variation (Table~\ref{tab:pyramid-plateau}) has no proof for any stencil, and neither has the full
+Mehrstellen scheme's subsample in total variation (Table~\ref{tab:stencils}).
+\item \textbf{The growth of the ring's threshold.}
+Proposition~\ref{prop:ring-quadrature}(2) bounds the error of a ring of $N \ge eR$ directions on the
+band $|z| \le R$. At a fixed tolerance $\varepsilon < 1$ the least sufficient $N$ grows without
+bound and is $O(R^{2/3})$ (Proposition~\ref{prop:ring-threshold}). Measured at
+$\varepsilon = 10^{-8}$ it is $16$, $34$ and $92$ at $R = 4$, $16$ and $64$, below even the
+$eR \approx 174$ of Proposition~\ref{prop:ring-quadrature}(2) at $R = 64$. The bound of
+Proposition~\ref{prop:ring-threshold} is about $10^8$ there. What is its
+true rate of growth, and how does it behave when $\varepsilon$ falls with $R$? The ring's analogue in
+$d \ge 3$, a quadrature on the sphere, is not treated.
+\item \textbf{Roots of a second difference not carried by an axis.} For the real square-summable
+roots carried by the axis the decay is settled: $\limsup_{|m| \to \infty}|m|\,|s(me_i)|$ is at
+least $2/(\pi h)$, the value of the half-sample difference
+(Proposition~\ref{prop:grid-jet-sharp}). In $d \ge 2$ a real root of $\delta_i^2$ need not be
+carried by the $i$-th axis, and how fast such a root can decay is open.
+\item \textbf{The jet at other scales and indices.} How the $\ell^1$ norm of a mixed difference of
+the five-point resolvent grows as $h/t \to 0$ is not computed here, and neither is how much finer
+than a level's grid a grid must be to resolve its Hessian (Sections~\ref{sec:jet-matern}
+and~\ref{sec:jet-grid}). A Hessian smoothed by its own step needs a \Matern{} index $\gamma > 1$, and
+the jet at indices $\gamma \ne 1$ is not treated.
+\item \textbf{The solvers at scale.} The comparison of Section~\ref{sec:computation-cost} times
+transform division, a sparse direct solver and the frame recursion. Multigrid, named the
+linear-time alternative for this operator \cite[p.~488]{lindgren2011explicit}, was not implemented. For the nine-point and full Mehrstellen stencils under
+a sparse direct solver the fill was measured here, and the times only on another machine, so they
+are not compared.
+\end{enumerate}

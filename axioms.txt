@@ -1,0 +1,1062 @@
+'Pyramids.recursion_line_transforms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.recursion_line_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.recursion_line_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.recursion_grid_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.recursion_grid_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.recursion_grid_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.recursion_grid_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.discrete_helmholtz_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.discrete_helmholtz_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.discrete_helmholtz_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.discrete_helmholtz_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.discrete_helmholtz_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.discrete_helmholtz_increment_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.rotation_invariant_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.rotation_invariant_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.rotation_invariant_image_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.no_first_order_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.first_order_factorization_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_line_index_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_sampled_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_line_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_nine_point_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.isExactSubsample_iff_isExactSubsampleIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.isExactSubsample_line_index_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.separable_frame_matern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.separable_frame_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.separable_frame_no_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.separable_frame_diag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.separable_frame_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.convd_push_eq_dilFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.convd_push_integrable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.affine_jet_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.affine_jet_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_hessian_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_hessian_riesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_hessian_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_hessian_not_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.cosine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.mehrstellen_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.no_first_order_cascade_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.no_first_order_cascade_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.no_first_order_cascade_2_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.norm_gridFourier_sub_le_kernelTV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_alias_renorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_symbol_bounds_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_symbol_bounds_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.dyadic_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.no_regular_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ring_quadrature_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ring_quadrature_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ring_quadrature_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ring_cascade_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.sampledLevel_summable_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.transfer_uniformly_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.transfer_uniformly_close_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.transfer_uniformly_close_sampled_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.alias_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.alias_sum_one_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.transfer_uniformly_close_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.exact_ladder_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.isLatticeMask_convPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.carriesLatticeLadder_convPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.exact_ladder_convPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.isotropicFamily_isSymmetricFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.equivalent_weights_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.equivalent_weights_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.bessel_profile_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.bessel_profile_1_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.bessel_profile_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.bessel_profile_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.bessel_profile_3_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.hessian_from_level_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_notation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_4_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_2_no_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_5_not_little_o' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_5_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ae_eq_of_gridCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.hasSum_gridCoeff_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.hasSum_sq_gridCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.exists_gridCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.hasSum_gridCoeff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.gridCoeff_tsum_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.gridMultiplierCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.laplace_atoms_admissible_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.laplace_atoms_admissible_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_2_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle_nine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle_nine_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_unique_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_unique_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_unique_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_unique_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.full_mehrstellen_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.full_mehrstellen_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.full_mehrstellen_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.cited_A39_exists' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A39_unique' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A39_converse' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A40' depends on axioms: [propext, AffineHemigroup.levy_khintchine_exists, Classical.choice, Quot.sound]
+'Pyramids.cited_A42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.cited_A46' depends on axioms: [propext, Classical.choice, Pyramids.cited_A46, Quot.sound]
+'Pyramids.cited_A48' depends on axioms: [propext, Classical.choice, Pyramids.cited_A48, Quot.sound]
+'Pyramids.isFiniteMeasure_levy_of_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.cited_A48_finite' depends on axioms: [propext, Classical.choice, Pyramids.cited_A48, Quot.sound]
+'Pyramids.symmetric_levy_khintchine' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_structure_id' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_structure_exists' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_structure_data' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_structure_monotone' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_structure_isotropic' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_infinitely_divisible' depends on axioms: [propext, Classical.choice, Pyramids.cited_A48, Quot.sound]
+'Pyramids.no_bounded_step' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Quot.sound]
+'Pyramids.what_does_not_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.what_does_not_lift_atom' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.line_exponent_data_1' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.line_exponent_data_1_converse' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.line_exponent_data_1_unique' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.line_exponent_data_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_exponent_data_3' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_dilations_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_dilations_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_dilations_3_exists' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.family_dilations_3_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.family_dilations_3_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.family_dilations_4' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.discrete_covariance_levy' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.discrete_covariance_levy_semi' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.discrete_covariance_levy_determined' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.nine_point_family_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.positivity_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.synthesis' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.no_lattice_kernel' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.full_mehrstellen_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.full_mehrstellen_cascade_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.full_mehrstellen_cascade_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.full_mehrstellen_cascade_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.full_mehrstellen_no_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.positivity_threshold_onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.gauge_group_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.gauge_group_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.gauge_group_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.gauge_group_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_axioms_kernels_1_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_axioms_kernels_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_axioms_kernels_1_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_axioms_kernels_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_axioms_kernels_2_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_axioms_kernels_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.line_axioms_kernels_qcov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.discrete_covariance_line' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.discrete_covariance_line_semi' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.discrete_covariance_line_annulus' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.annulus_parametrization_map' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.annulus_parametrization_recover' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.annulus_parametrization_injective' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.annulus_parametrization_surjective' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.classical_kernels_no_exact_cascade' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Quot.sound]
+'Pyramids.classical_kernels_no_exact_cascade_masks' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Quot.sound]
+'Pyramids.classical_kernels_no_exact_cascade_burt' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Quot.sound]
+'Pyramids.classical_kernels_no_exact_cascade_pyramid' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Quot.sound]
+'Pyramids.cited_A31' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A31_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.cited_A34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.cited_A35_reading' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A35_unique' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A35_admissible' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A35_classA' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A43_sd' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Pyramids.cited_A43_residual_infinitelyDivisible,
+ Quot.sound]
+'Pyramids.cited_A43_semi' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Pyramids.cited_A43_semi_infinitelyDivisible,
+ Quot.sound]
+'Pyramids.cited_A43_span' depends on axioms: [propext,
+ Classical.choice,
+ Pyramids.cited_A43_residual_infinitelyDivisible,
+ Quot.sound]
+'Pyramids.cited_A45' depends on axioms: [propext, AffineHemigroup.sato_polar_criterion, Classical.choice, Quot.sound]
+'Pyramids.cited_A49' depends on axioms: [propext, Classical.choice, Pyramids.cited_A49, Quot.sound]
+'Pyramids.cited_A50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.stratum_two_example_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.stratum_two_example' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_strata_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_strata_1_converse' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_strata_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_strata_3' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.step_field_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.step_field_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.step_field_2_knots' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.no_lattice_kernel_line_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.no_lattice_kernel_line_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.what_does_not_lift_chain_1' depends on axioms: [propext,
+ Classical.choice,
+ Pyramids.cited_A43_residual_infinitelyDivisible,
+ Quot.sound]
+'Pyramids.what_does_not_lift_chain_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.what_does_not_lift_chain_strict' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A43_semi_infinitelyDivisible,
+ Quot.sound]
+'Pyramids.qcin_1_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.qcin_1_repr' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.qcin_1_rays' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.classical_pyramids_approximate_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.classical_pyramids_approximate_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.surface_measure_family' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.surface_measure_unique' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.surface_measure_pair' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.surface_measure_injective' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.surface_measure_exponent' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.surface_measure_integrable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_exponent_ladder_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_exponent_ladder_1_determines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_exponent_ladder_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.knot_exponent_ladder_3' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_2_moments' depends on axioms: [propext, Classical.choice, Pyramids.cited_A49, Quot.sound]
+'Pyramids.ladder_knot_kernel_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_2_not_unique' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_2_split' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_2_split_rot' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ladder_knot_kernel_4a' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_4c' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_4b_equation' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_4b_classA' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.ladder_knot_kernel_4b_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_1_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_1_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_2_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_2_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_2_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_3_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_4_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_atom_cascades_4_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ladder_not_every_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.phase_disintegration_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.strata_cylinder_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.strata_cylinder_1_integrability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.strata_cylinder_1_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.strata_cylinder_1_both' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.strata_cylinder_1_then' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.strata_cylinder_1_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.strata_cylinder_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.phase_entropy_selection_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.phase_entropy_selection_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.phase_entropy_selection_3' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.phase_entropy_selection_4' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A9' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A4' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A4_exists' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A4_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.annulus_phase_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.annulus_phase_1_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.annulus_phase_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.annulus_phase_3' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_line_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_line_1_converse' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_line_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_line_3' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.lattice_line_3_then' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Pyramids.cited_A49,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_2_knot' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_2_carrier' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_2_no_kernel' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Pyramids.cited_A49,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_2_not_every' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_2_coupling' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_3' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_3_general' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_4' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Pyramids.cited_A49,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_4_binomial' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Pyramids.cited_A48,
+ Pyramids.cited_A49,
+ Quot.sound]
+'Pyramids.grid_pyramids_id_4_bounded' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Pyramids.cited_A48,
+ Pyramids.cited_A49,
+ Quot.sound]
+'Pyramids.matern_pyramid_line_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_line_1' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_line_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_line_2_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_line_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_line_4_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_line_4_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_line_4_laws' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.min_one_sq_le_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.lintegral_min_one_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.SymLevyPair_a_le_exponent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.levy_integrable_of_cos_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.eq_smul_dirac_of_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.eq_smul_dirac_prod_of_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.exists_step_gauss' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_exists,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.gauss_eq_zero_of_noGaussianStep' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.measurable_klDiv_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.knot_kernel_data' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.grid_pyramid_not_isotropic_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_pyramid_not_isotropic_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.grid_pyramid_not_isotropic_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.grid_pyramid_not_isotropic_3' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.frame_pyramid_index' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.exact_masks_1' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A49,
+ Quot.sound]
+'Pyramids.exact_masks_1_poisson' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A46,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.exact_masks_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.grid_implicit_euler_principle_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.resolvent_masks_exact_1' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.resolvent_masks_exact_2' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.resolvent_masks_exact_3' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.resolvent_masks_exact_4_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.resolvent_masks_exact_4_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.resolvent_masks_exact_4_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_levy_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_levy_compound' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.cited_A22_variation' depends on axioms: [propext, Classical.choice, Pyramids.cited_A22_variation, Quot.sound]
+'Pyramids.cited_A22_polya' depends on axioms: [propext, Classical.choice, Pyramids.cited_A22_polya, Quot.sound]
+'Pyramids.cited_A24' depends on axioms: [propext, Classical.choice, Pyramids.cited_A24, Quot.sound]
+'Pyramids.cited_A23' depends on axioms: [propext, Classical.choice, Pyramids.cited_A22_variation, Quot.sound]
+'Pyramids.matern_pyramid_line_noncreation' depends on axioms: [propext,
+ Classical.choice,
+ Pyramids.cited_A22_polya,
+ Pyramids.cited_A24,
+ Quot.sound]
+'Pyramids.ladder_non_creation_line' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Pyramids.cited_A22_polya,
+ Pyramids.cited_A22_variation,
+ Quot.sound]
+'Pyramids.ladder_non_creation_line_matern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_1_admissible' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_1_exists' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_1_family' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_1_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_2_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_2_family' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_3_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_3_polya' depends on axioms: [propext,
+ Classical.choice,
+ Pyramids.cited_A22_polya,
+ Pyramids.cited_A24,
+ Quot.sound]
+'Pyramids.matern_pyramid_3_counts' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Pyramids.cited_A22_polya,
+ Pyramids.cited_A22_variation,
+ Quot.sound]
+'Pyramids.matern_pyramid_4_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.maternStep_sub_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.eLpNorm_maternStep_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.isW21_schwartz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.IsW21.mconv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_5_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_5_classA' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_5_multiples' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_5_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_pyramid_5_limit_exists' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.matern_pyramid_5_kernels' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.density_of_radial_charFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.isProjectionDensity_mconvE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.integrable_moment_matern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_discrepancy_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_discrepancy_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.subsampling_discrepancy_4_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.creation_grid_3' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Pyramids.cited_A48,
+ Quot.sound]
+'Pyramids.stage_lemma_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.stage_lemma_1_helmholtz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.stage_lemma_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.stage_lemma_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.stage_lemma_3_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_1_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_1_free' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.selection_stratum_two_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_2_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_4_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_4_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_4_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.isGauge_extendByZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.selection_stratum_two_2_converse_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.maternPyramid_gauge_family' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.selection_stratum_two_2_converse_gauge' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ AffineHemigroup.sato_polar_criterion,
+ AffineHemigroup.selfDecomposable_infinitelyDivisible,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.creation_plane_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.hasTemperateGrowth_logSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.completelyMonotone_sub_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.completelyMonotone_sq_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.completelyMonotone_antitoneOn_exp_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.not_isCompletelyMonotone_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.bernstein_density_eqOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_increments_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_increments_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_increments_2_levy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_increments_2_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_increments_3_levy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_increments_3' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ Classical.choice,
+ Quot.sound]

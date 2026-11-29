@@ -1,0 +1,482 @@
+[
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 18,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:no-bounded-step}",
+  "context": "A program that analyses images over a range of scales usually computes a pyramid. It smooths the image with a small mask, keeps every $q$-th sample along each axis, usually with $q = 2$, and repeats the two steps on the result \\cite{burt1981fast, burt1983laplacian}. Each level has a fraction of the samples of the one before, so the whole pyramid costs little more than its first level. Feature detectors then read the levels and their derivatives, and compare what they find at one level with what they find at the next. That comparison takes for granted that the levels are one image seen at a sequence of scales, each smoothed alike in every direction. The mask is usually chosen for one step, to be short and to suppress the aliasing of one subsampling. Chosen this way, it does not make the levels one scale space. In fact no mask of finite support, other than a point mass, is a step of any scale space that is continuous in scale (Proposition~\\thnum{prop:no-bounded-step} of \\theorypaper{}).",
+  "id": "K003"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 20,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "The companion theory paper \\theorypaper{} starts from the other end. It asks what a pyramid should compute so that its levels are one image at the scales $q^n$ of one scale space. It keeps two axioms of scale space: two smoothing steps compose to one, the \\emph{cascade}, and the steps depend continuously on the scales. Of covariance under dilations it requires only the powers of $q$, since a pyramid is looked at only at those scales. Many families of smoothing kernels meet these axioms. To choose among them for images, the theory paper requires the \\emph{implicit-Euler maximum principle} of every \\emph{octave step}, the step from a scale $t$ to the scale $qt$. At a local maximum of the output, the output does not exceed the input, and at a local minimum it is not below it. So a peak of the output is never higher than the input there, and a valley never deeper. Among the isotropic families this principle leaves one, up to a relabelling of the scale axis (Theorem~\\ref{thm:selection-stratum-two}). It is the \\emph{\\Matern{} pyramid}, named after the \\Matern{} covariances of spatial statistics \\cite{lindgren2011explicit}. Each of its octave steps is one implicit step of the heat equation. The step solves the modified Helmholtz equation $(1 - c^2t^2\\Delta)u = f$ for a constant $c > 0$ (Theorem~\\ref{thm:matern-pyramid}). The length $ct$ is the \\emph{range} of the step, the distance over which it smooths.",
+  "id": "K004"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 56,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}(1)",
+  "context": "On the line the computation is easy. The implicit step costs one forward and one backward first-order recursion, a few operations per sample (Proposition~\\ref{prop:recursion-helmholtz}). On a fixed grid the kernels of these recursions form an \\emph{exact cascade}: the step between any two scales is again a positive kernel on the same grid, so the steps compose with no error (Definition~\\ref{def:exact-cascade}, Proposition~\\thnum{prop:sampled-laplace-exact}(1) of \\theorypaper{}). The plane is harder. The line's recursion factors the step into passes along the line, and the isotropic step of the plane may have no such factorization. Passes along the two axes are cheap, but they compute a different family, the \\emph{frame \\Matern{} pyramid}, whose step is the product of one-dimensional steps along the axes. It smooths differently along the axes and along the diagonals. The alternative is a solve, which needs a grid version of the Laplacian. Each grid Laplacian keeps a different part of the continuum step: its positivity, its treatment of directions, or its maximum principle. Last, a pyramid moves to a coarser grid at every level, and the error made at one level might add to the errors of the levels before it.",
+  "id": "K006"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 136,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:laplacian-pyramid}",
+  "context": "Last, the paper asks what the \\Matern{} pyramid gives a feature detector (Section~\\ref{ch:jet}). Detectors of blobs and ridges read the Hessian of a level. For the \\Matern{} pyramid the Laplacian of a level is already stored, as a multiple of the difference of two consecutive levels, the Laplacian pyramid of Burt and Adelson (Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}). The whole Hessian is given by that difference too, through the second-order Riesz transforms, operators that turn a Laplacian into the second derivatives without smoothing (Theorem~\\ref{cor:hessian-from-level-difference}). The identity holds on the continuum, for the levels before decimation. No finite filter, a convolution of the finer level with a finite measure, gives the traceless part of the Hessian (Proposition~\\ref{prop:matern-hessian}). On the grid, with the five-point stencil, the Laplacian and the diagonal second differences are fixed operators applied to the level difference. The mixed differences do not come out the same way. They would need a square root of a second difference along each axis, and no real such root is summable (Proposition~\\ref{prop:grid-jet}).",
+  "id": "K009"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 27,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "The later sections compute one family of the theory paper \\theorypaper{} on a grid, and compare the result with that family. Their statements use that paper's words: a family and its stages, the knots and the ladder of a pyramid, the grid kernels that replace the continuum step, and the sense in which a grid pyramid is exact. This section restates those definitions and the statements the later sections use, so that this paper can be read without the theory paper open. Each restated statement carries the theory paper's number in its title, and its proof is left there. The numbers are those of its version 0.1, and a number S.$n$ is in its supplement.",
+  "id": "K025"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 96,
+  "zone": "statement:def:family-dimension-d",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:family-dimension-d}",
+  "context": "\\begin{definition}[families in dimension $d$, and covariance under one dilation, Definition~\\thnum{def:family-dimension-d} of \\theorypaper] \\label{def:family-dimension-d} Let $d \\ge 1$. A \\emph{family in dimension $d$} is a family $(\\mu_{s,t})_{0 \\le s \\le t}$ of probability measures on $\\RR^d$ with \\begin{itemize} \\item[(I1)] $\\mu_{t,t} = \\delta_0$, and $\\mu_{r,t} = \\mu_{s,t} * \\mu_{r,s}$ for $r \\le s \\le t$ (cascade); \\item[(I2)] $(s,t) \\mapsto \\widehat\\mu_{s,t}(\\omega)$ continuous on $\\{0 \\le s \\le t\\}$ for each $\\omega \\in \\RR^d$ (continuity); \\item[(ND)] $\\mu_{s,t} \\ne \\delta_0$ for $s < t$ (nondegeneracy). \\end{itemize} The family is \\emph{isotropic} if it also has \\begin{itemize} \\item[(I3)] $Q_*\\mu_{s,t} = \\mu_{s,t}$ for every $Q \\in \\Orth(d)$ and every pair, \\end{itemize} and \\emph{symmetric} if every $\\mu_{s,t}$ is invariant under $x \\mapsto -x$. For $\\lambda > 0$ the family is \\emph{$\\lambda$-covariant} if some increasing bijection $S_\\lambda$ of $[0,\\infty)$ has $D_\\lambda\\mu_{s,t} = \\mu_{S_\\lambda s, S_\\lambda t}$ for all $s \\le t$. Write $\\mu_t := \\mu_{0,t}$, the \\emph{kernel} at scale $t$. \\end{definition}",
+  "id": "K026"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 123,
+  "zone": "statement:lem:family-dilations",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:family-dilations}",
+  "context": "\\begin{lemma}[the dilations of a family, Lemma~\\thnum{lem:family-dilations} of \\theorypaper] \\label{lem:family-dilations} Let $(\\mu_{s,t})$ be a symmetric family in dimension $d$, and let $G$ be the set of $\\lambda > 0$ for which it is $\\lambda$-covariant. \\begin{enumerate} \\item For $\\lambda \\in G$ the bijection $S_\\lambda$ is unique, and $S_\\lambda t > t$ for all $t > 0$ when $\\lambda > 1$. \\item $G$ is a closed subgroup of $(0,\\infty)$. So $G$ is $\\{1\\}$, some $q^{\\ZZ}$ with $q > 1$, or $(0,\\infty)$. \\item If $q \\in G$ with $q > 1$, there is an increasing homeomorphism $\\chi$ of $[0,\\infty)$ with $\\chi S_q = q\\chi$. The relabelled family $(\\mu_{\\chi^{-1}s,\\chi^{-1}t})$ then has $S_qt = qt$, the \\emph{canonical discrete gauge}. Two choices of $\\chi$ differ by an element of the group $\\mathcal{G}_q$ of increasing homeomorphisms $g$ of $(0,\\infty)$ with $g(qt) = q\\,g(t)$, each extended to $[0,\\infty)$ by $g(0) := 0$. \\item (The line.) In particular, a symmetric family in dimension $1$ that is $q$-covariant for some $q > 1$ has a bijection $S_q$ with no fixed point in $(0,\\infty)$, and after the relabelling of (3) it has the canonical discrete gauge $S_qt = qt$, unique up to $\\mathcal{G}_q$. \\end{enumerate} \\end{lemma}",
+  "id": "K027"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 150,
+  "zone": "statement:def:strata",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:strata}",
+  "context": "\\begin{definition}[the three strata, Definition~\\thnum{def:strata} of \\theorypaper] \\label{def:strata} Let $d \\ge 1$ and $q > 1$. \\emph{Stratum~1} is the class of the symmetric families in dimension $d$, those with (I1), (I2), (ND) and symmetry. \\emph{Stratum~2} is the class of those that are $q$-covariant. \\emph{Stratum~3} is the class of those that are $\\lambda$-covariant for every $\\lambda > 0$, the \\emph{fully covariant} families. A family is \\emph{strictly} in stratum~$k$ if it is in stratum~$k$ and not in stratum~$k + 1$. The same words are used for the isotropic families. \\end{definition}",
+  "id": "K028"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 172,
+  "zone": "statement:def:knots-and-ladder",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:knots-and-ladder}",
+  "context": "\\begin{definition}[knots, knot kernels and the ladder, Definition~\\thnum{def:knots-and-ladder} of \\theorypaper] \\label{def:knots-and-ladder} Let $(\\mu_{s,t})$ be a symmetric family in dimension $d$ that is $q$-covariant, $q > 1$, in the canonical discrete gauge $S_qt = qt$ of Lemma~\\ref{lem:family-dilations}(3). The scales $q^n$, $n \\in \\ZZ$, are its \\emph{knots}, the scales at which a pyramid stores a level. The kernels $\\mu_{q^n}$ are its \\emph{knot kernels}. An \\emph{octave} is a factor $q$ in scale, an interval $[t, qt]$ with $t > 0$, and $\\mu_{t,qt}$ is the \\emph{octave step} across it. The sequence $(\\mu_{q^n,q^{n+1}})_{n \\in \\ZZ}$ of the octave steps between consecutive knots is its \\emph{ladder}. \\end{definition}",
+  "id": "K029"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 202,
+  "zone": "statement:def:implicit-euler-principle",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:implicit-euler-principle}",
+  "context": "\\begin{definition}[the implicit-Euler maximum principle, Definition~\\thnum{def:implicit-euler-principle} of \\theorypaper] \\label{def:implicit-euler-principle} A symmetric probability measure $\\mu$ on $\\RR^d$ has the \\emph{implicit-Euler maximum principle} if for every real $f \\in \\mathcal{S}(\\RR^d)$ the output $u := \\mu * f$ has $u(x) \\le f(x)$ at every weak local maximum $x$ of $u$, and $u(x) \\ge f(x)$ at every weak local minimum. Here $x$ is a \\emph{weak local maximum} of $u$ if $u(x) \\ge u(y)$ for every $y$ in a neighbourhood of $x$, and a \\emph{weak local minimum} if it is a weak local maximum of $-u$. A stage $\\mu_{s,t}$ of a family has the principle if the measure $\\mu_{s,t}$ has it. On a lattice $h\\ZZ^d$, with $\\mathcal{N} \\subset h\\ZZ^d \\setminus \\{0\\}$ finite and symmetric, a symmetric probability $\\kappa$ on $h\\ZZ^d$ has the principle \\emph{on $\\mathcal{N}$} if for every bounded real $f$ on $h\\ZZ^d$ the output $u := \\kappa * f$ has $u(x) \\le f(x)$ at every $\\mathcal{N}$-maximum $x$ of $u$ and $u(x) \\ge f(x)$ at every $\\mathcal{N}$-minimum. Here $x$ is an \\emph{$\\mathcal{N}$-maximum} of $u$ if $u(x) \\ge u(x + y)$ for every $y \\in \\mathcal{N}$, and an \\emph{$\\mathcal{N}$-minimum} if it is an $\\mathcal{N}$-maximum of $-u$. \\end{definition}",
+  "id": "K030"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 225,
+  "zone": "statement:prop:stage-lemma",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:stage-lemma}",
+  "context": "\\begin{proposition}[the stage lemma, Proposition~\\thnum{prop:stage-lemma} of \\theorypaper] \\label{prop:stage-lemma} Let $\\mu$ be a symmetric probability measure on $\\RR^d$. \\begin{enumerate} \\item \\emph{(Sufficiency.)} For every positive semidefinite matrix $C$ there is a symmetric probability measure with transform $(1 + \\omega\\cdot C\\omega)^{-1}$, and it has the principle. In particular the Helmholtz resolvent $(I - \\tau\\Delta)^{-1}$ has it for every $\\tau \\ge 0$, in every dimension. \\item \\emph{(The grid.)} On $h\\ZZ^d$ the resolvent $\\kappa$ of the $(2d+1)$-point Laplacian, with transform $\\bigl(1 + 4\\tau h^{-2}\\sum_{j=1}^d\\sin^2(h\\omega_j/2)\\bigr)^{-1}$, $\\tau \\ge 0$, is a symmetric probability and has the principle on the $2d$ axis neighbours. \\item \\emph{(Converse.)} If $\\mu$ has the principle, then $1/\\widehat\\mu(\\omega) = 1 + \\omega\\cdot C\\omega$ for a positive semidefinite $C$. If $\\mu$ is rotation invariant, $C = \\tau I$ and $\\mu$ is the Helmholtz resolvent, the identity when $\\tau = 0$. \\end{enumerate} \\end{proposition}",
+  "id": "K031"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 256,
+  "zone": "statement:def:matern-pyramid-data",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:matern-pyramid-data}",
+  "context": "\\begin{definition}[the octave step and the \\Matern{} exponent, Definition~\\thnum{def:matern-pyramid-data} of \\theorypaper] \\label{def:matern-pyramid-data} Fix $d \\ge 1$. For $r > 0$ let \\[ L_r := \\int_0^\\infty e^{-s}\\,N(0, 2sr^2I)\\,ds , \\] the law of $r\\sqrt{2X}\\,Z$ with $X$ standard exponential and $Z$ standard normal on $\\RR^d$ independent of it. Call $L_r$ the \\emph{\\Matern{} law of index $1$ at range $r$}, and write $L_r$ also for the operator $f \\mapsto L_r * f$. For $q > 1$ and $c > 0$ put \\[ F_q(r) := \\sum_{i \\ge 1}\\log\\bigl(1 + c^2q^{-2i}r^2\\bigr), \\qquad b_d(y) := \\frac{2}{\\Gamma(d/2)}\\int_0^\\infty v^{d/2-1}e^{-v-y^2/(4v)}\\,dv , \\qquad r, y \\ge 0 . \\] The series converges, each term being at most $c^2q^{-2i}r^2$. \\end{definition}",
+  "id": "K032"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 277,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:bessel-profile}(1)",
+  "context": "The \\Matern{} law $L_r$ of index $1$ is also called the \\emph{Bessel potential} of range $r$, the name the next theorem uses. Its transform is $(1 + r^2|\\omega|^2)^{-1}$ (Lemma~\\thnum{lem:bessel-profile}(1) of \\theorypaper), so it is the Helmholtz resolvent of the stage lemma at $\\tau = r^2$, and $L_{ct}$ is the one at $\\tau = c^2t^2$.",
+  "id": "K033"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 302,
+  "zone": "statement:thm:matern-pyramid",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:matern-pyramid}",
+  "context": "\\begin{theorem}[the \\Matern{} pyramid in $\\RR^d$, Theorem~\\thnum{thm:matern-pyramid} of \\theorypaper] \\label{thm:matern-pyramid} Fix $q > 1$, $c > 0$ and $d \\ge 1$. \\begin{enumerate} \\item \\emph{(Admissibility.)} $F_q \\in \\mathcal{A}_d$, with Gaussian coefficient $0$ and the nonincreasing polar profile $k_d(r) = \\sum_{i \\ge 1}b_d(rq^i/c)$. So the transforms $\\exp\\bigl[-\\bigl(F_q(t|\\omega|) - F_q(s|\\omega|)\\bigr)\\bigr]$, $0 \\le s \\le t$, define an isotropic family with $S_\\lambda t = \\lambda t$ for every $\\lambda > 0$, the \\emph{\\Matern{} pyramid}. Its octave step is one Bessel potential, $\\mu_{t,qt} = L_{ct}$ for $t > 0$. Its kernel is the Gaussian variance mixture $\\mu_t = \\mathrm{law}\\bigl(\\sqrt{2V_t}\\,Z\\bigr)$, with $V_t = \\sum_{i \\ge 1}c^2q^{-2i}t^2X_i$, the $X_i$ independent standard exponential and $Z$ standard normal on $\\RR^d$ independent of them, and for $t > 0$ it h",
+  "id": "K035"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 349,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:bessel-profile}(1)",
+  "context": "In clause (1) the octave step from $t$ to $qt$ is $L_{ct}$, so one octave is one implicit heat step: for $f \\in L^1(\\RR^d)$, $u = L_{ct} * f$ solves $(1 - c^2t^2\\Delta)u = f$ in the sense of distributions (Lemma~\\thnum{lem:bessel-profile}(1) of \\theorypaper). The family has $S_\\lambda t = \\lambda t$ for every $\\lambda > 0$, so it lies in every stratum.",
+  "id": "K036"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 356,
+  "zone": "statement:thm:selection-stratum-two",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:selection-stratum-two}",
+  "context": "\\begin{theorem}[the selection, inside stratum 2, Theorem~\\thnum{thm:selection-stratum-two} of \\theorypaper] \\label{thm:selection-stratum-two} Let $(\\mu_{s,t})$ be an isotropic $q$-covariant family in dimension $d$, in the canonical discrete gauge, with exponents $\\Psi_t(|\\omega|) := -\\log\\widehat{\\mu_t}(\\omega)$. Write $F^1_q$ for $F_q$ at $c = 1$. \\begin{enumerate} \\item \\emph{(One stage.)} For one $t > 0$, $\\mu_{t,qt}$ has the principle if and only if $\\Psi_t(r) = \\sum_{n \\ge 1}\\log(1 + \\tau q^{-2n}r^2)$ for some $\\tau > 0$. Then the whole ladder through $t$ is that of the \\Matern{} pyramid, $\\mu_{q^kt,q^{k+1}t} = L_{\\sqrt\\tau q^k}$ for $k \\in \\ZZ$, and the stages between the rungs are free: the isotropic $q$-covariant families in the canonical discrete gauge with this ladder are not unique, and not unique up to a relabelling in $\\mathcal{G}_q$ either. \\item \\emph{(Every octave s",
+  "id": "K037"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 416,
+  "zone": "statement:def:exact-cascade",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "\\begin{definition}[exact cascade on one grid, named in the prose of Sections~4.2 and~6.1 of \\theorypaper] \\label{def:exact-cascade} Let $\\Gamma$ be a lattice. A family $(\\lambda_t)_{t \\ge 0}$ of probability laws on $\\Gamma$ is an \\emph{exact cascade} on $\\Gamma$ when it has increments $\\lambda_{s,t}$, $0 \\le s \\le t$, that are probability laws on the same lattice $\\Gamma$ and satisfy \\[ \\lambda_{t,t} = \\delta_0, \\qquad \\lambda_{0,t} = \\lambda_t, \\qquad \\lambda_{r,t} = \\lambda_{s,t} * \\lambda_{r,s} \\quad \\text{for } 0 \\le r \\le s \\le t . \\] In particular $\\lambda_0 = \\delta_0$. \\end{definition}",
+  "id": "K039"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 443,
+  "zone": "statement:prop:recursion-helmholtz",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:recursion-helmholtz}",
+  "context": "\\begin{proposition}[the recursion is a Helmholtz solve, Proposition~\\thnum{prop:recursion-helmholtz} of \\theorypaper] \\label{prop:recursion-helmholtz} \\begin{enumerate} \\item \\emph{(The line.)} For $t > 0$ let $L_t(x) := (2t)^{-1}e^{-|x|/t}$, the Laplace density, and $e^+_t(x) := t^{-1}e^{-x/t}\\mathbf 1_{\\{x > 0\\}}$, $e^-_t(x) := e^+_t(-x)$. With $\\widehat f(\\omega) = \\int e^{i\\omega x}f(x)\\,dx$, \\[ \\widehat{e^\\pm_t}(\\omega) = (1 \\mp it\\omega)^{-1}, \\qquad \\widehat{L_t}(\\omega) = (1 + t^2\\omega^2)^{-1}, \\qquad L_t = e^+_t * e^-_t . \\] For $y \\in L^1(\\RR)$, $w := e^+_t * y$ is locally absolutely continuous with $(1 + t\\partial_x)w = y$ almost everywhere, and $e^-_t * y$ likewise solves $(1 - t\\partial_x)v = y$: convolution with $L_t$ is a forward pass followed by a backward pass. For $0 < s < t$ and an integer $\\gamma \\ge 0$, \\[ \\Bigl(\\frac{1 + s^2\\omega^2}{1 + t^2\\omega^2}\\Bigr)^{\\gamm",
+  "id": "K040"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 490,
+  "zone": "statement:lem:no-first-order-factorization",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:no-first-order-factorization}",
+  "context": "\\begin{lemma}[no first-order factorization in dimension $d \\ge 2$, Lemma~\\thnum{lem:no-first-order-factorization} of \\theorypaper] \\label{lem:no-first-order-factorization} Let $d \\ge 2$ and $r > 0$. The polynomial $1 + r^2|\\omega|^2$ in $\\omega \\in \\RR^d$ is not the product of two polynomials of degree at most one with complex coefficients. On the line it is, $1 + r^2\\omega^2 = (1 - ir\\omega)(1 + ir\\omega)$. \\end{lemma}",
+  "id": "K041"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 501,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "The kernel $\\lambda_t$ of Proposition~\\ref{prop:recursion-helmholtz}(2) is the member of range $t$ of the \\emph{sampled Laplace family}, whose cascade on $h\\ZZ$ is exact (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper). By Proposition~\\ref{prop:discrete-helmholtz}(4) it is also the three-point resolvent of the renormalized range $t_h < t$, so the one kernel has a range in each parametrization. Clause (2) of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{} says what decimation does on the line, for an integer $q \\ge 2$. Take the pyramid that applies $\\lambda_{ct}$ on each grid and keeps every $q$-th sample, start it from an impulse, and renormalize its output $U_n$ at level $n$ to unit mass. Let $V_n$ be the sampled step, the step from $t$ to $q^nt$ of the \\Matern{} pyramid sampled on the grid of level $n$ and renormalized. At the first level $U_1 = V_1$. At every level $n \\ge 2$, $U_n$ is, up to a constant, the restriction to that grid of the convolution of the sampled factors, and $U_n \\ne V_n$. Sampling does not commute with convolution.",
+  "id": "K042"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 504,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "The kernel $\\lambda_t$ of Proposition~\\ref{prop:recursion-helmholtz}(2) is the member of range $t$ of the \\emph{sampled Laplace family}, whose cascade on $h\\ZZ$ is exact (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper). By Proposition~\\ref{prop:discrete-helmholtz}(4) it is also the three-point resolvent of the renormalized range $t_h < t$, so the one kernel has a range in each parametrization. Clause (2) of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{} says what decimation does on the line, for an integer $q \\ge 2$. Take the pyramid that applies $\\lambda_{ct}$ on each grid and keeps every $q$-th sample, start it from an impulse, and renormalize its output $U_n$ at level $n$ to unit mass. Let $V_n$ be the sampled step, the step from $t$ to $q^nt$ of the \\Matern{} pyramid sampled on the grid of level $n$ and renormalized. At the first level $U_1 = V_1$. At every level $n \\ge 2$, $U_n$ is, up to a constant, the restriction to that grid of the convolution of the sampled factors, and $U_n \\ne V_n$. Sampling does not commute with convolution.",
+  "id": "K043"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 523,
+  "zone": "statement:lem:cosine-bounds",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:cosine-bounds}",
+  "context": "\\begin{lemma}[the Taylor bounds of the cosine, Lemma~\\thnum{lem:cosine-bounds} of \\theorypaper] \\label{lem:cosine-bounds} For every real $x$, with $g(x) = 2 - 2\\cos x$, \\[ 0 \\le x^2 - g(x) \\le \\frac{x^4}{12}, \\qquad 0 \\le g(x) - x^2 + \\frac{x^4}{12} \\le \\frac{x^6}{360}, \\] \\[ -\\frac{x^8}{20160} \\le g(x) - x^2 + \\frac{x^4}{12} - \\frac{x^6}{360} \\le 0 . \\] \\end{lemma}",
+  "id": "K045"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 538,
+  "zone": "statement:prop:discrete-helmholtz",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:discrete-helmholtz}",
+  "context": "\\begin{proposition}[the discrete Helmholtz family on $h\\ZZ^d$, Proposition~\\thnum{prop:discrete-helmholtz} of \\theorypaper] \\label{prop:discrete-helmholtz} Let $d \\ge 1$, $h > 0$, and let $\\Delta_h$ be the $(2d+1)$-point Laplacian on $h\\ZZ^d$, $\\Delta_hu(n) := h^{-2}\\sum_{i=1}^d\\bigl(u(n+e_i) - 2u(n) + u(n-e_i)\\bigr)$, with symbol $-D_h$, $D_h(\\vartheta) := h^{-2}\\sum_i(2 - 2\\cos\\vartheta_i)$. Let $\\sigma$ be the simple random walk step, mass $1/2d$ at each $\\pm e_i$. For $t > 0$ put $\\nu_h := t^2/h^2$, $p := 2d\\nu_h/(1+2d\\nu_h) \\in (0,1)$, and \\[ \\kappa_t := (1-p)\\sum_{k \\ge 0}p^k\\,\\sigma^{*k} . \\] \\begin{enumerate} \\item $\\kappa_t$ is a probability measure on $\\ZZ^d$ with $\\widehat{\\kappa_t}(\\vartheta) = (1 + t^2D_h(\\vartheta))^{-1}$, and it is the unique bounded solution of $(1 - t^2\\Delta_h)\\kappa_t = \\delta_0$. \\item For an integer $\\gamma \\ge 0$ the \\emph{discrete Helmholtz family} $\\Lambd",
+  "id": "K046"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 578,
+  "zone": "statement:def:nine-point-laplacian",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:nine-point-laplacian}",
+  "context": "\\begin{definition}[the five-point and nine-point symbols on $h\\ZZ^2$, Definition~\\thnum{def:nine-point-laplacian} of \\theorypaper] \\label{def:nine-point-laplacian} Let $h > 0$. For $\\omega \\in \\RR^2$ write $x := h\\omega_1$, $y := h\\omega_2$. The \\emph{five-point symbol} is $D_5(\\omega) := D_h(h\\omega) = h^{-2}\\bigl(g(x) + g(y)\\bigr)$, the symbol of Proposition~\\ref{prop:discrete-helmholtz} at $d = 2$. The \\emph{nine-point Laplacian} on $h\\ZZ^2$ is \\[ \\Delta_9u(n) := \\frac{1}{6h^2}\\Bigl(4\\sum_{\\pm e_i}u(n \\pm e_i) + \\sum_{\\pm e_1 \\pm e_2}u(n \\pm e_1 \\pm e_2) - 20u(n)\\Bigr), \\] the sums running over the four axis neighbours and the four diagonal neighbours. Its symbol is $-D_9$, where \\[ h^2D_9(\\omega) := \\tfrac{10}{3} - \\tfrac43(\\cos x + \\cos y) - \\tfrac23\\cos x\\cos y , \\] that is, $\\Delta_9$ maps $n \\mapsto e^{ih\\langle n, \\omega\\rangle}$ to $-D_9(\\omega)$ times itself. Write $\\Phi_9(\\theta) := h^2D_9(\\theta/h)$ for the same function of the phase $\\theta = h\\omega$; it does not depend on $h$. \\end{definition}",
+  "id": "K047"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 600,
+  "zone": "statement:lem:nine-point-symbol",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Lemma~\\thnum{lem:nine-point-symbol}",
+  "context": "\\begin{lemma}[the nine-point symbol, Lemma~\\thnum{lem:nine-point-symbol} of \\theorypaper] \\label{lem:nine-point-symbol} With $x = h\\omega_1$, $y = h\\omega_2$, the symbol $h^2D_9$ has the three forms \\[ h^2D_9 = \\tfrac{10}{3} - \\tfrac43(\\cos x + \\cos y) - \\tfrac23\\cos x\\cos y , \\] \\[ h^2D_9 = \\tfrac23\\bigl(g(x) + g(y)\\bigr) + \\tfrac16\\bigl(g(x+y) + g(x-y)\\bigr) , \\qquad h^2D_9 = h^2D_5 - \\tfrac16g(x)g(y) . \\] \\end{lemma}",
+  "id": "K048"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 615,
+  "zone": "statement:prop:nine-point-family",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:nine-point-family}",
+  "context": "\\begin{proposition}[the nine-point family on $h\\ZZ^2$, Proposition~\\thnum{prop:nine-point-family} of \\theorypaper] \\label{prop:nine-point-family} Let $h > 0$ and let $\\sigma_9$ be the step on $\\ZZ^2$ with mass $1/5$ at each $\\pm e_i$ and $1/20$ at each $\\pm e_1 \\pm e_2$. For $t > 0$ put $\\nu_h := t^2/h^2$, $p := \\tfrac{10}{3}\\nu_h/(1 + \\tfrac{10}{3}\\nu_h) \\in (0,1)$ and $\\kappa^9_t := (1-p)\\sum_{k \\ge 0}p^k\\sigma_9^{*k}$. \\begin{enumerate} \\item $\\kappa^9_t$ is a probability measure on $\\ZZ^2$ with $\\widehat{\\kappa^9_t}(h\\omega) = (1 + t^2D_9(\\omega))^{-1}$, and the unique bounded solution of $(1 - t^2\\Delta_9)\\kappa^9_t = \\delta_0$, in particular the unique summable one. \\item For an integer $\\gamma \\ge 0$ the family $\\Lambda^9_t := (\\kappa^9_t)^{*\\gamma}$ is an exact cascade: for $0 \\le s < t$ the increment $\\Lambda^9_{s,t}$ with transfer $((1 + s^2D_9)/(1 + t^2D_9))^\\gamma$ is the $\\gamma$-fold power of the probability measure $\\tfrac{s^2}{t^2}\\delta_0 + (1 - \\tfrac{s^2}{t^2})\\kappa^9_t$. Its end point is $\\Lambda^9_{0,t} = \\Lambda^9_t$, and $\\Lambda^9_{r,t} = \\Lambda^9_{s,t} * \\Lambda^9_{r,s}$ for $0 \\le r < s < t$. Convolution with each member and each increment commutes with the translations of $\\ZZ^2$, and the kernels are invariant under the signed permutations. \\end{enumerate} \\end{proposition}",
+  "id": "K049"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 661,
+  "zone": "statement:def:exact-grid-pyramid",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:exact-grid-pyramid}",
+  "context": "\\begin{definition}[exact grid pyramid in $\\RR^d$, Definition~\\thnum{def:exact-grid-pyramid} of \\theorypaper] \\label{def:exact-grid-pyramid} Let $d \\ge 1$, let $\\Gamma \\subset \\RR^d$ be a full-rank lattice, let $q > 1$, and let $w$ be a symmetric probability law on $\\Gamma$ with $w \\ne \\delta_0$, the \\emph{mask}. The \\emph{grid pyramid} of $(w, q)$ on $\\Gamma$ is its \\emph{ladder}, the sequence of octave steps $w_n := D_{q^n}w$, $n \\in \\ZZ$, the same array applied on the grid $q^n\\Gamma$ at every level. It is \\textbf{exact} if some family $(\\mu_{s,t})_{0 \\le s \\le t}$ of probability laws on $\\RR^d$ carries it, in the sense that \\begin{enumerate} \\item[(a)] $\\mu_{s,t} * \\mu_{t,u} = \\mu_{s,u}$ for $s \\le t \\le u$, and $\\mu_{t,t} = \\delta_0$ (hemigroup); \\item[(b)] $(s,t) \\mapsto \\mu_{s,t}$ is weakly continuous on $\\{0 \\le s \\le t\\}$ (continuity in scale); \\item[(c)] $\\mu_{qs,qt} = D_q\\",
+  "id": "K051"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 703,
+  "zone": "statement:def:grid-family",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:grid-family}",
+  "context": "\\begin{definition}[grid family, Definition~\\thnum{def:grid-family} of \\theorypaper] \\label{def:grid-family} A \\emph{grid family} on a lattice is one of the following families of kernels on that lattice. \\begin{enumerate} \\item For the $(2d+1)$-point Laplacian $\\Delta_h$ on $h\\ZZ^d$ (Proposition~\\ref{prop:discrete-helmholtz}): the convolution powers $\\kappa_t^{*\\gamma}$, $t > 0$, $\\gamma \\ge 1$ an integer, of its resolvents $\\kappa_t$, the summable solutions of $(1 - t^2\\Delta_h)\\kappa_t = \\delta_0$. For the nine-point Laplacian $\\Delta_9$ on $h\\ZZ^2$ (Proposition~\\ref{prop:nine-point-family}): the same, with $\\Delta_9$ in place of $\\Delta_h$. \\item For a mask $w$ on the lattice: its convolution powers $w^{*n}$, $n \\ge 1$. \\end{enumerate} \\end{definition}",
+  "id": "K052"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 719,
+  "zone": "statement:def:exact-senses",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:exact-senses}",
+  "context": "\\begin{definition}[three senses of \\emph{exact}, Definition~\\thnum{def:exact-senses} of \\theorypaper] \\label{def:exact-senses} The word \\emph{exact} has three senses for a pyramid or a grid computation, each fixed by what it is attached to. \\begin{enumerate} \\item A \\emph{grid computation} is exact when the arrays it produces, in exact arithmetic, equal the kernels they stand for. These are a lattice law itself, or a continuum kernel through its renormalized samples on the current grid, as each use of the sense names. \\item Let $q \\ge 2$ be an integer. The \\emph{subsample} of a member $\\lambda$ of a grid family on a lattice $\\Gamma$ is its restriction to the coarser grid $q\\Gamma$: on $h\\ZZ^d$, the array $m \\mapsto \\lambda(qhm)$ of every $q$-th value along each axis. It is exact when, renormalized to mass one, it is a member of the same family on $q\\Gamma$. For item (1) of Definition~\\ref{def:grid-family} that is a kernel $\\kappa_\\tau^{*\\gamma}$ of the same stencil on $q\\Gamma$, of some range $\\tau > 0$ and some index $\\gamma \\ge 1$. For item (2) it is a power $(D_qw)^{*n}$, $n \\ge 1$, of the same array on $q\\Gamma$. The renormalizing constant is the mass the subsample keeps, $C = \\lambda(q\\Gamma)$, which is required to be positive. \\item A \\emph{grid pyramid} is exact when a continuous, discretely covariant hemigroup carries its ladder (Definition~\\ref{def:exact-grid-pyramid}). \\end{enumerate} \\end{definition}",
+  "id": "K053"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 745,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:exact-masks}",
+  "context": "Sense (3) is the one the next two propositions concern. By the theory paper's criterion (Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}), the ladder of a symmetric law $w \\ne \\delta_0$ and a ratio $q > 1$ is exact exactly when $w$ is infinitely divisible with $\\int\\log_+|x|\\,\\nu_w(dx) < \\infty$. On a full-rank lattice such a mask is compound Poisson. The first proposition says what follows on a lattice. The mask fixes the knot kernel, and in dimension $d \\ge 2$ no exact grid pyramid is isotropic. Exact grid pyramids still exist in every dimension. One is the grid pyramid of the $d$-fold tensor power of the sampled Laplace mask on $h\\ZZ^d$, which the theory paper calls the frame \\Matern{} pyramid on the grid. The second proposition concerns a resolvent mask $(1 - p)\\sum_{k \\ge 0}p^k\\sigma^{*k}$. It is compound Poisson, and for a finitely supported step $\\sigma$ each of its convolution powers gives an exact grid pyramid for every $q > 1$. The five-point and nine-point resolvents of Section~\\ref{sec:theory-kernels} are such masks.",
+  "id": "K054"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 758,
+  "zone": "statement:prop:grid-pyramid-not-isotropic",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:grid-pyramid-not-isotropic}",
+  "context": "\\begin{proposition}[no exact grid pyramid on a lattice is isotropic in $d \\ge 2$, Proposition~\\thnum{prop:grid-pyramid-not-isotropic} of \\theorypaper] \\label{prop:grid-pyramid-not-isotropic} Let $(w, q)$ be an exact grid pyramid on the lattice $\\Gamma \\subset \\RR^d$, carried by the family $(\\mu_{s,t})$, and put $\\Gamma_q := \\bigcup_{k \\in \\ZZ}q^k\\Gamma$, a countable set, which for integer $q$ and $\\Gamma = h\\ZZ^d$ is $h\\ZZ[1/q]^d$. \\begin{enumerate} \\item \\emph{(The covariant kernel.)} The mask $w$ is infinitely divisible: it is the compound Poisson law with a finite \\Levy{} measure $\\nu_w \\ne 0$ carried by $\\Gamma \\setminus \\{0\\}$. The knot kernel is determined by the mask, \\begin{equation}\\label{eq:knot-product} \\mu_1 = \\lim_{M \\to \\infty} D_{q^{-1}}w * D_{q^{-2}}w * \\dots * D_{q^{-M}}w, \\qquad \\widehat{\\mu_1}(\\omega) = \\prod_{m \\ge 1}\\widehat{w}\\bigl(q^{-m}\\omega\\bigr). \\end{equation} Every kernel $\\mu_t$, $t > 0$, is in",
+  "id": "K055"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 798,
+  "zone": "statement:prop:resolvent-masks-exact",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:resolvent-masks-exact}",
+  "context": "\\begin{proposition}[the resolvent masks are exact, Proposition~\\thnum{prop:resolvent-masks-exact} of \\theorypaper] \\label{prop:resolvent-masks-exact} Let $\\sigma \\ne \\delta_0$ be a symmetric probability law on $\\Gamma$, let $0 < p < 1$, and let \\begin{equation}\\label{eq:resolvent-mask} w := (1 - p)\\sum_{k \\ge 0}p^k\\sigma^{*k}, \\qquad \\widehat{w} = \\frac{1 - p}{1 - p\\,\\widehat{\\sigma}} . \\end{equation} \\begin{enumerate} \\item $w$ is infinitely divisible. It is the compound Poisson law whose \\Levy{} measure $\\nu_w$ is the restriction of $\\sum_{k \\ge 1}\\tfrac{p^k}{k}\\sigma^{*k}$ to $\\Gamma \\setminus \\{0\\}$, of total mass at most $\\log\\frac{1}{1-p}$. \\item Let $\\int\\log_+|x|\\,\\sigma(dx) < \\infty$, as when $\\sigma$ has finite support. For every $q > 1$ and every integer $\\gamma \\ge 1$ the grid pyramid of $(w^{*\\gamma}, q)$ is exact, with the knot kernel $\\widehat{\\mu_1} = \\prod_{m \\ge 1}\\wideh",
+  "id": "K056"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 91,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:exact-masks}",
+  "context": "The comparison starts from a reading of the nine-point kernel that Section~\\ref{sec:theory-exact} gave for the resolvent masks. It is the law of a random walk with the step $\\sigma_9$, stopped at an independent geometric time, as the five-point kernel is with the simple random walk step. So it is infinitely divisible, a compound Poisson law whose \\Levy{} measure lies on the grid. That is the form in which the criterion for an exact grid pyramid reads a mask (Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}).",
+  "id": "K059"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 577,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:grid-frame-step-not-selected}",
+  "context": "The mask of the exact frame \\Matern{} pyramid of Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3) is the product of two sampled Laplace masks, one along each axis. Each of them has the principle on its line. Does the product keep it in the plane? The theory paper answers this for every neighbourhood. In $d \\ge 2$ the frame mask has the principle on no finite symmetric neighbourhood, while each axis pass has it on every such neighbourhood that contains its two axis neighbours (Proposition~\\thnum{prop:grid-frame-step-not-selected} of \\theorypaper{}). The next statement reaches the case of $\\mathcal{N}_8$ in the plane by the route of the criterion, through the inverse of the mask, and so places the frame mask beside the two stencils.",
+  "id": "K060"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 1329,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "th pyramids have $q = 2$ and index $\\gamma$. At $\\gamma = 1$ the continuum pyramid they stand for is the \\Matern{} pyramid. At $\\gamma \\ge 2$ it is the family whose kernels and steps are the $\\gamma$-fold convolution powers of those of the \\Matern{} pyramid. Its octave step is the \\Matern{} kernel of index $\\gamma$ and range $ct$ (Section~\\ref{sec:theory-matern}), and its knot kernels have the transfer $\\prod_{i \\ge 1}(1 + c^2q^{-2i}t^2|\\omega|^2)^{-\\gamma}$. The ratio $\\rho := h/(ct)$ is again the grid spacing over the step's range. \\begin{itemize} \\item The frame \\Matern{} pyramid has the mask $((\\lambda^{\\mathrm{L}}_a)^{*\\gamma})^{\\otimes 2}$, where $\\lambda^{\\mathrm{L}}_a$ with $a = e^{-\\rho}$ is the sampled Laplace mask of range $ct$ (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}). At $\\gamma = 1$ it is exact by Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3). At every $\\gamma$ it is exact by the criterion of Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}. The line mask $\\lambda^{\\mathrm{L}}_a$ is a resolvent mask (Proposition~\\ref{prop:discrete-helmholtz}(4) and Proposition~\\ref{prop:resolvent-masks-exact}(4) at $d = 1$), so it is infinitely divisible by Proposition~\\ref{prop:resolvent-masks-exact}(1). Convolution powers of infinitely divisible laws, and their products along the axes, are again infinitely divisible, and the weights of the mask decay geometrically, which gives the logarithmic moment. \\item The five-point Helmholtz pyramid is the ladder of the five-point resolvent $\\kappa_{ct}^{*\\gamma}$ of Proposition~\\ref{prop:discrete-",
+  "id": "K062"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 1331,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:exact-masks}",
+  "context": "\\gamma$-fold convolution powers of those of the \\Matern{} pyramid. Its octave step is the \\Matern{} kernel of index $\\gamma$ and range $ct$ (Section~\\ref{sec:theory-matern}), and its knot kernels have the transfer $\\prod_{i \\ge 1}(1 + c^2q^{-2i}t^2|\\omega|^2)^{-\\gamma}$. The ratio $\\rho := h/(ct)$ is again the grid spacing over the step's range. \\begin{itemize} \\item The frame \\Matern{} pyramid has the mask $((\\lambda^{\\mathrm{L}}_a)^{*\\gamma})^{\\otimes 2}$, where $\\lambda^{\\mathrm{L}}_a$ with $a = e^{-\\rho}$ is the sampled Laplace mask of range $ct$ (Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}). At $\\gamma = 1$ it is exact by Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3). At every $\\gamma$ it is exact by the criterion of Proposition~\\thnum{prop:exact-masks} of \\theorypaper{}. The line mask $\\lambda^{\\mathrm{L}}_a$ is a resolvent mask (Proposition~\\ref{prop:discrete-helmholtz}(4) and Proposition~\\ref{prop:resolvent-masks-exact}(4) at $d = 1$), so it is infinitely divisible by Proposition~\\ref{prop:resolvent-masks-exact}(1). Convolution powers of infinitely divisible laws, and their products along the axes, are again infinitely divisible, and the weights of the mask decay geometrically, which gives the logarithmic moment. \\item The five-point Helmholtz pyramid is the ladder of the five-point resolvent $\\kappa_{ct}^{*\\gamma}$ of Proposition~\\ref{prop:discrete-helmholtz}. It is exact by Proposition~\\ref{prop:resolvent-masks-exact}(2) and~(4). \\end{itemize} The two are matched at the range $ct$, the sampled Laplace range of the one and the resolvent",
+  "id": "K063"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 19,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:matern-pyramid-line}",
+  "context": "A pyramid is computed one level at a time. The current array is smoothed with one mask, and every $q$-th sample along each axis is kept. The same is done to the result. Covariance makes the mask the same array at every level, so in the plane the whole pyramid costs $q^2/(q^2 - 1)$ times one smoothing step on the finest grid. What has to be implemented is that one step. For the \\Matern{} pyramid it is one implicit heat step, the solve of $(1 - t^2\\Delta)u = f$ for a step of range $t$ (Theorem~\\thnum{thm:matern-pyramid-line} of \\theorypaper{} on the line, Theorem~\\ref{thm:matern-pyramid} in $\\RR^d$). On the line the solve costs a forward and a backward first-order recursion. In the plane it costs more. Decimation also changes what is computed, since in $d \\ge 2$ the subsample of a member of the discrete Helmholtz family is not a multiple of a member on the coarser grid (Proposition~\\ref{prop:helmholtz-subsampling}(3)). The section runs as follows. \\begin{itemize} \\item Section~\\ref{sec:computation-line} shows that the line's recursion is the factorization of a tridiagonal matrix into two bidiagonal ones. Run along each axis, it computes a different family, which is anisotropic. In $d \\ge 2$ no cascade of first-order passes along fixed directions has the transfer of the continuum isotropic step, $(1 + t^2|\\omega|^",
+  "id": "K065"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 70,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "The recursion is what makes the \\Matern{} pyramid cheap on the line. Whether some form of it survives in the plane depends on what it computes, so that comes first. On the line every increment of the \\Matern{} family of integer index $\\gamma$ is a rational filter. For the increment from range $t_k$ to range $t_{k+1} > t_k$ the transfer $\\bigl((1 + t_k^2\\omega^2)/(1 + t_{k+1}^2\\omega^2)\\bigr)^\\gamma$ splits into $\\gamma$ causal and $\\gamma$ anticausal first-order sections, each a convex combination of the identity and a one-sided exponential average, run forward and backward along the signal \\prog{V-cone v0.1}{Prop.~7.2, pp.~60--61}. It costs $4\\gamma$ multiply--adds per sample and knot \\prog{V-cone v0.1}{Rem.~7.11}. That account is for signals on the line, and its grid counterpart is the sampled Laplace family of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}. The octave step of the pyramid, with transfer $(1 + t^2\\omega^2)^{-1}$, is one forward and one backward pass by Proposition~\\ref{prop:recursion-helmholtz}(1). That proposition, restated in Section~\\ref{sec:theory-line}, says what the two passes are. They are the two first-order factors of the Helmholtz operator, and on the grid the two bidiagonal factors of a tridiagonal one.",
+  "id": "K068"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 90,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Definition~\\thnum{def:frame-matern-pyramid}",
+  "context": "The plain way to carry this to the plane is to run the line's recursion along each axis in turn. That computes a family exactly and cheaply, but the step it applies is not the Helmholtz step. Its transfer is the product of the two line transfers, \\[ \\frac{1}{1 + t^2\\omega_1^2}\\cdot\\frac{1}{1 + t^2\\omega_2^2} = \\frac{1}{1 + t^2|\\omega|^2 + t^4\\omega_1^2\\omega_2^2} , \\] and the cross term $t^4\\omega_1^2\\omega_2^2$ vanishes on the axes and is largest on the diagonals. This \\emph{axiswise recursion} computes the frame \\Matern{} pyramid (Definition~\\thnum{def:frame-matern-pyramid} of \\theorypaper{}), and on the grid its form of Proposition~\\ref{prop:grid-pyramid-not-isotropic}(3), Section~\\ref{sec:computation-separable}. The pyramid's measured anisotropy is nearly constant in $\\rho$, so refining the grid does not remove it (Section~\\ref{sec:price-measured} and Figure~\\ref{fig:knot-level-sets}).",
+  "id": "K069"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 218,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Theorem~\\thnum{thm:matern-pyramid-line}(2)",
+  "context": "Decimation between implicit steps, the covariant family through them and its uniqueness were not found in that literature. Decimation between explicit steps is Burt's \\cite[pp.~21, 29]{burt1981fast}. The uniqueness meant is that of the selection, on the line Theorem~\\thnum{thm:matern-pyramid-line}(2) of \\theorypaper{} and in the plane Theorem~\\ref{thm:selection-stratum-two}(2). It holds up to a relabelling $\\chi \\in \\mathcal{G}_q$, and with the principle required of every octave step. No comparison of the solvers for the discrete Helmholtz family with decimation at every level was found either. Section~\\ref{sec:computation-decimation} measures the stencils under decimation, and Section~\\ref{sec:computation-cost} the solvers on one level.",
+  "id": "K088"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 453,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:line-and-arrays}(2)",
+  "context": "The decimated computation is exact in another sense. With $\\widehat M$ the transfer of its mask, the decimated pipeline returns, at level $n$, the input smoothed by the undecimated kernel of transfer $\\prod_{k<n}\\widehat M(q^k\\theta)$ and sampled on the coarse grid. The record formula of Proposition~\\thnum{prop:line-and-arrays}(2) of \\theorypaper{} gives this for every probability mask. At $\\gamma = 1$ the grid pyramid is exact, so the computation is exact in sense (1) of Definition~\\ref{def:exact-senses}. In the deposited tests, on a $64 \\times 64$ array of white noise with $q = 2$ and range $1.3h$, the decimated arrays and those samples agree at levels 1 to 3 and $\\gamma = 1, 2$. The largest difference is below $10^{-12}$ times the largest absolute value of the samples.",
+  "id": "K098"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1283,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}",
+  "context": "\\begin{table}[h] \\centering \\begin{tabular}{llllll} $\\rho$ & line, three-point & line, sampled & five-point & nine-point & full Mehrstellen \\\\ \\hline 1 & 4.06 & 6.43 & 9.53 & 13.2 & 4.10 \\\\ 0.5 & 0.653 & 0.961 & 0.878 & 1.01 & 0.142 \\\\ 0.25 & 0.116 & 0.201 & 0.146 & 0.165 & 0.0033 \\\\ 0.1 & 0.0180 & 0.0318 & 0.0228 & 0.0261 & 0.00007 \\\\ \\end{tabular} \\caption{Total variation $\\mathrm{TV}(A_n, \\mathcal{S}_n)$ in percent, $q = 2$, at level 8 in the plane and level 6 on the line, where the error has settled, index $1$. The line columns are the same construction on $h\\ZZ$, with the three-point resolvent and with the sampled Laplace mask, and the last column uses the full Mehrstellen kernel. The sum includes the origin. At $n \\ge 2$ the continuum level is finite there, so its sample at the origin is used as it is. ``Line, three-point'' is the line's resolvent at the same $\\rho$, the plane's like for like. ``Line, sampled'' is the sampled Laplace mask of Proposition~\\thnum{prop:sampled-laplace-exact} of \\theorypaper{}.} \\label{tab:pyramid-plateau} \\end{table}",
+  "id": "K099"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1444,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:extreme-rays-random-walks}",
+  "context": "Proposition~\\thnum{prop:extreme-rays-random-walks} of \\theorypaper{} reaches the Cin ray on the line through a pyramid, the \\emph{$q$-Cin cascade}. For $q > 1$ its knot kernel of step $\\tau$ is the law with transform $\\prod_{i \\ge 0}e^{-\\ell(1 - \\cos(\\tau q^{-i}\\omega))}$, $\\ell := \\log q$. Its octave step, from step $\\tau$ to step $q\\tau$, is one symmetric random walk, with steps $\\pm q\\tau$ and a Poisson number of steps of mean $\\ell$. The knot kernel is the weak limit of the finite cascades of the octave steps below it, the walks with steps $\\pm\\tau q^{-i}$, $i \\ge 0$. For an integer $q$ these walks live on the refining lattices $\\tau q^{-i}\\ZZ$. As $q \\downarrow 1$ through real values, the knot kernel tends weakly to the Cin kernel of step $\\tau$, the law with exponent $\\Cin(\\tau\\omega)$. No lattice carries a circle. The natural replacement is a ring of $N$ equally spaced directions $\\psi_0 + 2\\pi j/N$, $j = 0, \\dots, N - 1$. Take $N$ even, since the jumps of a symmetric walk come in pairs $\\pm$. At $\\omega \\ne 0$ the ring's exponent is $P_N(v|\\omega|, \\psi_0 - \\arg\\omega)$, with $P_N$ as below, the offset absorbing the direction of $\\omega$ and the orientation of the ring (Figure~\\ref{fig:ring}). How fast does the ring approach the circle?",
+  "id": "K110"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1744,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}(2)",
+  "context": "The bounds of Section~\\ref{sec:computation-decimation} are on transfers, and its plateau is measured on a unit impulse. How much does decimation change a pyramid of an image? The run measures what decimation alone costs each pyramid, so its reference differs from the pyramid only by decimation. The reference is the family's own cascade on one grid. It is neither the continuum levels that Proposition~\\ref{prop:transfer-uniformly-close} bounds nor the ladder's undecimated kernel of Section~\\ref{sec:computation-separable}. Table~\\ref{tab:numerical-run} compares each decimated pyramid with that cascade. The reference applies, on the finest grid, the family's own kernels of ranges $s, 2s, 4s$ ($\\gamma = 1$) and samples the result on the coarse grid of the level. At level 1 the two are the same computation, and the distance is zero to rounding. From level 2 the distance is what decimating between levels costs: sampling does not commute with convolution, the mechanism of Proposition~\\thnum{prop:sampled-laplace-exact}(2) of \\theorypaper{}, and for the Helmholtz pyramid the subsampling discrepancy of Proposition~\\ref{prop:subsampling-discrepancy} adds to it. The two are not separated here. The inputs are a disc of radius $0.3n_{\\mathrm{px}}$ with its edge blurred over one sample, a grating of period 8 samples at $30^\\circ$, unit white noise, and three photographs of textures released under CC0 on Wikimedia Commons (leaves, a brick facade and a stone facade, with the record of sources and licences deposited with the code), all $512 \\times 512$.",
+  "id": "K113"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 1773,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:sampled-laplace-exact}(2)",
+  "context": "White noise sees the whole transfer and gives the largest distances. The photographs, whose power lies at low frequency, give $0.07$--$0.18\\%$ at this ratio and $0.3$--$0.8\\%$ at $\\rho = 1$. For the frame \\Matern{} pyramid the distance at level 3 is within about $2\\%$ of level 2 on noise at $\\rho \\le 0.5$, which is the error of the mechanism of Proposition~\\thnum{prop:sampled-laplace-exact}(2) of \\theorypaper{}, roughly constant over the levels as measured, not as proved. The two families are within a factor of $2$ of each other on noise and on the photographs at this ratio, and neither is better on every input.",
+  "id": "K114"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 22,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:laplacian-pyramid}",
+  "context": "In a Gaussian scale space each component of the jet costs one more filter, a derivative of the Gaussian applied to the image. A pyramid stores less. It stores its levels, and in the Laplacian pyramid of Burt and Adelson the differences of consecutive levels \\cite{burt1983laplacian}. The levels are the records $\\mu_t * f$ of Section~\\ref{sec:theory-matern} at the knots, and the identities below hold between the records at any two scales $t$ and $qt$. For the \\Matern{} pyramid one component of the jet is already given by a stored quantity. The difference of two consecutive records, taken before decimation, is a multiple of the Laplacian of the coarser one (Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}).",
+  "id": "K117"
+ },
+ {
+  "file": "paper-b/05-jet.tex",
+  "line": 431,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "Proposition~\\thnum{prop:laplacian-pyramid}",
+  "context": "The first identity is the Laplacian identity of Proposition~\\thnum{prop:laplacian-pyramid} of \\theorypaper{}. The second completes it to the Hessian. Multiplied by $(ct)^2$ it reads $(ct)^2\\partial_i\\partial_ju_1 = R_iR_j\\,b$. So on the continuum the Hessian of a level, times the square of the step's range, is the second-order Riesz transform $R_iR_j$ of the level difference taken before decimation. On the grid only part of this carries over (Section~\\ref{sec:jet-grid}). The gradient is the one component that needs the finer level itself and not only the difference. Against $b$ its multiplier is $-\\sqrt{-1}\\,\\omega_k/((ct)^2|\\omega|^2)$, which is unbounded at $0$.",
+  "id": "K133"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 10,
+  "zone": "prose",
+  "macro": "theorypaper",
+  "key": "fagerstrom2026pyramids",
+  "locator": "",
+  "context": "Every computation of the \\Matern{} pyramid on a grid in the plane gives something up. In $\\RR^d$, $d \\ge 2$, no kernel at a positive scale of an exact grid pyramid on a lattice is rotation invariant (Proposition~\\ref{prop:grid-pyramid-not-isotropic}(2)), and the \\Matern{} pyramid is isotropic. It is the family that the theory paper \\theorypaper{} selects inside stratum 2, up to a relabelling of the scale, by the implicit-Euler maximum principle of its octave steps at every scale (Theorem~\\ref{thm:selection-stratum-two}). Each octave of it is one implicit heat step. A computation replaces that step by a grid stencil and decimates between grids, or runs passes along the axes instead. Which of these choices gives up what, and what does each still give of the derivatives of a level?",
+  "id": "K139"
+ }
+]

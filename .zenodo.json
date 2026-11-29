@@ -1,0 +1,60 @@
+{
+  "title": "Spatial scale space from hemigroup axioms: computing image pyramids in the plane",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>A pyramid smooths an image and subsamples it by q. A companion paper selects, among scale-space pyramids covariant under one dilation ratio q, an isotropic family whose octave step from every scale is one implicit heat step, unique up to relabelling scales. In the plane no pyramid whose lattice mask gives exactly the octave steps of a family continuous in scale and covariant under q is isotropic. No finite continuum cascade of constant-coefficient first-order passes along fixed directions computes the isotropic step. This paper uses grid Laplacians. The five-point stencil is positive at every range and keeps a maximum principle on the axis neighbours. Collatz's stencil is the only consistent nine-point stencil with fixed weights and the square's symmetries whose h^2 error is rotation invariant, and keeps the principle exactly on the finite symmetric neighbourhoods containing the eight neighbours. The full Mehrstellen scheme is positive only at and above a threshold range, and keeps no such principle. With one five- or nine-point resolvent per step, integer q ≥ 2 and a fine grid, every level's renormalized impulse response has transfer within order (h/range)^2 of that of the continuum octave steps it replaces, on the level's Nyquist cell, uniformly in the level. For one step of index 1 on an L^2 input, the output's Hessian comes from second-order Riesz transforms of input minus output. The new statements are machine-checked in Lean 4, with listed exceptions. Two checked ones rest on the Lévy–Khintchine representation, one also on Khintchine's theorem on null arrays.</p><p>This deposit is the article's verification export: the PDF, its LaTeX source, the Lean 4 modules its statements rest on, the trust boundary with the ledger of cited facts, the blueprint chapters, the process account and the external reviews.</p>",
+  "creators": [
+    {
+      "name": "Fagerström, Daniel",
+      "orcid": "0009-0001-0165-1978"
+    }
+  ],
+  "version": "0.1",
+  "publication_date": "2026-11-29",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "scale space",
+    "image pyramid",
+    "discrete Helmholtz operator",
+    "Mehrstellen stencil",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24480182",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22761631",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22864169",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23047055",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23357467",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23963514",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/danielfagerstrom/spatial-hemigroup-pyramids-computation",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

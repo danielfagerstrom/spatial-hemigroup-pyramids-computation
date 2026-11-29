@@ -1,0 +1,114 @@
+% Appendix A: the inventory behind section 1.1 (article-kit WRITING.md section 4; review round 1,
+% decision D4). It adds detail to what 1.1 says and holds no caveat that 1.1 does not state. The
+% versions are Formalization/lean-toolchain and Formalization/lake-manifest.json; the block is
+% the boundary harness's #guard_msgs pins in Formalization/CIAxiomGuard.lean.
+\section{Verification}
+\label{app:verification}
+
+The formal development is in Lean~4 (\texttt{v4.31.0}) on Mathlib at its tag \texttt{v4.31.0}
+(commit \texttt{fabf563}). It imports ScaleSpaceCore at its tag \texttt{v0.5.0} (commit
+\texttt{aabf4f4}) and AffineHemigroup at its tag \texttt{v0.1} (commit \texttt{cb15e94}).
+
+Lean's command \texttt{\#print axioms} lists every axiom a declaration depends on. The three names
+below are Lean's logical axioms, so a declaration whose list holds no other name uses no unproved
+step and no axiom of the development or its packages. Two propositions, which
+Section~\ref{sec:trust} names, list more. A declaration of
+Proposition~\ref{prop:nine-point-family-levy} lists two axioms of the \Levy{}--Khintchine theorem.
+That of Proposition~\ref{prop:frame-pyramid-index} lists the three axioms of the
+\Levy{}--Khintchine theorem and that of Khintchine's
+theorem on null arrays.
+
+Table~\ref{tab:declarations} names, for each numbered statement of
+Sections~\ref{ch:helmholtz}--\ref{ch:jet} that has a formal counterpart, the Lean declarations of
+that counterpart. Propositions~\ref{prop:ring-threshold} and~\ref{prop:grid-jet-sharp} have none. A
+declaration marked ``(no proof)'' is stated with \texttt{sorry} in the development's skeleton
+library, and no checked statement depends on it. A declaration's type states the clauses it
+checks, in the development's notation. Where an integral may diverge, Lean's integral of a
+non-integrable function is $0$, so an identity between integrals that the development proves at
+every point says something only where they converge.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\input{appendix-declarations-table}
+\caption{The formal counterparts of the numbered statements of
+Sections~\ref{ch:helmholtz}--\ref{ch:jet}, generated from the tags of the blueprint by
+\texttt{scripts/paper\_b\_declarations\_table.py}.}
+\label{tab:declarations}
+\end{table}
+
+The three photographs of Sections~\ref{sec:computation-run} and~\ref{sec:images} are released under
+CC0 on Wikimedia Commons, fetched on 2026-11-05 (Table~\ref{tab:photographs}). The script fetched
+Commons' rendition of each at a width of $2048$ pixels. It converted that to grey
+values by the Rec.~601 luma weights, took the central square, reduced it to $512 \times 512$ by area
+averaging, and stored it as an 8-bit PNG in \texttt{scripts/data/} of the deposited code. Those
+PNGs are the inputs, and the hashes identify them. Starting from the originals does not reproduce
+them.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+File & Source (Wikimedia Commons), original size & SHA-256 of the array \\
+\midrule
+\texttt{leaves.png} & \texttt{File:5733Kintsay\_textures\_Sampalok\_leaves\_06.jpg}, $4608 \times 3456$
+ & \texttt{3a2a19d6\ldots{}44e3cdad} \\
+\texttt{brick.png} & \texttt{File:Brick\_Facade\_Odense\_Denmark.jpg}, $6000 \times 4000$
+ & \texttt{071a50c0\ldots{}ce0a8a2a} \\
+\texttt{facade.png} & \texttt{File:Detail\_facade,\_Aachen,\_Germany-2.jpg}, $4524 \times 3260$
+ & \texttt{f4bb894e\ldots{}6c23db80} \\
+\bottomrule
+\end{tabular}
+\caption{The photographs: the stored file, its source page on Wikimedia Commons with the original's
+size, and the first and last eight hexadecimal digits of the stored file's SHA-256 hash (the full
+hashes are in \texttt{scripts/data/README.md}).}
+\label{tab:photographs}
+\end{table}
+
+% trust base: begin
+The headline statements print as follows. In order they are
+Proposition~\ref{prop:helmholtz-subsampling}(3), Theorem~\ref{cor:no-first-order-cascade}(1)
+and~(2), Proposition~\ref{prop:separable-frame}(3), Proposition~\ref{prop:transfer-uniformly-close},
+Theorem~\ref{cor:ring-cascade-error}, Proposition~\ref{prop:matern-hessian}(2)--(4),
+Theorem~\ref{cor:hessian-from-level-difference} and the half-sample root of
+Proposition~\ref{prop:grid-jet}(4)--(5). The last six entries are the two declarations of the
+nine-point kernel as a random walk, that of the frame mask of every index, that of the nine-point
+subsample, and those of the five-point and nine-point principle on every finite symmetric
+neighbourhood, which Table~\ref{tab:declarations} places.
+
+{\scriptsize
+% printed at 2026-11-28 (the boundary harness's #guard_msgs pins in Formalization/CIAxiomGuard.lean)
+\begin{verbatim}
+'Pyramids.subsampling_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.no_first_order_cascade_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.no_first_order_cascade_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.separable_frame_no_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.transfer_uniformly_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.ring_cascade_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.matern_hessian_riesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.hessian_from_level_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_jet_5_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_levy_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.nine_point_family_levy_compound' depends on axioms: [propext,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.frame_pyramid_index' depends on axioms: [propext,
+ AffineHemigroup.khintchine_null_array,
+ AffineHemigroup.levy_khintchine_converse,
+ AffineHemigroup.levy_khintchine_exists,
+ AffineHemigroup.levy_khintchine_unique,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.subsampling_nine_point_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pyramids.grid_implicit_euler_principle_five_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Pyramids.grid_implicit_euler_principle_nine_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+\end{verbatim}
+}
+% trust base: end

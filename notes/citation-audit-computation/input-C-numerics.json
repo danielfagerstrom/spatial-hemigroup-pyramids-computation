@@ -1,0 +1,322 @@
+[
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 31,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "",
+  "context": "The companion theory paper \\theorypaper{} starts from the other end. It asks what a pyramid should compute so that its levels are one image at the scales $q^n$ of one scale space. It keeps two axioms of scale space: two smoothing steps compose to one, the \\emph{cascade}, and the steps depend continuously on the scales. Of covariance under dilations it requires only the powers of $q$, since a pyramid is looked at only at those scales. Many families of smoothing kernels meet these axioms. To choose among them for images, the theory paper requires the \\emph{implicit-Euler maximum principle} of every \\emph{octave step}, the step from a scale $t$ to the scale $qt$. At a local maximum of the output, the output does not exceed the input, and at a local minimum it is not below it. So a peak of the output is never higher than the input there, and a valley never deeper. Among the isotropic families this principle leaves one, up to a relabelling of the scale axis (Theorem~\\ref{thm:selection-stratum-two}). It is the \\emph{\\Matern{} pyramid}, named after the \\Matern{} covariances of spatial statistics \\cite{lindgren2011explicit}. Each of its octave steps is one implicit step of the heat equation. The step solves the modified Helmholtz equation $(1 - c^2t^2\\Delta)u = f$ for a constant $c > 0$ (Theorem~\\ref{thm:matern-pyramid}). The length $ct$ is the \\emph{range} of the step, the distance over which it smooths.",
+  "id": "K005"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 79,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "The choice of grid Laplacian then decides what the computed step keeps (Section~\\ref{sec:helmholtz-stencils}). The paper compares three: the five-point Laplacian, Collatz's nine-point Laplacian, which also uses the diagonal neighbours, and the full Mehrstellen scheme, which in addition smooths the right-hand side \\cite{collatz1960numerical}. The five-point solve gives the discrete Helmholtz kernel of the theory paper, positive at every range. Its error, of order $h^2$ in the grid spacing $h$ at a fixed frequency, depends on the direction (Proposition~\\ref{prop:discrete-helmholtz}). Among the nine-point stencils that are consistent with the Laplacian and have the symmetries of the square, Collatz's is the only one whose error at that order is the same in every direction (Proposition~\\ref{prop:nine-point-family-unique}). Its kernel is positive at every range too (Proposition~\\ref{prop:nine-point-family}). The full Mehrstellen scheme is the most accurate of the three at a fixed frequency. Its kernel, however, is positive only when the range is not too short against the grid spacing (Propositions~\\ref{prop:full-mehrstellen} and~\\ref{prop:positivity-threshold}).",
+  "id": "K007"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 162,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K010"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 163,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "hanke1998nonstationary",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K011"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 164,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "radmoser2000scale",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K012"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 165,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2008edge",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K013"
+ },
+ {
+  "file": "paper-b/01-introduction.tex",
+  "line": 166,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "\\textbf{Relation to the literature.} The \\Matern{} step is the operator of the stochastic PDE route to \\Matern{} fields, whose computation is a sparse Cholesky factorization \\cite{lindgren2011explicit}. Its sequence of octave steps, whose step sizes grow geometrically, is the step sequence of nonstationary iterated Tikhonov regularization \\cite{hanke1998nonstationary}, read as diffusion time \\cite{radmoser2000scale}, and of multi-scale weighted-least-squares decompositions \\cite{farbman2008edge}. The nine-point stencil is Collatz's Mehrstellen operator \\cite{collatz1960numerical}. Lindeberg's discrete scale space mixes the five-point Laplacian with the diagonal one by a free weight. It names the weight $1/3$, which gives Collatz's stencil, the most isotropic second-order approximation of the Laplacian at large scales. It says so without proof, and keeps the weight a free parameter of the scale space \\cite{lindeberg1990scalespace}.",
+  "id": "K014"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 409,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "",
+  "context": "At index $1$ the member of range $t$ is the Bessel potential $L_t$. On the line $L_t$ is the Laplace density $L_t(x) = (2t)^{-1}e^{-|x|/t}$ of Proposition~\\ref{prop:recursion-helmholtz}. For $\\gamma > d/2$ the \\Matern{} kernels are proportional to the covariance functions of that name in spatial statistics, of smoothness $\\gamma - d/2$, reached there through the stochastic PDE $(1 - t^2\\Delta)^{\\gamma/2}u = $ white noise \\cite{lindgren2011explicit}. Their grid counterparts are the discrete Helmholtz family $\\kappa_t^{*\\gamma}$ of Proposition~\\ref{prop:discrete-helmholtz} and the nine-point family $(\\kappa^9_t)^{*\\gamma}$ of Proposition~\\ref{prop:nine-point-family}. Each is an exact cascade on one grid: its increments are laws on the same grid, and they compose with no error. The theory paper names this property in prose, and the next definition states it.",
+  "id": "K038"
+ },
+ {
+  "file": "paper-b/02-theory.tex",
+  "line": 518,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "In the plane the step is computed on the grid, where the implicit heat step becomes the resolvent of a grid Laplacian. Two stencils are used in the plane: the five-point Laplacian, the $(2d+1)$-point stencil at $d = 2$, and the nine-point Laplacian of Collatz's Mehrstellen method \\cite{collatz1960numerical}. The nine-point stencil is used beside the five-point one because its error at order $h^2$ is rotation invariant, which Section~\\ref{sec:helmholtz-stencils} makes precise. The Taylor bounds of the cosine come first, since every comparison of a grid symbol with $|\\omega|^2$ reads them.",
+  "id": "K044"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 16,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "Section~\\ref{sec:theory-kernels} replaced the implicit heat step of the \\Matern{} pyramid, on a grid, by the resolvent of a grid Laplacian. With the five-point Laplacian this gives the discrete Helmholtz family of Proposition~\\ref{prop:discrete-helmholtz}, and with the nine-point Laplacian the family of Proposition~\\ref{prop:nine-point-family}. Both kernels are probabilities, and on one grid each family is an exact cascade, as the continuum family is. How well does each stand in for the continuum step? That step is rotation invariant, and it has the implicit-Euler principle of Section~\\ref{sec:theory-principle}. The grid stencils have the symmetries of the square only, so neither property comes for free. Both stencils also leave an error of order $h^2$ at fixed frequency. A third stencil removes it: the full Mehrstellen scheme, from Collatz's \\emph{Mehrstellenverfahren} \\cite{collatz1960numerical}, a compact scheme of fourth order that also acts on the right-hand side.",
+  "id": "K057"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 44,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "Which stencil should replace the Laplacian in the implicit step? The five-point Laplacian is the first candidate, and its resolvent has the principle on the axis neighbours (Proposition~\\ref{prop:stage-lemma}(2)). In the plane its symbol misses $|\\omega|^2$ by a term of order $h^2$ that depends on the direction of $\\omega$ (Proposition~\\ref{prop:discrete-helmholtz}(3)). The nine-point Laplacian of Collatz \\cite{collatz1960numerical} spreads the stencil over the diagonal neighbours as well. This subsection says what that buys and what it costs, and then does the same for the full Mehrstellen scheme. Figure~\\ref{fig:stencils} shows the three stencils. It goes in three steps. \\begin{itemize} \\item \\emph{Rotation covariance}: how much of the direction dependence the nine-point Laplacian removes, whether any other stencil on the $3 \\times 3$ block removes as much, and how much is left in the kernel a pyramid applies. \\item \\emph{The principle}, which on a grid depends on the neighbourhood that defines a local maximum. The frame mask is tested beside the two stencils. It is the mask of the exact frame pyramid measured in Section~\\ref{sec:price-measured}, and each of its axis passes has the principle on the line. \\item \\emph{The full Mehrstellen scheme}, which removes the error of order $h^2$ at fixed frequency, and what that does to positivity, to the exact cascade on one grid and to the principle. \\end{itemize}",
+  "id": "K058"
+ },
+ {
+  "file": "paper-b/03-helmholtz.tex",
+  "line": 657,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "\\paragraph{The full Mehrstellen scheme.} The nine-point Laplacian makes the error of order $h^2$ isotropic and leaves it in place. The full Mehrstellen scheme of Collatz \\cite{collatz1960numerical} removes it by smoothing the right-hand side as well. It solves $(B - t^2\\Delta_9)u = Bf$, where $B$ is the five-point average of Figure~\\ref{fig:stencils}. Its symbol is $D_9/(1 - h^2D_5/12)$, and the division cancels the isotropic term $-\\tfrac{h^2}{12}|\\omega|^4$ of $D_9$. What does a pyramid gain from this, and what does it lose? The next statements take the properties of the continuum step in turn: accuracy and rotation covariance, positivity, the exact cascade on one grid, and the principle. The first of them splits the operator $B - t^2\\Delta_9$, and the splitting gives it a summable inverse, nonnegative when $\\nu_h = t^2/h^2 \\ge 1/8$.",
+  "id": "K061"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 174,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "demmel1999supernodal",
+  "locator": "",
+  "context": "the three-point operator on $h\\ZZ$ of Proposition~\\ref{prop:recursion-helmholtz}(2). Index $\\gamma$ costs $\\gamma$ such solves. Which way of solving it suits a pyramid? The methods considered are these, and Section~\\ref{sec:computation-cost} compares their costs. \\begin{itemize} \\item \\textbf{Transform division.} On a periodic array the discrete Fourier transform diagonalizes $\\Delta_h$, and the step is the pointwise division $\\widehat u = (1 + s^2D_h)^{-\\gamma}\\widehat f$, exact to rounding. The index enters the symbol only, so the operation count does not depend on $\\gamma$. This is the computation the reference results below use. \\item \\textbf{Sparse direct solve.} An LU factorization of the matrix. Unlike the tridiagonal case it fills in. Measured with the default ordering of SuperLU \\cite{demmel1999supernodal}, $L + U$ has $98$, $149$ and $175$ nonzeros per unknown at $n_{\\mathrm{px}} = 64$, $128$, $256$, against $5$ in the stencil. The factorization is paid once per level, whatever $\\gamma$. \\item \\textbf{Multigrid.} Linear in the number of unknowns. It is not implemented here. \\item \\textbf{Line solves.} A row solve followed by a column solve, each tridiagonal and so each the line's recursion. Their product is $(1 + s^2D_{h,1})^{-1}(1 + s^2D_{h,2})^{-1}$, with $D_{h,i}$ the symbol of the second difference along axis $i$, and that is not the Helmholtz resolvent. It is the mask of a different family, the frame \\Matern{} pyramid of Section~\\ref{sec:computation-separable}. \\end{itemize}",
+  "id": "K070"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 186,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "p.~434",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K071"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 187,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "p.~488",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K072"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 188,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2022spde",
+  "locator": "p.~26",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K073"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 189,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "peaceman1955numerical",
+  "locator": "pp.~28, 35",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K074"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 191,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "gourlay1985implicit",
+  "locator": "(9), p.~18",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K075"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 191,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "cai1989small",
+  "locator": "(6)--(7), p.~1586",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K076"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 193,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "weickert1998anisotropic",
+  "locator": "(4.18) and Thm.~9, pp.~107--108",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K077"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 196,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "ries1983note",
+  "locator": "pp.~1--2",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K078"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 198,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2022spde",
+  "locator": "p.~14",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K079"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 198,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "herrmann2020multilevel",
+  "locator": "p.~189",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K080"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 200,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2011convolution",
+  "locator": "p.~3",
+  "context": "\\textbf{The solvers and the ladder in the literature.} Each method is known for this operator. Sparse Cholesky with a nested-dissection ordering is the computation of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit}. The discussion of that paper names multigrid as the linear-time alternative \\cite[p.~488]{lindgren2011explicit}, and a later review names both \\cite[p.~26]{lindgren2022spde}. The alternating-direction method, which alternates implicit line solves along the two axes, is in \\cite[pp.~28, 35]{peaceman1955numerical}. The locally one-dimensional step, a product of line solves, is in \\cite[(9), p.~18]{gourlay1985implicit} and \\cite[(6)--(7), p.~1586]{cai1989small}. Additive operator splitting, which averages them, is \\cite[(4.18) and Thm.~9, pp.~107--108]{weickert1998anisotropic}. Both are built from the line solves above, so neither computes the Helmholtz resolvent itself. Multigrid reduction through the rotated grid of mesh $\\sqrt2h$ treats the Poisson and Helmholtz operators \\cite[pp.~1--2]{ries1983note}. For a fractional index, which this paper does not treat, a power of the resolvent is computed by rational or sinc quadrature over shifted resolvents \\cite[p.~14]{lindgren2022spde}, \\cite[p.~189]{herrmann2020multilevel}. For Green's functions of this kind there are also optimized small filters on a subsampled hierarchy \\cite[p.~3]{farbman2011convolution}. On the line, one implicit step is a causal and an anticausal first-order recursion \\cite[Lemma~1, p.~594]{alvarez1994signal}.",
+  "id": "K081"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 206,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "weickert1998anisotropic",
+  "locator": "p.~103",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K083"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 208,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "hanke1998nonstationary",
+  "locator": "pp.~38--39, 49",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K084"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 209,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "radmoser2000scale",
+  "locator": "pp.~98, 102--105",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K085"
+ },
+ {
+  "file": "paper-b/04-computation.tex",
+  "line": 210,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2008edge",
+  "locator": "(14), p.~67:4",
+  "context": "{\\sloppy The step is older than the solvers. $(1 - \\tau\\Delta)u_{n+1} = u_n$ is one backward Euler step of the heat equation with time step $\\tau$, the step of semi-implicit diffusion schemes \\cite[p.~103]{weickert1998anisotropic}. Each octave of the \\Matern{} pyramid is one implicit heat step, with step sizes growing geometrically. Such sequences of steps occur in nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}, read as diffusion time \\cite[pp.~98, 102--105]{radmoser2000scale}, and in multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. Farbman et al.'s operator is edge-preserving, and its constant-weight case on the five-point grid is the discrete Helmholtz cascade on one grid, with geometrically growing ranges and no decimation. \\par}",
+  "id": "K086"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 125,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "hanke1998nonstationary",
+  "locator": "pp.~38--39, 49",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K140"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 126,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "farbman2008edge",
+  "locator": "(14), p.~67:4",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K141"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 127,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "lindgren2011explicit",
+  "locator": "p.~434",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K142"
+ },
+ {
+  "file": "paper-b/06-discussion.tex",
+  "line": 131,
+  "zone": "prose",
+  "macro": "cite",
+  "key": "collatz1960numerical",
+  "locator": "",
+  "context": "The octave step and its solvers come from the literature. One implicit heat step per octave, with geometrically growing steps, is the step sequence of nonstationary iterated Tikhonov regularization \\cite[pp.~38--39, 49]{hanke1998nonstationary}. It is also that of multi-scale weighted-least-squares decompositions \\cite[(14), p.~67:4]{farbman2008edge}. The sparse solvers are those of the stochastic PDE route to \\Matern{} fields \\cite[p.~434]{lindgren2011explicit} (Section~\\ref{sec:computation-solvers}). Burt's pyramid decimates between explicit steps \\cite[pp.~21, 29]{burt1981fast}. The decimation between implicit steps, and its distance from the continuum family, which Proposition~\\ref{prop:transfer-uniformly-close} bounds, were not found in that literature. The nine-point stencil is Collatz's \\cite{collatz1960numerical}. Lindeberg names its mixing weight the most isotropic choice, without proof \\cite{lindeberg1990scalespace}. Proposition~\\ref{prop:nine-point-family-unique} proves a precise form of it. Among the nine-point stencils with the symmetries of the square that are consistent with the Laplacian, the weight $1/3$ is the only one whose error at order $h^2$ is rotation invariant, and no weight reaches rotation covariance of order $h^6$.",
+  "id": "K144"
+ }
+]

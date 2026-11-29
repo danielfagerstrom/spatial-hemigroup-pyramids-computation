@@ -1,0 +1,512 @@
+% Section 6: the pyramids on images. This paper's own prose; no statement is shared with the
+% blueprint. Every number is records/pyramids/MEASURED.md section 5 (tables images-levels,
+% images-zone-plate, images-decimation, images-rotation) and every figure figures/images-*.png, both
+% written by `uv run scripts/image_experiments.py`. Blind review and dispositions:
+% records/pyramids/REVIEW-blind-images-section*.
+
+\section{Examples on images}
+\label{sec:images}
+
+Sections~\ref{ch:helmholtz}--\ref{ch:jet} state their results on kernels and transfers, and measure
+them there: the price of the plane in Section~\ref{sec:price-measured}, the choice of stencil in
+Table~\ref{tab:stencils}, the plateau of the decimated pyramid in Figure~\ref{fig:pyramid-plateau}.
+A reader who computes a pyramid sees its levels, not its transfer. An image weights the transfer by
+its own spectrum, so the sizes found on the kernels need not be the sizes seen on an image. This
+section computes the pyramids on a photograph
+and on a zone plate, to see how much of what was found on the kernels shows on pixels. Each
+subsection takes one finding to the pixels.
+\begin{itemize}
+\item Section~\ref{sec:images-levels} compares the levels of each pyramid of a photograph with those
+of an isotropic pyramid that decimates in the same way. The three Helmholtz pyramids stay within
+about $1\%$ of it, and the frame pyramid's distance from it did not fall over the ratios measured.
+\item Section~\ref{sec:images-zone} reads the anisotropy of each pyramid off a zone plate, an image in
+which position encodes frequency. From the cut $b = 2$ on it agrees with the anisotropy of the
+kernel to within about $3\%$.
+\item Section~\ref{sec:images-decimation} makes on the photograph the comparison that
+Proposition~\ref{prop:transfer-uniformly-close} makes on the transfer of the impulse response,
+between a decimated pyramid and the continuum octave steps it replaces, here applied to the
+photograph. From level $2$ on the distance, divided by $\rho^2$, stays in a band.
+\item Section~\ref{sec:images-jet} reads the Laplacian of a step's output from the level difference,
+as Proposition~\ref{prop:grid-jet}(1) allows, and turns the input to measure the anisotropy a
+reader of the jet meets. For the whole Hessian the choice of its mixed entry matters more than the
+choice of stencil.
+\end{itemize}
+The examples measure. None is a new result, and none says anything about recognition or about the
+statistics of natural images.
+
+The setting is that of Section~\ref{sec:computation-run}: periodic arrays, $h = 1$, $q = 2$ and
+index $1$. A step has range $s$ in the units of the grid it acts on, the same at every level, and
+$\rho = 1/s$. A level is computed by the step on the previous level's grid, followed by keeping
+every second sample along each axis. Five pyramids are compared.
+\begin{itemize}
+\item The discrete Helmholtz pyramids of the five-point stencil, the nine-point stencil and the full
+Mehrstellen scheme, computed by transform division.
+\item The frame \Matern{} pyramid, computed by its recursions along the axes.
+\item As a reference kernel chosen here, the pyramid of the sampled Gaussian with the \Matern{}
+step's variance, that is of standard deviation $\sigma = \sqrt2\,s$ per axis,
+truncated at $4\sigma$.
+\end{itemize}
+They are compared with one isotropic pyramid. Its step is the continuum \Matern{} step
+$(1 + s^2|\omega|^2)^{-1}$, applied by the transform to the band-limited interpolant of the level
+and followed by the same decimation. This section calls it the \emph{band-limited \Matern{}
+pyramid}, to keep it apart from the continuum \Matern{} family, which is not decimated.
+
+The paper measures a computed pyramid against four references. The first shows the whole error,
+the next two separate what decimation adds from the error of the step, and the last compares
+images as Proposition~\ref{prop:transfer-uniformly-close} compares transfers.
+\begin{itemize}
+\item The sampled continuum level $\mathcal{S}_n$ of Table~\ref{tab:pyramid-plateau} and
+Figure~\ref{fig:pyramid-plateau}: the $n$ continuum octave steps from the first knot, sampled on the
+level's grid and renormalized, with the cell average at the origin at $n = 1$. Against it a
+decimated kernel shows its whole error.
+\item The cascade of the same family on the finest grid, without decimation
+(Table~\ref{tab:numerical-run}). Against it a level shows what decimation adds. At level $1$ the
+distance is zero to rounding, so the table starts at level $2$.
+\item The band-limited \Matern{} pyramid (Table~\ref{tab:images-levels},
+Figure~\ref{fig:images-levels}). It decimates in the same way, so against it a level shows the
+error of its steps, accumulated through the same decimations.
+\item The once-sampled continuum level of Section~\ref{sec:images-decimation}
+(Table~\ref{tab:images-decimation}, Figure~\ref{fig:images-decimation}): the continuum steps applied
+to the input on the finest grid and sampled once, without renormalizing.
+\end{itemize}
+A \emph{distance} between two arrays is their root-mean-square difference in units of the input's
+root-mean-square contrast, its deviation from its mean. In these units a distance compares across
+levels. The photograph is the stone facade of Section~\ref{sec:computation-run}, a carved ornament
+on a building, released under CC0, $512 \times 512$ grey values in $[0, 1]$. Nothing is random. The
+code and every number below are deposited with the paper (Section~\ref{sec:computation-run}).
+
+\subsection{The levels of a photograph}
+\label{sec:images-levels}
+
+Section~\ref{sec:price-measured} measured the price of the plane on the knot kernels. There
+the anisotropy of the frame pyramid does not fall as the grid is refined, and that of the five-point
+pyramid is of order $\rho^2$. Table~\ref{tab:stencils} compares the three stencils on their kernels.
+This example measures on the facade how close each pyramid comes to the band-limited \Matern{}
+pyramid, and how that distance scales with $\rho$.
+Figure~\ref{fig:images-levels} shows the five-point pyramid of the facade at $\rho = 0.5$, and the
+difference of three pyramids from the band-limited one at each level. Table~\ref{tab:images-levels} gives the distances for all five at three ratios.
+
+% Figure fig:images-levels and Table tab:images-levels: `uv run scripts/image_experiments.py`,
+% MEASURED.md section 5, table images-levels.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{images-levels.png}
+\caption{Top: the facade and levels $1$ to $4$ of its five-point Helmholtz pyramid, $q = 2$,
+$\rho = 0.5$, each drawn at the same size. Below: level $k$ of the five-point, the frame \Matern{}
+and the Gaussian pyramids minus level $k$ of the band-limited \Matern{} pyramid, in units of the input's contrast. Each row has its own
+colour scale, given at the left, and each panel its distance.}
+\label{fig:images-levels}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llllll}
+\toprule
+$\rho$ & pyramid & level 1 & level 2 & level 3 & level 4 \\
+\midrule
+1 & five-point & 0.895 & 0.887 & 0.891 & 0.858 \\
+ & nine-point & 1.107 & 1.081 & 1.085 & 1.078 \\
+ & full Mehrstellen & 0.220 & 0.197 & 0.183 & 0.178 \\
+ & frame \Matern{} & 1.077 & 1.258 & 1.299 & 1.303 \\
+ & Gaussian & 3.935 & 3.948 & 4.048 & 4.214 \\
+\midrule
+0.5 & five-point & 0.388 & 0.249 & 0.209 & 0.217 \\
+ & nine-point & 0.482 & 0.305 & 0.263 & 0.271 \\
+ & full Mehrstellen & 0.070 & 0.033 & 0.021 & 0.014 \\
+ & frame \Matern{} & 1.400 & 1.075 & 1.072 & 1.023 \\
+ & Gaussian & 5.663 & 4.629 & 4.491 & 4.849 \\
+\midrule
+0.25 & five-point & 0.142 & 0.065 & 0.057 & 0.061 \\
+ & nine-point & 0.176 & 0.081 & 0.071 & 0.075 \\
+ & full Mehrstellen & 0.019 & 0.005 & 0.003 & 0.001 \\
+ & frame \Matern{} & 1.937 & 1.418 & 1.242 & 1.429 \\
+ & Gaussian & 6.929 & 5.000 & 4.991 & 5.612 \\
+\bottomrule
+\end{tabular}
+\caption{Distance of level $k$ of each pyramid of the facade from level $k$ of the band-limited
+\Matern{} pyramid, in percent of the input's contrast.}
+\label{tab:images-levels}
+\end{table}
+
+The three Helmholtz pyramids are the close ones. At $\rho \le 0.5$ they stay within $0.5\%$ of the
+band-limited one, and at $\rho = 1$ within $1.11\%$. Halving $\rho$ divides the five-point distance
+at level 2 by $3.6$ and then $3.8$. The full Mehrstellen scheme is closest at every ratio. This is
+consistent with its accuracy of order $\rho^4$ at fixed frequency
+(Proposition~\ref{prop:full-mehrstellen}(2)), though its distance at level 2 falls by about $6$ and
+then about $7$ for each halving of $\rho$, not by $16$.
+
+The ranking of the two second-order stencils runs against their isotropy. At fixed frequency the
+nine-point stencil is rotation covariant to order $\rho^4$ and the five-point one to order $\rho^2$
+(Table~\ref{tab:stencils}). Yet the nine-point pyramid is $22\%$ to $26\%$ farther than the
+five-point one at every ratio and level. On the kernels Table~\ref{tab:stencils} records the same
+direction with a smaller gap, a plateau $14\%$ higher, measured against another reference. So a
+distance here mixes the anisotropy of a pyramid with its isotropic error.
+Sections~\ref{sec:images-zone} and~\ref{sec:images-jet} separate the anisotropy.
+
+The frame pyramid stays between $1.0\%$ and $1.9\%$ at every ratio and level, and its distance from
+the band-limited one did not fall over the three ratios measured. On a fixed array that cannot
+last. Here $\rho$ falls because the range grows at $h = 1$. As the range grows, both steps remove
+every mode but the mean, and both levels tend to it. Its differences are strongest on the oblique edges near the
+upper corners of the panels. The scaling follows Section~\ref{sec:price-measured}, which measured the
+five-point and the frame pyramids. The five-point distance falls like $\rho^2$, as the five-point
+anisotropy does there, and the frame's distance does not fall, as its anisotropy does not. At
+level $1$ the frame's distance rises as $\rho$ falls, from $1.08\%$ to $1.94\%$. A likely reading,
+not tested here: at $h = 1$ a smaller $\rho$ is a longer range, which moves the step's transition
+band, near $|\omega| \sim 1/s$, to lower frequencies, where the photograph has more energy. The nine-point and full Mehrstellen pyramids were not measured there. Their
+anisotropy is of order $\rho^4$ at fixed frequency (Table~\ref{tab:stencils}), yet the nine-point
+distance at level $2$ falls by $3.5$ and then $3.8$ for each halving of $\rho$, like the five-point
+one.
+
+The Gaussian pyramid shows what a change of kernel costs, beside these changes of discretization. It
+is $3.9\%$ to $6.9\%$ from the band-limited \Matern{} one. At $\rho = 0.5$ that is $4.0$ to $4.7$
+times the frame's distance and $15$ to $22$ times the five-point's, over levels $1$ to $4$. Its
+kernel has the same variance
+and a different shape. The \Matern{} kernel of index $1$ has heavier tails, and in the plane it is
+unbounded at the origin (Section~\ref{sec:computation-decimation}). The Gaussian's differences in
+Figure~\ref{fig:images-levels} sit on the edges at every level, and they grow as $\rho$ falls
+($3.9\%$, $4.6\%$, $5.0\%$ at level $2$).
+
+\subsection{Isotropy on a zone plate}
+\label{sec:images-zone}
+
+On the photograph the anisotropy of a pyramid was mixed with its isotropic error. To see it alone, the input must carry every frequency in every direction,
+each at a known place. A zone plate does this. It maps frequency to position, so a pyramid applied
+to it draws the transfer of its kernel as an image, and an anisotropy appears as a pattern around
+the centre. By Proposition~\ref{prop:grid-pyramid-not-isotropic}(2), in the plane the family that
+carries an exact grid pyramid on a lattice has no rotation-invariant kernel at any positive scale.
+The five-point and the nine-point pyramids are exact by
+Proposition~\ref{prop:resolvent-masks-exact}(2) and (4), and the frame pyramid by
+Proposition~\ref{prop:grid-pyramid-not-isotropic}(3). So none of the three is isotropic. For the full
+Mehrstellen scheme the angular term of Proposition~\ref{prop:full-mehrstellen}(2) makes the symbol
+$D^*$ of one step depend on the direction of $\omega$, at each fixed $|\omega| > 0$ once $h$ is
+small enough. That an
+anisotropy exists is thus known. What the zone plate measures is where each pyramid's anisotropy
+lies and how large it is, read off the pixels for comparison with the kernel values of
+Table~\ref{tab:anisotropy}.
+
+The input is the pair $\cos(\alpha r^2)$, $\sin(\alpha r^2)$ on a $2048 \times 2048$ array, with $r$
+the distance from the centre, windowed to the disc $r < 1024$ with a $\sin^2$ taper over its outer
+$61.4$ samples ($3\%$ of the side). Its local frequency $2\alpha r$ grows
+linearly with $r$, and $\alpha$ is chosen so that it reaches $\pi/8$ at the edge of the window. So
+the local frequency stays inside the passband of each of the three decimations to level $3$, and
+they alias only what the window spreads beyond it, which is not measured here. On the
+$256 \times 256$ grid of level $3$ the local frequency $\Theta$ reaches $\pi$ at the edge. Write $u_{\cos}$ and $u_{\sin}$ for the levels
+$3$ of the two plates. Their \emph{envelope} $(u_{\cos}^2 + u_{\sin}^2)^{1/2}$ is, at a point of local
+frequency $\Theta$, close to the transfer of the level-$3$ kernel at $\Theta$. At each cut below,
+the spread of that transfer agrees with the spread of the knot kernel's transfer of
+Section~\ref{sec:price-measured} to three digits. The relative spread of
+the envelope on the circle $|\Theta|s = b$, read at $91$ angles in $[0, \pi/4]$ by cubic
+interpolation, is then the anisotropy at the cut $b$ as Table~\ref{tab:anisotropy} defines it, read
+off an image. Table~\ref{tab:images-zone-plate} sets the two side by side at $\rho = 0.5$.
+
+% Figure fig:images-zone-plate and Table tab:images-zone-plate: `uv run scripts/image_experiments.py`,
+% MEASURED.md section 5, table images-zone-plate.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{images-zone-plate.png}
+\caption{Top: the cosine zone plate (every fourth sample drawn), level $3$ of its five-point
+pyramid at $\rho = 0.5$, and the envelope of that level. Bottom: the envelope divided by its mean
+on each circle about the centre, minus $1$, for the frame \Matern{}, the five-point and the
+nine-point pyramids. The dotted circles are the cuts $b = |\Theta|s = 1, 2, 3$. Each colour scale is
+the largest deviation from the mean inside the circle $b = 3$, a different normalization from the
+table's spread, and outside that circle the colours saturate. The three panels show one pattern at
+three sizes, $0.2$, $0.009$ and $0.00016$.}
+\label{fig:images-zone-plate}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllllll}
+\toprule
+ & \multicolumn{2}{l}{frame \Matern{}} & \multicolumn{2}{l}{five-point} & \multicolumn{2}{l}{nine-point}
+ & \multicolumn{2}{l}{full Mehrstellen} \\
+$b$ & image & kernel & image & kernel & image & kernel & image & kernel \\
+\midrule
+1 & $1.20\cdot10^{-2}$ & $1.33\cdot10^{-2}$ & $5.03\cdot10^{-4}$ & $5.60\cdot10^{-4}$ & $1.33\cdot10^{-6}$ & $1.10\cdot10^{-6}$ & $4.65\cdot10^{-6}$ & $3.88\cdot10^{-6}$ \\
+2 & $1.19\cdot10^{-1}$ & $1.23\cdot10^{-1}$ & $5.57\cdot10^{-3}$ & $5.73\cdot10^{-3}$ & $4.40\cdot10^{-5}$ & $4.43\cdot10^{-5}$ & $1.56\cdot10^{-4}$ & $1.57\cdot10^{-4}$ \\
+3 & $3.16\cdot10^{-1}$ & $3.18\cdot10^{-1}$ & $1.81\cdot10^{-2}$ & $1.83\cdot10^{-2}$ & $3.12\cdot10^{-4}$ & $3.13\cdot10^{-4}$ & $1.11\cdot10^{-3}$ & $1.12\cdot10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\caption{Relative anisotropy $(\max - \min)/\max$ at the cut $b = |\Theta|s$, $\rho = 0.5$, $q = 2$,
+index $1$: measured on the envelope of level $3$ of the zone plate (``image''), and computed from
+the transfer of the knot kernel as in Table~\ref{tab:anisotropy} (``kernel'').}
+\label{tab:images-zone-plate}
+\end{table}
+
+The image reproduces the kernel's anisotropy closely. At $b = 2$ and $3$ it agrees with the kernel
+to within about $3\%$ for all four pyramids. At $b = 1$, where the anisotropy is smallest, the frame and
+five-point readings are about $10\%$ low, and the nine-point and full Mehrstellen ones about $20\%$
+high, at values near $10^{-6}$. The image reading differs from the kernel's by the envelope of a chirp, the window and the cubic
+interpolation, and these were not separated. The kernel columns of the frame and five-point
+pyramids agree with Table~\ref{tab:anisotropy} (whose frame columns are at $\rho = 0.05$ and move
+only in the third digit).
+
+The sizes answer what the photograph left open. On the image the nine-point pyramid is $58$ to $378$
+times more isotropic than the five-point one at these cuts, and the full Mehrstellen one $16$ to
+$108$ times. On the kernels the factors are $58$ to $509$ and $16$ to $144$. So the nine-point pyramid's larger distance in Section~\ref{sec:images-levels} is not
+explained by anisotropy, of which it has far less. The full Mehrstellen scheme's anisotropy is $3.5$
+times the nine-point's at every cut, the ratio of their constants in Table~\ref{tab:stencils}.
+
+Figure~\ref{fig:images-zone-plate} shows where the anisotropy lies. All three pyramids drawn pass
+frequencies along the axes more strongly than along the diagonals, in a four-fold pattern of one
+shape. Only its size changes, by three orders of magnitude from the frame to the nine-point stencil.
+The sampled Gaussian's spreads are $1.1\cdot10^{-5}$, $4.1\cdot10^{-5}$ and $7.0\cdot10^{-5}$ at
+$b = 1, 2, 3$: above the nine-point's at $b = 1$, comparable at $b = 2$, below it at $b = 3$. The
+band-limited \Matern{} pyramid's are below $4\cdot10^{-8}$, the floor of the reading.
+
+\subsection{Decimated against continuum}
+\label{sec:images-decimation}
+
+Does the error of a decimated pyramid grow with the level? The examples so far compared each
+pyramid with a reference that decimates as it does, so they could not show it. A pyramid that
+decimates after every step can drift from the continuum family it approximates, and
+Proposition~\ref{prop:transfer-uniformly-close} bounds that drift. It concerns the computed level
+$A_n$ of the five-point or the nine-point pyramid of index $1$, for $q \ge 2$ and $\rho \le \rho_0$.
+In the sup norm over $\Pi$, the transfer of $A_n$ is within order $\rho^2$ of the transfer
+$\mathcal{C}_n$ of the continuum level, for every $n \ge 1$. From $n = 2$ on it is also within
+$C'\rho^2$ of the transfer of $\mathcal{S}_n$, the continuum level's kernel sampled on the grid of
+level $n$ and renormalized. Both bounds are uniform in $n$. The proposition compares kernels, and
+this example makes an image analogue of its first clause, to see how the distance behaves over the
+levels of a photograph. The reference is not the band-limited \Matern{} pyramid of
+Section~\ref{sec:images-levels}, which decimates after every step. It is the \emph{once-sampled
+level} $n$, made in two steps.
+\begin{enumerate}
+\item The $n$ \Matern{} steps of ranges $s, qs, \dots, q^{n-1}s$ are applied to the band-limited
+interpolant of the input, on the input's grid.
+\item The result is sampled once, on the grid of level $n$.
+\end{enumerate}
+So the once-sampled level applies $\mathcal{C}_n$ to the input and samples the result without
+renormalizing. It is not $\mathcal{S}_n$, which samples the continuum kernel itself. Level $n$ of the
+decimated pyramid of the facade is compared with it. Figure~\ref{fig:images-decimation} shows the
+differences for the five-point stencil at $\rho = 0.5$, and the distance over $\rho^2$ for the three
+stencils at four ratios. Table~\ref{tab:images-decimation} gives the numbers. Every row is measured.
+The proposition is a bound for small $\rho$. Its proof gives a sufficient $\rho_0$, about $0.049$
+at $q = 2$, below every ratio of the table, so no ratio of the table is known to lie in its range.
+It does not treat the full Mehrstellen scheme.
+
+% Figure fig:images-decimation and Table tab:images-decimation: `uv run scripts/image_experiments.py`,
+% MEASURED.md section 5, table images-decimation (the distances over rho^2, times 1000).
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{images-decimation.png}
+\caption{Left: level $n$ of the five-point pyramid of the facade minus the once-sampled level $n$,
+$\rho = 0.5$, in units of the input's contrast, one
+colour scale for the four levels. Right: the distance over $\rho^2$ against the level, for the three stencils and $\rho = 1, 0.5, 0.25,
+0.125$, as a fraction of the input's contrast. Table~\ref{tab:images-decimation} gives the same
+values in units of $10^{-3}$.}
+\label{fig:images-decimation}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llccccc}
+\toprule
+stencil & $\rho$ & level 1 & level 2 & level 3 & level 4 & level 5 \\
+\midrule
+five-point & 1 & 8.95 & 11.1 & 10.6 & 9.97 & 9.87 \\
+ & 0.5 & 15.5 & 10.9 & 8.72 & 8.80 & 9.45 \\
+ & 0.25 & 22.7 & 10.7 & 9.30 & 9.74 & 10.7 \\
+ & 0.125 & 29.7 & 11.4 & 10.2 & 10.8 & 12.7 \\
+nine-point & 1 & 11.1 & 12.8 & 12.3 & 12.0 & 11.8 \\
+ & 0.5 & 19.3 & 13.0 & 10.8 & 10.9 & 11.7 \\
+ & 0.25 & 28.2 & 13.2 & 11.5 & 12.0 & 13.2 \\
+ & 0.125 & 37.0 & 14.2 & 12.6 & 13.3 & 13.2 \\
+full Mehrstellen & 1 & 2.20 & 5.23 & 4.49 & 4.03 & 3.81 \\
+ & 0.5 & 2.78 & 3.46 & 2.02 & 1.20 & 0.704 \\
+ & 0.25 & 2.99 & 2.14 & 1.08 & 0.515 & 0.210 \\
+ & 0.125 & 3.05 & 1.28 & 0.534 & 0.193 & 0.0710 \\
+\bottomrule
+\end{tabular}
+\caption{Distance of level $n$ of the decimated pyramid of the facade from the once-sampled level
+$n$, divided by $\rho^2$, in units of $10^{-3}$ of the input's contrast.}
+\label{tab:images-decimation}
+\end{table}
+
+On the facade the five-point distance, divided by $\rho^2$, stays in a band over the five levels
+measured. From level $2$ on it lies between $0.0087$ and $0.0127$ at every ratio from $1$ to $1/8$
+and every level to $5$. The proposition, which bounds the impulse response for $\rho$ below its
+$\rho_0$, is not known to reach these ratios. The band is measured, as a bounded ratio over five
+levels.
+That the ratio levels off
+rather than falls is measured, as is the plateau of Figure~\ref{fig:pyramid-plateau} on the kernels
+in total variation. On the left of Figure~\ref{fig:images-decimation} the five-point distances are
+$0.22\%$ to $0.39\%$, and the pointwise differences reach $4\%$ of the contrast. They lie on the
+edges at level $1$ and spread more evenly over the coarser levels. The nine-point stencil has a
+plateau too, $15\%$ to $25\%$ above the five-point one, except at $\rho = 1/8$ and level $5$, where
+it is $4\%$ above.
+
+Level $1$ is the exception. There the ratio grows as $\rho$ falls, from $0.0090$ at $\rho = 1$ to
+$0.0297$ at $\rho = 1/8$ for the five-point stencil, by about $0.007$ for each halving. Whether it
+levels off below $\rho = 1/8$ was not measured. On the kernels level $1$ is the exceptional level too
+(Section~\ref{sec:computation-decimation}). One cause there is that the continuum kernel is
+unbounded at the origin and has no sample there. It is not the only one: with the origin removed,
+level $1$ of the five-point stencil at $\rho = 0.1$ is still $4.6$ times its plateau. The comparison
+here applies the continuum step as a transfer and does not meet that singularity, so the two observations need not have one cause.
+
+The full Mehrstellen scheme behaves otherwise. From level $2$ on, its ratio falls both with the
+level and as $\rho$ falls. At level $1$ it rises as $\rho$ falls, from $2.20$ to $2.78$, $2.99$ and
+$3.05$ in the units of Table~\ref{tab:images-decimation}, by about $39\%$ in all. At level $5$ the
+ratio drops by a factor of $5.4$, $3.4$ and $3.0$ for successive halvings of $\rho$. An error of
+order $\rho^4$ would give $4$, and Table~\ref{tab:stencils} finds the scheme's measured plateau on
+the kernels consistent with that order.
+
+\subsection{The jet and a rotation}
+\label{sec:images-jet}
+
+A feature detector reads the derivatives of each level, and Section~\ref{ch:jet} asked which of
+them are exact functions of what a pyramid already stores. On the grid, for the five-point step,
+the Laplacian is one. Proposition~\ref{prop:grid-jet}(1) gives it from the level difference,
+$\Delta_hu = s^{-2}(u - f)$, with $f$ the level and $u$ the step's output before decimation. The
+difference $f - u$ costs one subtraction per sample, so a detector reads this component of the jet
+with no further filtering. This subsection looks at that jet on pixels, and then at how much
+anisotropy a reader of the jet meets when the input is turned.
+\begin{itemize}
+\item The identity on the facade, the Laplacian and the determinant of the Hessian across the
+levels, and a small blob detector that reads only these (Figure~\ref{fig:images-jet}).
+\item A rotation test of the value and the Laplacian, for the four grid pyramids and the
+band-limited \Matern{} one (Table~\ref{tab:images-rotation}).
+\item The same test of the whole Hessian, read with two choices of its mixed entry
+(Table~\ref{tab:images-hessian}).
+\end{itemize}
+
+On the facade at $\rho = 0.5$ the identity holds for the steps from levels $0$ to $3$ to
+$2.5\cdot10^{-15}$, against values of $s^{-2}(u - f)$ up to $0.1$. Figure~\ref{fig:images-jet}
+draws $u - f = s^2\Delta_hu$ at levels $0$ to $3$. Below it is the
+determinant of the Hessian, with the second differences $\delta_i^2u$ on the diagonal and as mixed
+entry the product $S_1S_2u$ of the half-sample differences of Proposition~\ref{prop:grid-jet}(4),
+computed by the transform. On an array of even side the multiplier of $S_1S_2$ has opposite
+one-sided values on the Nyquist lines $|\vartheta_i| = \pi$, and no real operator takes both. The
+computation sets it to $0$ there, the mean of the two, which is the real part of the product. On the
+facade the Nyquist lines hold at most $0.05\%$ of the energy of the mixed entry (at level $0$), by
+\texttt{records/pyramids/check-nyquist-mixed.py}. As a demonstration of a detector that reads only these, the circles mark
+\emph{blobs}: at each level, the twelve strongest local maxima of $|u - f|$ among the points where
+the determinant is positive. Each circle's radius is $\sqrt2\,s$ samples of its level, the standard
+deviation per axis of the step's kernel. The detector illustrates no statement.
+
+% Figure fig:images-jet and Tables tab:images-rotation, tab:images-hessian:
+% `uv run scripts/image_experiments.py`, MEASURED.md section 5, table images-rotation (and the
+% identity's residual below it).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{images-jet.png}
+\caption{The jet of the five-point pyramid of the facade, $\rho = 0.5$. Top: $u - f = s^2\Delta_hu$
+for the steps from levels $0$ to $3$, on the grid of the level they act on. Middle: the facade with
+the blobs of those steps (orange, green, blue, purple from level $0$ to $3$), and $s^4\det H$ at
+levels $1$ to $3$, with the mixed entry set to $0$ on the Nyquist lines. Bottom: the rotation test
+at level $2$, on the central disc. Left, the
+five-point pyramid's Laplacian of the unrotated input. Right, for the five-point, the nine-point and
+the frame \Matern{} pyramids, the Laplacian of the rotated input rotated back, minus that pyramid's
+Laplacian of the unrotated input, each on its own colour scale given as a fraction of the left
+panel's largest value.}
+\label{fig:images-jet}
+\end{figure}
+
+A rotation test shows the anisotropy as a reader of the jet meets it. Rotate the input, compute the
+pyramid and its jet, rotate the jet back and compare it with the jet of the unrotated input. An
+isotropic computation passes the test up to the error of the rotation itself. On a sampled image
+that error is large, since rotating a square frequency band folds its corners past the Nyquist
+frequency. So the test input is prepared in three steps.
+\begin{enumerate}
+\item The facade, with its mean removed, is set in a disc of radius $154$ and tapered, by a $\sin^2$ profile over its outer $26$ samples, to
+zero at the disc's edge.
+\item The disc is placed on a $512 \times 512$ array of zeros.
+\item The array is band-limited to $|\theta| \le 0.2\pi$, with a $\sin^2$ roll-off over the outer
+$15\%$ of the band.
+\end{enumerate}
+The two decimations to level $2$ then alias nothing. The rotation by $30^\circ$, done by three
+shears of the transform, folds nothing past the Nyquist frequency. The comparison is made at level
+$2$, on the central disc whose radius is $0.28$ times the side of the level's array, about $36$
+samples of the $128 \times 128$ array at level $2$. Each \emph{residual} is the root-mean-square
+difference there relative to the root-mean-square of the unrotated quantity, for the Hessian with
+the Frobenius norm of the tensor, which is turned by the rotation before it is compared. The
+band-limited \Matern{} pyramid, whose jet is computed with the exact multipliers, gives the floor of
+the procedure. Tables~\ref{tab:images-rotation} and~\ref{tab:images-hessian} give the
+results.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllll}
+\toprule
+ & \multicolumn{3}{l}{value $u$} & \multicolumn{3}{l}{Laplacian} \\
+pyramid & $\rho = 1$ & $0.5$ & $0.25$ & $\rho = 1$ & $0.5$ & $0.25$ \\
+\midrule
+band-limited \Matern{} & $2.32\cdot10^{-7}$ & $9.17\cdot10^{-8}$ & $1.90\cdot10^{-6}$ & $2.36\cdot10^{-6}$ & $6.69\cdot10^{-7}$ & $4.12\cdot10^{-6}$ \\
+five-point & $4.12\cdot10^{-3}$ & $1.55\cdot10^{-3}$ & $5.23\cdot10^{-4}$ & $1.15\cdot10^{-2}$ & $2.99\cdot10^{-3}$ & $9.29\cdot10^{-4}$ \\
+nine-point & $3.58\cdot10^{-4}$ & $5.93\cdot10^{-5}$ & $6.03\cdot10^{-6}$ & $1.36\cdot10^{-3}$ & $1.07\cdot10^{-4}$ & $9.96\cdot10^{-6}$ \\
+full Mehrstellen & $1.07\cdot10^{-3}$ & $1.74\cdot10^{-4}$ & $1.84\cdot10^{-5}$ & $3.85\cdot10^{-3}$ & $3.07\cdot10^{-4}$ & $3.29\cdot10^{-5}$ \\
+frame \Matern{} & $2.04\cdot10^{-2}$ & $2.62\cdot10^{-2}$ & $3.32\cdot10^{-2}$ & $1.29\cdot10^{-1}$ & $2.00\cdot10^{-1}$ & $2.36\cdot10^{-1}$ \\
+\bottomrule
+\end{tabular}
+\caption{The rotation test at level $2$, rotation by $30^\circ$: the residual of the value and of the
+Laplacian of the step, relative to the unrotated quantity. For the three Helmholtz pyramids the
+Laplacian is read as $s^{-2}(u - f)$. That is the five-point Laplacian $\Delta_hu$ for the
+five-point pyramid (Proposition~\ref{prop:grid-jet}(1)), the nine-point Laplacian $\Delta_9u$ for
+the nine-point pyramid (Proposition~\ref{prop:nine-point-family}(1)), and $B^{-1}\Delta_9u$ for the
+full Mehrstellen scheme (Proposition~\ref{prop:full-mehrstellen}). For the frame it is the five-point
+stencil applied to $u$, and for the band-limited \Matern{} step the exact multiplier.}
+\label{tab:images-rotation}
+\end{table}
+
+The test orders the pyramids as the zone plate did. The frame pyramid has the largest residuals,
+then the five-point, the full Mehrstellen and the nine-point pyramids, in the value and in the
+Laplacian at every ratio. The floor is below $5\cdot10^{-6}$, and every grid pyramid is above it.
+The five-point residuals
+fall by a factor of $2.7$ to $3.9$ for each halving of $\rho$, of the order $\rho^2$ of its rotation
+covariance in Table~\ref{tab:stencils}. Those of the nine-point and full Mehrstellen stencils fall
+by $6$ to $13$, towards their order $\rho^4$, and the full Mehrstellen scheme's are about three times
+the nine-point's. At $\rho = 0.25$ the nine-point Laplacian is within a factor of $2.5$ of the floor.
+Read as $s^{-2}(u - f)$, each Helmholtz pyramid's Laplacian is its own operator applied to $u$, and
+it keeps that operator's isotropy. At $\rho = 0.5$ the nine-point one, $\Delta_9u$, is $28$ times
+closer to rotation covariant than the five-point one, $\Delta_hu$. The frame pyramid's residual is
+$2\%$ to $3.3\%$ in the value and $13\%$ to $24\%$ in the Laplacian, and it does not fall with
+$\rho$. Its Laplacian is read with the five-point stencil, and the stencil's share of the residual
+was not separated from the frame's. An estimate of that share is the five-point pyramid's residual,
+$0.3\%$ at $\rho = 0.5$, which would leave most of the $20\%$ to the frame. A Laplacian weighs the
+high frequencies, where the frame's anisotropy grows with the cut (Table~\ref{tab:anisotropy}).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllllll}
+\toprule
+ & \multicolumn{3}{l}{half-sample mixed entry} & \multicolumn{3}{l}{central-difference mixed entry} \\
+pyramid & $\rho = 1$ & $0.5$ & $0.25$ & $\rho = 1$ & $0.5$ & $0.25$ \\
+\midrule
+five-point & $3.50\cdot10^{-2}$ & $1.35\cdot10^{-2}$ & $4.07\cdot10^{-3}$ & $1.04\cdot10^{-1}$ & $4.53\cdot10^{-2}$ & $1.49\cdot10^{-2}$ \\
+nine-point & $5.77\cdot10^{-2}$ & $2.35\cdot10^{-2}$ & $7.26\cdot10^{-3}$ & $9.65\cdot10^{-2}$ & $3.98\cdot10^{-2}$ & $1.24\cdot10^{-2}$ \\
+full Mehrstellen & $4.48\cdot10^{-2}$ & $1.89\cdot10^{-2}$ & $6.56\cdot10^{-3}$ & $8.76\cdot10^{-2}$ & $3.58\cdot10^{-2}$ & $1.18\cdot10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\caption{The rotation test at level $2$: residual of the Hessian tensor, with second differences on
+the diagonal and the mixed entry named. The floor, from the band-limited \Matern{} pyramid with
+exact multipliers, is below $5\cdot10^{-6}$.}
+\label{tab:images-hessian}
+\end{table}
+
+A detector that reads the determinant, as the blob detector does, needs the whole Hessian, and the
+rest of it behaves otherwise (Table~\ref{tab:images-hessian}). Its entries are read by differences,
+which have an anisotropy of their own. With the half-sample mixed entry the wider stencils gain
+nothing: at $\rho = 0.5$ the five-point pyramid's Hessian has the smallest residual of the three.
+With central differences it has the largest, $4.53\cdot10^{-2}$ against $3.98\cdot10^{-2}$ and
+$3.58\cdot10^{-2}$. The choice of mixed entry matters more than the choice of stencil. With the product of central differences in
+place of $S_1S_2$, the five-point residual is $3.0$, $3.4$ and $3.7$ times larger at $\rho = 1$,
+$0.5$ and $0.25$, and the nine-point and full Mehrstellen ones $1.7$ to $2.0$ times. The multipliers
+show how the two entries differ in structure, though not the size of the factor. Put
+$v_i := 2\sin(\vartheta_i/2)$. The five-point symbol is $|v|^2$, the second difference along axis
+$i$ has multiplier $-v_i^2$, and $S_1S_2$ has multiplier $-v_1v_2$. So with the half-sample entry the
+Hessian of a five-point step has the multiplier
+\[
+  -\frac{v_iv_j}{1 + s^2|v|^2} ,
+\]
+the continuum step's $-\omega_i\omega_j/(1 + s^2|\omega|^2)$ with $v$ in place of $\omega$
+(Proposition~\ref{prop:matern-hessian}(2)). Its anisotropy is that of the map $\vartheta \mapsto v$
+alone. The product of central differences has multiplier $-\sin\vartheta_1\sin\vartheta_2$, which
+is not $-v_1v_2$, and the tensor it completes has no such form. The half-sample root is not local.
+By Proposition~\ref{prop:grid-jet}(3) no real root of the second difference is summable, and by
+clause (5) none that is square-summable and carried by its axis decays faster than $1/|m|$. On the periodic grid, where the step is computed by the transform anyway, it costs one more
+multiplication by a symbol.
